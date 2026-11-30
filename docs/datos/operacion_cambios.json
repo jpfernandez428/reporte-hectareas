@@ -1135,5 +1135,14 @@
   "despues": "Encamellonadora",
   "id": "mx36szjuyf2992",
   "origen": "App"
+ },
+ {
+  "fecha": "30-11-2026 08:32",
+  "maquina": "Tractor 10 Deutz Fahr 115",
+  "cambio": "Campo",
+  "antes": "Taller",
+  "despues": "Agricola Santa Amelia de Auquinco",
+  "id": "mx36tt4vjb9m6d",
+  "origen": "App"
  }
 ]

@@ -1,5 +1,5 @@
 {
- "actualizado": "30-11-2026 08:31",
+ "actualizado": "30-11-2026 08:32",
  "origen": "Cargada una vez desde la planilla del Drive el 26-10-2026 12:16",
  "maquinas": {
   "Barredora 1": {
@@ -341,7 +341,7 @@
   "Tractor 10 Deutz Fahr 115": {
    "implemento": "ESTRELLA",
    "operador": "Carlos S",
-   "campo": "Taller",
+   "campo": "Agricola Santa Amelia de Auquinco",
    "desde": "",
    "destino": ""
   },
@@ -543,12 +543,6 @@
   }
  },
  "guardados": [
-  {
-   "id": "mwat2v6wk5krht",
-   "recibido": "1794322149644",
-   "aplicado": 1794322183081,
-   "cambios": 1
-  },
   {
    "id": "pmwau4h1bl8es28",
    "recibido": "1794323904189",
@@ -841,6 +835,12 @@
    "id": "mx36szjuyf2992",
    "recibido": "1796038258781",
    "aplicado": 1796038294428,
+   "cambios": 1
+  },
+  {
+   "id": "mx36tt4vjb9m6d",
+   "recibido": "1796038297234",
+   "aplicado": 1796038327023,
    "cambios": 1
   }
  ]
