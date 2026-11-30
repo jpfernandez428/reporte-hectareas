@@ -1,5 +1,5 @@
 {
- "actualizado": "30-11-2026 08:26",
+ "actualizado": "30-11-2026 08:31",
  "origen": "Cargada una vez desde la planilla del Drive el 26-10-2026 12:16",
  "maquinas": {
   "Barredora 1": {
@@ -535,7 +535,7 @@
    "destino": ""
   },
   "Tractor 12 Agrotron 185": {
-   "implemento": "",
+   "implemento": "Encamellonadora",
    "operador": "jorge mella",
    "campo": "Hornillas",
    "desde": "2026-11-27",
@@ -543,12 +543,6 @@
   }
  },
  "guardados": [
-  {
-   "id": "mwat1rgyhzk1gs",
-   "recibido": "1794322098201",
-   "aplicado": 1794322125831,
-   "cambios": 6
-  },
   {
    "id": "mwat2v6wk5krht",
    "recibido": "1794322149644",
@@ -841,6 +835,12 @@
    "id": "pmx36mdiapjekjh",
    "recibido": "1796037947526",
    "aplicado": 1796037982858,
+   "cambios": 1
+  },
+  {
+   "id": "mx36szjuyf2992",
+   "recibido": "1796038258781",
+   "aplicado": 1796038294428,
    "cambios": 1
   }
  ]
