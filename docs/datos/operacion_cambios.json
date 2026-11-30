@@ -1117,5 +1117,14 @@
   "despues": "2026-11-27",
   "id": "mwywygh9rmop48",
   "origen": "App"
+ },
+ {
+  "fecha": "30-11-2026 08:26",
+  "maquina": "Tractor 10 Deutz Fahr 115",
+  "cambio": "Operador",
+  "antes": "jorge mella",
+  "despues": "Carlos S",
+  "id": "pmx36mdiapjekjh",
+  "origen": "Planilla"
  }
 ]
