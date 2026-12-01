@@ -479,7 +479,7 @@
     {"id": "20261028160757", "lat": -34.306643, "lon": -71.422066, "campo": "torretagle", "fecha": "2026-10-28 16:07"},
     {"id": "20261105125208", "lat": -34.726204, "lon": -71.331234, "campo": "CK2", "fecha": "2026-11-05 12:52"},
     {"id": "20261126185212", "lat": -34.424743, "lon": -71.343477, "campo": "Ferbas", "fecha": "2026-11-26 18:52"},
-    {"id": "20261127094113", "lat": -33.560839, "lon": -70.981602, "campo": "el quillay", "fecha": "2026-11-27 09:41"}
+    {"id": "20261127094113", "lat": -33.560839, "lon": -70.981602, "campo": "el quillay", "fecha": "2026-11-27 09:41", "resuelto": "ya tiene geocerca: El Quillay 14", "fecha_resuelto": "2026-12-01"}
   ],
   "equivalencias_operadores": {},
   "calendario_labores": {

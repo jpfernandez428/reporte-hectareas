@@ -58577,5 +58577,895 @@
     "area_trabajada_ha": 0.79,
     "temporada": "2026-27",
     "alarma": "Fuera de temporada"
+  },
+  {
+    "fecha": "2026-11-04",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 6",
+    "labor": "Poda",
+    "n_hileras": 87,
+    "area_total_ha": 2.18,
+    "area_trabajada_ha": 2.18,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-05",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 19",
+    "labor": "Poda",
+    "n_hileras": 23,
+    "area_total_ha": 4.34,
+    "area_trabajada_ha": 0.96,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-09",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 17",
+    "labor": "Poda",
+    "n_hileras": 30,
+    "area_total_ha": 2.2,
+    "area_trabajada_ha": 0.89,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-09",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 18",
+    "labor": "Poda",
+    "n_hileras": 73,
+    "area_total_ha": 3.01,
+    "area_trabajada_ha": 3.01,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-10",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 17",
+    "labor": "Poda",
+    "n_hileras": 85,
+    "area_total_ha": 2.2,
+    "area_trabajada_ha": 1.31,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-11",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 14",
+    "labor": "Poda",
+    "n_hileras": 15,
+    "area_total_ha": 1.69,
+    "area_trabajada_ha": 0.36,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-12",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 7",
+    "labor": "Poda",
+    "n_hileras": 7,
+    "area_total_ha": 0.13,
+    "area_trabajada_ha": 0.09,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-12",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 10",
+    "labor": "Poda",
+    "n_hileras": 6,
+    "area_total_ha": 1.03,
+    "area_trabajada_ha": 0.22,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-12",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 13",
+    "labor": "Poda",
+    "n_hileras": 15,
+    "area_total_ha": 2.02,
+    "area_trabajada_ha": 0.43,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-12",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 14",
+    "labor": "Poda",
+    "n_hileras": 57,
+    "area_total_ha": 1.69,
+    "area_trabajada_ha": 0.98,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-13",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 8",
+    "labor": "Poda",
+    "n_hileras": 19,
+    "area_total_ha": 1.41,
+    "area_trabajada_ha": 0.4,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-13",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 9",
+    "labor": "Poda",
+    "n_hileras": 19,
+    "area_total_ha": 1.1,
+    "area_trabajada_ha": 0.55,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-13",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 13",
+    "labor": "Poda",
+    "n_hileras": 28,
+    "area_total_ha": 2.02,
+    "area_trabajada_ha": 0.37,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-13",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 14",
+    "labor": "Poda",
+    "n_hileras": 71,
+    "area_total_ha": 1.69,
+    "area_trabajada_ha": 0.34,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-16",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 6",
+    "labor": "Picado",
+    "n_hileras": 28,
+    "area_total_ha": 2.18,
+    "area_trabajada_ha": 1.75,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-16",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 8",
+    "labor": "Poda",
+    "n_hileras": 67,
+    "area_total_ha": 1.41,
+    "area_trabajada_ha": 1.01,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-16",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 9",
+    "labor": "Poda",
+    "n_hileras": 57,
+    "area_total_ha": 1.1,
+    "area_trabajada_ha": 0.56,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-16",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 13",
+    "labor": "Poda",
+    "n_hileras": 38,
+    "area_total_ha": 2.02,
+    "area_trabajada_ha": 0.21,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-17",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 7",
+    "labor": "Poda",
+    "n_hileras": 16,
+    "area_total_ha": 0.13,
+    "area_trabajada_ha": 0.05,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-17",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 10",
+    "labor": "Poda",
+    "n_hileras": 34,
+    "area_total_ha": 1.03,
+    "area_trabajada_ha": 0.59,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-17",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 13",
+    "labor": "Poda",
+    "n_hileras": 65,
+    "area_total_ha": 2.02,
+    "area_trabajada_ha": 0.66,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-17",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 17",
+    "labor": "Picado",
+    "n_hileras": 23,
+    "area_total_ha": 2.2,
+    "area_trabajada_ha": 0.69,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-17",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 18",
+    "labor": "Picado",
+    "n_hileras": 21,
+    "area_total_ha": 3.01,
+    "area_trabajada_ha": 0.8,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-18",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 10",
+    "labor": "Poda",
+    "n_hileras": 50,
+    "area_total_ha": 1.03,
+    "area_trabajada_ha": 0.21,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-18",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 11",
+    "labor": "Poda",
+    "n_hileras": 4,
+    "area_total_ha": 0.15,
+    "area_trabajada_ha": 0.06,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-18",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 13",
+    "labor": "Poda",
+    "n_hileras": 85,
+    "area_total_ha": 2.02,
+    "area_trabajada_ha": 0.35,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-18",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 17",
+    "labor": "Picado",
+    "n_hileras": 46,
+    "area_total_ha": 2.2,
+    "area_trabajada_ha": 0.69,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-18",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 18",
+    "labor": "Picado",
+    "n_hileras": 39,
+    "area_total_ha": 3.01,
+    "area_trabajada_ha": 0.99,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-19",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 11",
+    "labor": "Poda",
+    "n_hileras": 15,
+    "area_total_ha": 0.15,
+    "area_trabajada_ha": 0.09,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-19",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 12",
+    "labor": "Poda",
+    "n_hileras": 20,
+    "area_total_ha": 1.47,
+    "area_trabajada_ha": 0.74,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-19",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 15",
+    "labor": "Poda",
+    "n_hileras": 22,
+    "area_total_ha": 2.32,
+    "area_trabajada_ha": 0.76,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-19",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 16",
+    "labor": "Poda",
+    "n_hileras": 22,
+    "area_total_ha": 2.47,
+    "area_trabajada_ha": 0.74,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-19",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 17",
+    "labor": "Picado",
+    "n_hileras": 66,
+    "area_total_ha": 2.2,
+    "area_trabajada_ha": 0.82,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-19",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 18",
+    "labor": "Picado",
+    "n_hileras": 60,
+    "area_total_ha": 3.01,
+    "area_trabajada_ha": 1.22,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-19",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 19",
+    "labor": "Poda",
+    "n_hileras": 39,
+    "area_total_ha": 4.34,
+    "area_trabajada_ha": 0.19,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-20",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 6",
+    "labor": "Picado",
+    "n_hileras": 28,
+    "area_total_ha": 2.18,
+    "area_trabajada_ha": 0.15,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-20",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 8",
+    "labor": "Picado",
+    "n_hileras": 9,
+    "area_total_ha": 1.41,
+    "area_trabajada_ha": 0.35,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-20",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 12",
+    "labor": "Poda",
+    "n_hileras": 36,
+    "area_total_ha": 1.47,
+    "area_trabajada_ha": 0.49,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-20",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 13",
+    "labor": "Picado",
+    "n_hileras": 1,
+    "area_total_ha": 2.02,
+    "area_trabajada_ha": 0.16,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-20",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 14",
+    "labor": "Picado",
+    "n_hileras": 10,
+    "area_total_ha": 1.69,
+    "area_trabajada_ha": 0.3,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-20",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 15",
+    "labor": "Poda",
+    "n_hileras": 41,
+    "area_total_ha": 2.32,
+    "area_trabajada_ha": 0.6,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-20",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 16",
+    "labor": "Poda",
+    "n_hileras": 42,
+    "area_total_ha": 2.47,
+    "area_trabajada_ha": 0.61,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-20",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 19",
+    "labor": "Poda",
+    "n_hileras": 63,
+    "area_total_ha": 4.34,
+    "area_trabajada_ha": 0.95,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-21",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 12",
+    "labor": "Poda",
+    "n_hileras": 47,
+    "area_total_ha": 1.47,
+    "area_trabajada_ha": 0.16,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-21",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 15",
+    "labor": "Poda",
+    "n_hileras": 52,
+    "area_total_ha": 2.32,
+    "area_trabajada_ha": 0.36,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-21",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 16",
+    "labor": "Poda",
+    "n_hileras": 56,
+    "area_total_ha": 2.47,
+    "area_trabajada_ha": 0.35,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-21",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 19",
+    "labor": "Poda",
+    "n_hileras": 79,
+    "area_total_ha": 4.34,
+    "area_trabajada_ha": 0.54,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-23",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 8",
+    "labor": "Picado",
+    "n_hileras": 26,
+    "area_total_ha": 1.41,
+    "area_trabajada_ha": 0.93,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-23",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 9",
+    "labor": "Picado",
+    "n_hileras": 23,
+    "area_total_ha": 1.1,
+    "area_trabajada_ha": 0.87,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-23",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 9",
+    "labor": "Picado",
+    "n_hileras": 30,
+    "area_total_ha": 1.1,
+    "area_trabajada_ha": 0.01,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-23",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 12",
+    "labor": "Poda",
+    "n_hileras": 62,
+    "area_total_ha": 1.47,
+    "area_trabajada_ha": 0.08,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-23",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 13",
+    "labor": "Picado",
+    "n_hileras": 8,
+    "area_total_ha": 2.02,
+    "area_trabajada_ha": 0.4,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-23",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 14",
+    "labor": "Picado",
+    "n_hileras": 10,
+    "area_total_ha": 1.69,
+    "area_trabajada_ha": 0.06,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-23",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 15",
+    "labor": "Poda",
+    "n_hileras": 78,
+    "area_total_ha": 2.32,
+    "area_trabajada_ha": 0.6,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-23",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 16",
+    "labor": "Poda",
+    "n_hileras": 80,
+    "area_total_ha": 2.47,
+    "area_trabajada_ha": 0.55,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-23",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 19",
+    "labor": "Poda",
+    "n_hileras": 101,
+    "area_total_ha": 4.34,
+    "area_trabajada_ha": 0.73,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-24",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 7",
+    "labor": "Picado",
+    "n_hileras": 4,
+    "area_total_ha": 0.13,
+    "area_trabajada_ha": 0.11,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-24",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 7",
+    "labor": "Picado",
+    "n_hileras": 5,
+    "area_total_ha": 0.13,
+    "area_trabajada_ha": 0.02,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-24",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 8",
+    "labor": "Picado",
+    "n_hileras": 28,
+    "area_total_ha": 1.41,
+    "area_trabajada_ha": 0.12,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-24",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 9",
+    "labor": "Picado",
+    "n_hileras": 37,
+    "area_total_ha": 1.1,
+    "area_trabajada_ha": 0.23,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-24",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 10",
+    "labor": "Picado",
+    "n_hileras": 15,
+    "area_total_ha": 1.03,
+    "area_trabajada_ha": 0.37,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-24",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 10",
+    "labor": "Picado",
+    "n_hileras": 9,
+    "area_total_ha": 1.03,
+    "area_trabajada_ha": 0.15,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-24",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 13",
+    "labor": "Picado",
+    "n_hileras": 40,
+    "area_total_ha": 2.02,
+    "area_trabajada_ha": 0.8,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-24",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 13",
+    "labor": "Picado",
+    "n_hileras": 17,
+    "area_total_ha": 2.02,
+    "area_trabajada_ha": 0.12,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-24",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 14",
+    "labor": "Picado",
+    "n_hileras": 27,
+    "area_total_ha": 1.69,
+    "area_trabajada_ha": 0.67,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-24",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 14",
+    "labor": "Picado",
+    "n_hileras": 21,
+    "area_total_ha": 1.69,
+    "area_trabajada_ha": 0.08,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-24",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 16",
+    "labor": "Poda",
+    "n_hileras": 86,
+    "area_total_ha": 2.47,
+    "area_trabajada_ha": 0.22,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-24",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 19",
+    "labor": "Poda",
+    "n_hileras": 109,
+    "area_total_ha": 4.34,
+    "area_trabajada_ha": 0.23,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-25",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 10",
+    "labor": "Picado",
+    "n_hileras": 17,
+    "area_total_ha": 1.03,
+    "area_trabajada_ha": 0.5,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-25",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 13",
+    "labor": "Picado",
+    "n_hileras": 34,
+    "area_total_ha": 2.02,
+    "area_trabajada_ha": 0.54,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-25",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 14",
+    "labor": "Picado",
+    "n_hileras": 39,
+    "area_total_ha": 1.69,
+    "area_trabajada_ha": 0.57,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-25",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 19",
+    "labor": "Poda",
+    "n_hileras": 141,
+    "area_total_ha": 4.34,
+    "area_trabajada_ha": 0.75,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-26",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 11",
+    "labor": "Picado",
+    "n_hileras": 6,
+    "area_total_ha": 0.15,
+    "area_trabajada_ha": 0.14,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-26",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 11",
+    "labor": "Picado",
+    "n_hileras": 6,
+    "area_total_ha": 0.15,
+    "area_trabajada_ha": 0.01,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-26",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 12",
+    "labor": "Picado",
+    "n_hileras": 6,
+    "area_total_ha": 1.47,
+    "area_trabajada_ha": 0.48,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-26",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 15",
+    "labor": "Picado",
+    "n_hileras": 5,
+    "area_total_ha": 2.32,
+    "area_trabajada_ha": 0.46,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-26",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 15",
+    "labor": "Picado",
+    "n_hileras": 8,
+    "area_total_ha": 2.32,
+    "area_trabajada_ha": 0.05,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-26",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 16",
+    "labor": "Picado",
+    "n_hileras": 6,
+    "area_total_ha": 2.47,
+    "area_trabajada_ha": 0.51,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-26",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 19",
+    "labor": "Picado",
+    "n_hileras": 7,
+    "area_total_ha": 4.34,
+    "area_trabajada_ha": 0.6,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-26",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 19",
+    "labor": "Picado",
+    "n_hileras": 10,
+    "area_total_ha": 4.34,
+    "area_trabajada_ha": 0.21,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-27",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 12",
+    "labor": "Picado",
+    "n_hileras": 9,
+    "area_total_ha": 1.47,
+    "area_trabajada_ha": 0.2,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-27",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 12",
+    "labor": "Picado",
+    "n_hileras": 8,
+    "area_total_ha": 1.47,
+    "area_trabajada_ha": 0.06,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-27",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 15",
+    "labor": "Picado",
+    "n_hileras": 7,
+    "area_total_ha": 2.32,
+    "area_trabajada_ha": 0.2,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-27",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 15",
+    "labor": "Picado",
+    "n_hileras": 10,
+    "area_total_ha": 2.32,
+    "area_trabajada_ha": 0.03,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-27",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 16",
+    "labor": "Picado",
+    "n_hileras": 8,
+    "area_total_ha": 2.47,
+    "area_trabajada_ha": 0.19,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-27",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 16",
+    "labor": "Picado",
+    "n_hileras": 8,
+    "area_total_ha": 2.47,
+    "area_trabajada_ha": 0.03,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-27",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 19",
+    "labor": "Picado",
+    "n_hileras": 9,
+    "area_total_ha": 4.34,
+    "area_trabajada_ha": 0.32,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-27",
+    "maquina": "Tractor 8 Kubota 108",
+    "cuartel": "El Quillay 19",
+    "labor": "Picado",
+    "n_hileras": 12,
+    "area_total_ha": 4.34,
+    "area_trabajada_ha": 0.04,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-11-27",
+    "maquina": "Podadora 1",
+    "cuartel": "El Quillay 20",
+    "labor": "Poda",
+    "n_hileras": 57,
+    "area_total_ha": 1.35,
+    "area_trabajada_ha": 1.35,
+    "temporada": "2026-27"
   }
 ]

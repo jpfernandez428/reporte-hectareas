@@ -82,7 +82,9 @@
 "lat": -33.560839,
 "lon": -70.981602,
 "campo": "el quillay",
-"fecha": "2026-11-27 09:41"
+"fecha": "2026-11-27 09:41",
+"resuelto": "ya tiene geocerca: El Quillay 14",
+"fecha_resuelto": "2026-12-01"
 }
 ],
 "ubicaciones_aprendidas": [
@@ -420,8 +422,8 @@
 "incierta": false,
 "alerta": null,
 "punto": [
--70.978717,
--33.558705
+-70.981552,
+-33.564918
 ]
 },
 {
@@ -514,6 +516,58 @@
 -71.265865,
 -34.65455
 ]
+},
+{
+"maquina": "Podadora 1",
+"desde_lugar": "El Quillay",
+"hacia": "CYH",
+"fecha_gps": "2026-11-30",
+"fecha_operacion": null,
+"incierta": false,
+"alerta": null,
+"punto": [
+-71.265945,
+-34.654153
+]
+},
+{
+"maquina": "Tractor 10 Deutz Fahr 115",
+"desde_lugar": "CYH",
+"hacia": "lugar sin campo conocido",
+"fecha_gps": "2026-11-30",
+"fecha_operacion": null,
+"incierta": false,
+"alerta": null,
+"punto": [
+-71.209634,
+-34.761574
+]
+},
+{
+"maquina": "Tractor 17 Kubota 108",
+"desde_lugar": "CYH",
+"hacia": "El Quillay",
+"fecha_gps": "2026-11-30",
+"fecha_operacion": null,
+"incierta": false,
+"alerta": "el GPS la lleva a El Quillay, pero Operación dice CYH",
+"punto": [
+-70.981627,
+-33.565173
+]
+},
+{
+"maquina": "Tractor 8 Kubota 108",
+"desde_lugar": "El Quillay",
+"hacia": "CYH",
+"fecha_gps": "2026-11-30",
+"fecha_operacion": null,
+"incierta": false,
+"alerta": null,
+"punto": [
+-71.265787,
+-34.654383
+]
 }
 ],
 "estadias": {
@@ -521,7 +575,7 @@
 {
 "lugar": "Candelaria",
 "tipo": "campo",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-02",
 "desde_inicio": true
 },
@@ -529,7 +583,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-03",
-"hasta": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": false
 }
 ],
@@ -538,7 +592,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-27",
-"hasta": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": true
 }
 ],
@@ -546,8 +600,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-01",
-"hasta": "2026-11-30",
+"desde": "2026-11-02",
+"hasta": "2026-12-01",
 "desde_inicio": true
 }
 ],
@@ -555,7 +609,7 @@
 {
 "lugar": "Candelaria",
 "tipo": "campo",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-02",
 "desde_inicio": true
 },
@@ -563,7 +617,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-03",
-"hasta": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": false
 }
 ],
@@ -571,8 +625,8 @@
 {
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
-"desde": "2026-11-01",
-"hasta": "2026-11-30",
+"desde": "2026-11-02",
+"hasta": "2026-12-01",
 "desde_inicio": true
 }
 ],
@@ -589,7 +643,7 @@
 {
 "lugar": "CK2",
 "tipo": "campo",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-02",
 "desde_inicio": true
 },
@@ -619,7 +673,7 @@
 {
 "lugar": "MERCOFRUT",
 "tipo": "campo",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-11",
 "desde_inicio": true
 },
@@ -627,7 +681,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-11",
-"hasta": "2026-11-25",
+"hasta": "2026-12-01",
 "desde_inicio": false
 }
 ],
@@ -635,7 +689,7 @@
 {
 "lugar": "Juan Valenzuela",
 "tipo": "campo",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-05",
 "desde_inicio": true
 },
@@ -657,7 +711,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-12",
-"hasta": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": false
 }
 ],
@@ -687,7 +741,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-25",
-"hasta": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": false
 }
 ],
@@ -695,7 +749,7 @@
 {
 "lugar": "MERCOFRUT",
 "tipo": "campo",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-10",
 "desde_inicio": true
 },
@@ -703,7 +757,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-11",
-"hasta": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": false
 }
 ],
@@ -711,7 +765,7 @@
 {
 "lugar": "kunako",
 "tipo": "campo",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-05",
 "desde_inicio": true
 },
@@ -746,47 +800,33 @@
 ],
 "Shacker SBS 10": [
 {
-"lugar": "CYH",
-"tipo": "cyh",
-"desde": "2026-11-01",
-"hasta": "2026-11-01",
-"desde_inicio": true
-},
-{
 "lugar": "La Estrella",
 "tipo": "campo",
 "desde": "2026-11-02",
 "hasta": "2026-11-24",
-"desde_inicio": false
+"desde_inicio": true
 },
 {
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-25",
-"hasta": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": false
 }
 ],
 "Shacker SBS 11": [
 {
-"lugar": "CYH",
-"tipo": "cyh",
-"desde": "2026-11-01",
-"hasta": "2026-11-01",
-"desde_inicio": true
-},
-{
 "lugar": "Santa Graciela",
 "tipo": "campo",
 "desde": "2026-11-02",
 "hasta": "2026-11-04",
-"desde_inicio": false
+"desde_inicio": true
 },
 {
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-05",
-"hasta": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": false
 }
 ],
@@ -794,7 +834,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-26",
 "desde_inicio": true
 }
@@ -812,8 +852,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-01",
-"hasta": "2026-11-30",
+"desde": "2026-11-02",
+"hasta": "2026-12-01",
 "desde_inicio": true
 }
 ],
@@ -821,7 +861,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-24",
 "desde_inicio": true
 }
@@ -830,7 +870,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-23",
 "desde_inicio": true
 }
@@ -839,8 +879,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-01",
-"hasta": "2026-11-30",
+"desde": "2026-11-02",
+"hasta": "2026-12-01",
 "desde_inicio": true
 }
 ],
@@ -848,8 +888,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-01",
-"hasta": "2026-11-30",
+"desde": "2026-11-02",
+"hasta": "2026-12-01",
 "desde_inicio": true
 }
 ],
@@ -857,7 +897,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-15",
 "desde_inicio": true
 },
@@ -865,7 +905,14 @@
 "lugar": "El Quillay",
 "tipo": "campo",
 "desde": "2026-11-16",
-"hasta": "2026-11-30",
+"hasta": "2026-11-29",
+"desde_inicio": false
+},
+{
+"lugar": "CYH",
+"tipo": "cyh",
+"desde": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": false
 }
 ],
@@ -873,8 +920,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-01",
-"hasta": "2026-11-30",
+"desde": "2026-11-02",
+"hasta": "2026-12-01",
 "desde_inicio": true
 }
 ],
@@ -882,7 +929,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-15",
 "desde_inicio": true
 },
@@ -897,7 +944,14 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-20",
-"hasta": "2026-11-30",
+"hasta": "2026-11-29",
+"desde_inicio": false
+},
+{
+"lugar": "lugar sin campo conocido",
+"tipo": "punto",
+"desde": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": false
 }
 ],
@@ -905,8 +959,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-01",
-"hasta": "2026-11-30",
+"desde": "2026-11-02",
+"hasta": "2026-12-01",
 "desde_inicio": true
 }
 ],
@@ -914,8 +968,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-01",
-"hasta": "2026-11-30",
+"desde": "2026-11-02",
+"hasta": "2026-12-01",
 "desde_inicio": true
 }
 ],
@@ -923,7 +977,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-05",
 "desde_inicio": true
 }
@@ -932,7 +986,7 @@
 {
 "lugar": "Alto Calibre",
 "tipo": "campo",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-19",
 "desde_inicio": true
 },
@@ -940,7 +994,7 @@
 "lugar": "El Quillay",
 "tipo": "campo",
 "desde": "2026-11-20",
-"hasta": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": false
 }
 ],
@@ -948,7 +1002,7 @@
 {
 "lugar": "Alto Calibre",
 "tipo": "campo",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-18",
 "desde_inicio": true
 },
@@ -956,7 +1010,14 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-19",
-"hasta": "2026-11-30",
+"hasta": "2026-11-29",
+"desde_inicio": false
+},
+{
+"lugar": "El Quillay",
+"tipo": "campo",
+"desde": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": false
 }
 ],
@@ -974,7 +1035,7 @@
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
 "desde": "2026-11-16",
-"hasta": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": true
 }
 ],
@@ -983,7 +1044,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-02",
-"hasta": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": true
 }
 ],
@@ -991,7 +1052,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-01",
+"desde": "2026-11-02",
 "hasta": "2026-11-02",
 "desde_inicio": true
 },
@@ -999,7 +1060,14 @@
 "lugar": "El Quillay",
 "tipo": "campo",
 "desde": "2026-11-03",
-"hasta": "2026-11-30",
+"hasta": "2026-11-29",
+"desde_inicio": false
+},
+{
+"lugar": "CYH",
+"tipo": "cyh",
+"desde": "2026-11-30",
+"hasta": "2026-12-01",
 "desde_inicio": false
 }
 ]
@@ -13939,11 +14007,8 @@
 "PALENA SAN GREGORIO": 1.6,
 "MGH Nancagua": 1.7
 },
-"campo": "kunako",
-"estado": "asignado",
-"traslado": true,
-"segun_operacion": true,
-"ubicacion_aprendida": true
+"campo": null,
+"estado": "probable"
 },
 {
 "fecha": "2026-10-30",
@@ -14111,11 +14176,8 @@
 "Camilo del Real": 1.4,
 "Camilo Del Real": 1.7
 },
-"campo": "kunako",
-"estado": "asignado",
-"traslado": true,
-"segun_operacion": true,
-"ubicacion_aprendida": true
+"campo": null,
+"estado": "probable"
 },
 {
 "fecha": "2026-10-31",
@@ -14309,6 +14371,7 @@
 },
 "campo": "kunako",
 "estado": "asignado",
+"traslado": true,
 "segun_operacion": true,
 "ubicacion_aprendida": true
 },
@@ -14978,7 +15041,13 @@
 "El Quillay": 0.2
 },
 "campo": "el quillay",
-"estado": "confirmado"
+"estado": "resuelto",
+"estado_anterior": "confirmado",
+"campo_anterior": "el quillay",
+"resuelto_en": [
+"El Quillay 6"
+],
+"fecha_resuelto": "2026-12-01"
 },
 {
 "fecha": "2026-11-04",
@@ -15548,9 +15617,9 @@
 "labor": "Poda",
 "lat": -33.562466,
 "lon": -70.98337,
-"horas": 2.6,
+"horas": 0.49,
 "mapa": "https://www.google.com/maps?q=-33.562466,-70.983370",
-"ha": 2.99,
+"ha": 0.56,
 "muestras": [
 [
 -70.981587,
@@ -15750,10 +15819,18 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.4
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 2.99,
+"horas_original": 2.6,
+"parte_resuelta": 0.81,
+"resuelto_en": [
+"El Quillay 19"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-05",
@@ -16383,7 +16460,14 @@
 "El Quillay": 0.4
 },
 "campo": "el quillay",
-"estado": "confirmado"
+"estado": "resuelto",
+"estado_anterior": "confirmado",
+"campo_anterior": "el quillay",
+"resuelto_en": [
+"El Quillay 18",
+"El Quillay 17"
+],
+"fecha_resuelto": "2026-12-01"
 },
 {
 "fecha": "2026-11-09",
@@ -16645,9 +16729,9 @@
 "labor": "Poda",
 "lat": -33.562509,
 "lon": -70.981213,
-"horas": 4.9,
+"horas": 0.59,
 "mapa": "https://www.google.com/maps?q=-33.562509,-70.981213",
-"ha": 2.69,
+"ha": 0.32,
 "muestras": [
 [
 -70.98177,
@@ -16887,10 +16971,19 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.4
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 2.69,
+"horas_original": 4.9,
+"parte_resuelta": 0.88,
+"resuelto_en": [
+"El Quillay 17",
+"El Quillay 18"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-10",
@@ -17285,7 +17378,14 @@
 "El Quillay": 0.4
 },
 "campo": "el quillay",
-"estado": "confirmado"
+"estado": "resuelto",
+"estado_anterior": "confirmado",
+"campo_anterior": "el quillay",
+"resuelto_en": [
+"El Quillay 18",
+"El Quillay 14"
+],
+"fecha_resuelto": "2026-12-01"
 },
 {
 "fecha": "2026-11-11",
@@ -18117,7 +18217,18 @@
 "El Quillay": 0.2
 },
 "campo": "el quillay",
-"estado": "confirmado"
+"estado": "resuelto",
+"estado_anterior": "confirmado",
+"campo_anterior": "el quillay",
+"resuelto_en": [
+"El Quillay 14",
+"El Quillay 13",
+"El Quillay 17",
+"El Quillay 10",
+"El Quillay 7",
+"El Quillay 9"
+],
+"fecha_resuelto": "2026-12-01"
 },
 {
 "fecha": "2026-11-12",
@@ -18926,7 +19037,16 @@
 "El Quillay": 0.2
 },
 "campo": "el quillay",
-"estado": "confirmado"
+"estado": "resuelto",
+"estado_anterior": "confirmado",
+"campo_anterior": "el quillay",
+"resuelto_en": [
+"El Quillay 9",
+"El Quillay 13",
+"El Quillay 14",
+"El Quillay 8"
+],
+"fecha_resuelto": "2026-12-01"
 },
 {
 "fecha": "2026-11-16",
@@ -18934,9 +19054,9 @@
 "labor": "Poda",
 "lat": -33.55969,
 "lon": -70.979081,
-"horas": 5.0,
+"horas": 1.4,
 "mapa": "https://www.google.com/maps?q=-33.559690,-70.979081",
-"ha": 4.15,
+"ha": 1.16,
 "muestras": [
 [
 -70.981588,
@@ -19116,10 +19236,20 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.2
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 4.15,
+"horas_original": 5.0,
+"parte_resuelta": 0.72,
+"resuelto_en": [
+"El Quillay 8",
+"El Quillay 9",
+"El Quillay 13"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-16",
@@ -19312,9 +19442,9 @@
 "labor": "Picado",
 "lat": -33.558705,
 "lon": -70.978717,
-"horas": 2.66,
+"horas": 0.96,
 "mapa": "https://www.google.com/maps?q=-33.558705,-70.978717",
-"ha": 2.84,
+"ha": 1.02,
 "muestras": [
 [
 -70.981683,
@@ -19522,10 +19652,18 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.2
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 2.84,
+"horas_original": 2.66,
+"parte_resuelta": 0.64,
+"resuelto_en": [
+"El Quillay 6"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-17",
@@ -19533,9 +19671,9 @@
 "labor": "Poda",
 "lat": -33.560417,
 "lon": -70.980798,
-"horas": 3.19,
+"horas": 0.8,
 "mapa": "https://www.google.com/maps?q=-33.560417,-70.980798",
-"ha": 3.05,
+"ha": 0.76,
 "muestras": [
 [
 -70.981598,
@@ -19783,10 +19921,21 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.2
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 3.05,
+"horas_original": 3.19,
+"parte_resuelta": 0.75,
+"resuelto_en": [
+"El Quillay 13",
+"El Quillay 10",
+"El Quillay 7",
+"El Quillay 14"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-17",
@@ -20399,9 +20548,9 @@
 "labor": "Picado",
 "lat": -33.562875,
 "lon": -70.981133,
-"horas": 2.2,
+"horas": 0.77,
 "mapa": "https://www.google.com/maps?q=-33.562875,-70.981133",
-"ha": 1.9,
+"ha": 0.66,
 "muestras": [
 [
 -70.981545,
@@ -20649,10 +20798,19 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.4
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 1.9,
+"horas_original": 2.2,
+"parte_resuelta": 0.65,
+"resuelto_en": [
+"El Quillay 17",
+"El Quillay 18"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-18",
@@ -20660,9 +20818,9 @@
 "labor": "Poda",
 "lat": -33.560212,
 "lon": -70.981693,
-"horas": 3.2,
+"horas": 0.53,
 "mapa": "https://www.google.com/maps?q=-33.560212,-70.981693",
-"ha": 2.49,
+"ha": 0.41,
 "muestras": [
 [
 -70.981125,
@@ -20814,10 +20972,22 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.1
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 2.49,
+"horas_original": 3.2,
+"parte_resuelta": 0.83,
+"resuelto_en": [
+"El Quillay 13",
+"El Quillay 10",
+"El Quillay 12",
+"El Quillay 19",
+"El Quillay 14"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-18",
@@ -20825,9 +20995,9 @@
 "labor": "Picado",
 "lat": -33.562552,
 "lon": -70.981656,
-"horas": 2.13,
+"horas": 0.64,
 "mapa": "https://www.google.com/maps?q=-33.562552,-70.981656",
-"ha": 1.73,
+"ha": 0.52,
 "muestras": [
 [
 -70.98113,
@@ -21075,10 +21245,19 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.4
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 1.73,
+"horas_original": 2.13,
+"parte_resuelta": 0.7,
+"resuelto_en": [
+"El Quillay 17",
+"El Quillay 18"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-19",
@@ -21086,9 +21265,9 @@
 "labor": "Poda",
 "lat": -33.561118,
 "lon": -70.982884,
-"horas": 6.45,
+"horas": 1.86,
 "mapa": "https://www.google.com/maps?q=-33.561118,-70.982884",
-"ha": 6.31,
+"ha": 1.82,
 "muestras": [
 [
 -70.981393,
@@ -21276,10 +21455,21 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.2
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 6.31,
+"horas_original": 6.45,
+"parte_resuelta": 0.71,
+"resuelto_en": [
+"El Quillay 16",
+"El Quillay 19",
+"El Quillay 15",
+"El Quillay 11"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-19",
@@ -21544,9 +21734,9 @@
 "labor": "Picado",
 "lat": -33.562248,
 "lon": -70.982461,
-"horas": 2.17,
+"horas": 0.6,
 "mapa": "https://www.google.com/maps?q=-33.562248,-70.982461",
-"ha": 2.19,
+"ha": 0.6,
 "muestras": [
 [
 -70.981545,
@@ -21714,10 +21904,19 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.3
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 2.19,
+"horas_original": 2.17,
+"parte_resuelta": 0.72,
+"resuelto_en": [
+"El Quillay 17",
+"El Quillay 18"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-20",
@@ -21910,7 +22109,16 @@
 "El Quillay": 0.2
 },
 "campo": "el quillay",
-"estado": "confirmado"
+"estado": "resuelto",
+"estado_anterior": "confirmado",
+"campo_anterior": "el quillay",
+"resuelto_en": [
+"El Quillay 16",
+"El Quillay 19",
+"El Quillay 15",
+"El Quillay 12"
+],
+"fecha_resuelto": "2026-12-01"
 },
 {
 "fecha": "2026-11-20",
@@ -22095,9 +22303,9 @@
 "labor": "Picado",
 "lat": -33.560892,
 "lon": -70.979939,
-"horas": 1.83,
+"horas": 1.12,
 "mapa": "https://www.google.com/maps?q=-33.560892,-70.979939",
-"ha": 2.71,
+"ha": 1.66,
 "muestras": [
 [
 -70.98157,
@@ -22321,10 +22529,21 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.3
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 2.71,
+"horas_original": 1.83,
+"parte_resuelta": 0.39,
+"resuelto_en": [
+"El Quillay 14",
+"El Quillay 8",
+"El Quillay 13",
+"El Quillay 9"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-21",
@@ -22449,7 +22668,16 @@
 "El Quillay": 0.2
 },
 "campo": "el quillay",
-"estado": "confirmado"
+"estado": "resuelto",
+"estado_anterior": "confirmado",
+"campo_anterior": "el quillay",
+"resuelto_en": [
+"El Quillay 16",
+"El Quillay 19",
+"El Quillay 15",
+"El Quillay 12"
+],
+"fecha_resuelto": "2026-12-01"
 },
 {
 "fecha": "2026-11-23",
@@ -22710,7 +22938,16 @@
 "El Quillay": 0.2
 },
 "campo": "el quillay",
-"estado": "confirmado"
+"estado": "resuelto",
+"estado_anterior": "confirmado",
+"campo_anterior": "el quillay",
+"resuelto_en": [
+"El Quillay 16",
+"El Quillay 15",
+"El Quillay 19",
+"El Quillay 12"
+],
+"fecha_resuelto": "2026-12-01"
 },
 {
 "fecha": "2026-11-23",
@@ -22718,9 +22955,9 @@
 "labor": "Picado",
 "lat": -33.560343,
 "lon": -70.979561,
-"horas": 1.48,
+"horas": 0.39,
 "mapa": "https://www.google.com/maps?q=-33.560343,-70.979561",
-"ha": 2.37,
+"ha": 0.63,
 "muestras": [
 [
 -70.981498,
@@ -22968,10 +23205,23 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.3
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 2.37,
+"horas_original": 1.48,
+"parte_resuelta": 0.73,
+"resuelto_en": [
+"El Quillay 8",
+"El Quillay 9",
+"El Quillay 6",
+"El Quillay 14",
+"El Quillay 13",
+"El Quillay 18"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-23",
@@ -22979,9 +23229,9 @@
 "labor": "Picado",
 "lat": -33.560021,
 "lon": -70.97943,
-"horas": 1.86,
+"horas": 0.74,
 "mapa": "https://www.google.com/maps?q=-33.560021,-70.979430",
-"ha": 1.88,
+"ha": 0.74,
 "muestras": [
 [
 -70.981575,
@@ -23201,10 +23451,20 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.2
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 1.88,
+"horas_original": 1.86,
+"parte_resuelta": 0.6,
+"resuelto_en": [
+"El Quillay 9",
+"El Quillay 8",
+"El Quillay 13"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-24",
@@ -23212,9 +23472,9 @@
 "labor": "Picado",
 "lat": -33.560734,
 "lon": -70.980712,
-"horas": 1.38,
+"horas": 0.28,
 "mapa": "https://www.google.com/maps?q=-33.560734,-70.980712",
-"ha": 2.54,
+"ha": 0.51,
 "muestras": [
 [
 -70.981373,
@@ -23462,10 +23722,22 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.2
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 2.54,
+"horas_original": 1.38,
+"parte_resuelta": 0.8,
+"resuelto_en": [
+"El Quillay 10",
+"El Quillay 13",
+"El Quillay 14",
+"El Quillay 9",
+"El Quillay 8"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-24",
@@ -23473,9 +23745,9 @@
 "labor": "Picado",
 "lat": -33.560529,
 "lon": -70.980652,
-"horas": 1.13,
+"horas": 0.46,
 "mapa": "https://www.google.com/maps?q=-33.560529,-70.980652",
-"ha": 2.1,
+"ha": 0.85,
 "muestras": [
 [
 -70.981568,
@@ -23651,10 +23923,21 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.2
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 2.1,
+"horas_original": 1.13,
+"parte_resuelta": 0.6,
+"resuelto_en": [
+"El Quillay 14",
+"El Quillay 13",
+"El Quillay 10",
+"El Quillay 7"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-25",
@@ -23839,16 +24122,20 @@
 "El Quillay": 0.1
 },
 "campo": "el quillay",
-"estado": "confirmado",
+"estado": "resuelto",
 "ha_original": 2.95,
 "horas_original": 5.15,
 "parte_resuelta": 0.44,
 "resuelto_en": [
+"El Quillay 19",
 "El Quillay 4",
 "El Quillay 2",
-"El Quillay 3"
+"El Quillay 3",
+"El Quillay 16"
 ],
-"fecha_resuelto": "2026-11-28"
+"fecha_resuelto": "2026-12-01",
+"estado_anterior": "confirmado",
+"campo_anterior": "el quillay"
 },
 {
 "fecha": "2026-11-25",
@@ -23856,9 +24143,9 @@
 "labor": "Picado",
 "lat": -33.561032,
 "lon": -70.981431,
-"horas": 1.71,
+"horas": 0.73,
 "mapa": "https://www.google.com/maps?q=-33.561032,-70.981431",
-"ha": 3.01,
+"ha": 1.28,
 "muestras": [
 [
 -70.981233,
@@ -24082,10 +24369,21 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.2
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 3.01,
+"horas_original": 1.71,
+"parte_resuelta": 0.57,
+"resuelto_en": [
+"El Quillay 14",
+"El Quillay 13",
+"El Quillay 10",
+"El Quillay 16"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-25",
@@ -24093,9 +24391,9 @@
 "labor": "Picado",
 "lat": -33.560467,
 "lon": -70.981386,
-"horas": 2.22,
+"horas": 0.74,
 "mapa": "https://www.google.com/maps?q=-33.560467,-70.981386",
-"ha": 2.28,
+"ha": 0.76,
 "muestras": [
 [
 -70.981107,
@@ -24343,10 +24641,25 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.2
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 2.28,
+"horas_original": 2.22,
+"parte_resuelta": 0.67,
+"resuelto_en": [
+"El Quillay 13",
+"El Quillay 14",
+"El Quillay 10",
+"El Quillay 12",
+"El Quillay 11",
+"El Quillay 17",
+"El Quillay 16",
+"El Quillay 15"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-26",
@@ -24620,9 +24933,9 @@
 "labor": "Picado",
 "lat": -33.560838,
 "lon": -70.982086,
-"horas": 2.13,
+"horas": 0.56,
 "mapa": "https://www.google.com/maps?q=-33.560838,-70.982086",
-"ha": 2.58,
+"ha": 0.68,
 "muestras": [
 [
 -70.98113,
@@ -24798,10 +25111,25 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.2
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 2.58,
+"horas_original": 2.13,
+"parte_resuelta": 0.74,
+"resuelto_en": [
+"El Quillay 13",
+"El Quillay 19",
+"El Quillay 11",
+"El Quillay 16",
+"El Quillay 12",
+"El Quillay 18",
+"El Quillay 15",
+"El Quillay 10"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-26",
@@ -24809,9 +25137,9 @@
 "labor": "Picado",
 "lat": -33.560673,
 "lon": -70.982123,
-"horas": 1.83,
+"horas": 0.48,
 "mapa": "https://www.google.com/maps?q=-33.560673,-70.982123",
-"ha": 2.48,
+"ha": 0.65,
 "muestras": [
 [
 -70.981137,
@@ -24971,10 +25299,25 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.2
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 2.48,
+"horas_original": 1.83,
+"parte_resuelta": 0.74,
+"resuelto_en": [
+"El Quillay 13",
+"El Quillay 15",
+"El Quillay 19",
+"El Quillay 16",
+"El Quillay 12",
+"El Quillay 10",
+"El Quillay 11",
+"El Quillay 17"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
 },
 {
 "fecha": "2026-11-27",
@@ -25237,8 +25580,14 @@
 "luciano mallerauco": 1.8
 },
 "campo": "El Quillay",
-"estado": "asignado",
-"segun_operacion": true
+"estado": "resuelto",
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"resuelto_en": [
+"El Quillay 20"
+],
+"fecha_resuelto": "2026-12-01"
 },
 {
 "fecha": "2026-11-27",
@@ -25246,9 +25595,9 @@
 "labor": "Picado",
 "lat": -33.56018,
 "lon": -70.981449,
-"horas": 1.66,
+"horas": 0.31,
 "mapa": "https://www.google.com/maps?q=-33.560180,-70.981449",
-"ha": 1.93,
+"ha": 0.36,
 "muestras": [
 [
 -70.979475,
@@ -25408,10 +25757,194 @@
 "El Quillay"
 ],
 "distancias_km": {
-"El Quillay": 0.1
+"El Quillay": 0.0
 },
-"campo": "el quillay",
-"estado": "confirmado"
+"campo": "El Quillay",
+"estado": "asignado",
+"ha_original": 1.93,
+"horas_original": 1.66,
+"parte_resuelta": 0.82,
+"resuelto_en": [
+"El Quillay 10",
+"El Quillay 9",
+"El Quillay 16",
+"El Quillay 15",
+"El Quillay 19",
+"El Quillay 12",
+"El Quillay 13"
+],
+"fecha_resuelto": "2026-12-01",
+"segun_operacion": true
+},
+{
+"fecha": "2026-11-30",
+"maquina": "Tractor 10 Deutz Fahr 115",
+"labor": "Poda",
+"lat": -34.761574,
+"lon": -71.209634,
+"horas": 4.62,
+"mapa": "https://www.google.com/maps?q=-34.761574,-71.209634",
+"ha": 3.74,
+"muestras": [
+[
+-71.209822,
+-34.760788
+],
+[
+-71.209692,
+-34.760775
+],
+[
+-71.209555,
+-34.760923
+],
+[
+-71.209693,
+-34.760875
+],
+[
+-71.209407,
+-34.760988
+],
+[
+-71.209665,
+-34.760948
+],
+[
+-71.209538,
+-34.761063
+],
+[
+-71.209677,
+-34.761057
+],
+[
+-71.209593,
+-34.761148
+],
+[
+-71.20946,
+-34.76114
+],
+[
+-71.20937,
+-34.76125
+],
+[
+-71.209755,
+-34.76119
+],
+[
+-71.209407,
+-34.761325
+],
+[
+-71.209628,
+-34.761287
+],
+[
+-71.209798,
+-34.761378
+],
+[
+-71.209777,
+-34.761388
+],
+[
+-71.20954,
+-34.761492
+],
+[
+-71.209902,
+-34.761467
+],
+[
+-71.209553,
+-34.761578
+],
+[
+-71.209795,
+-34.761512
+],
+[
+-71.208882,
+-34.761688
+],
+[
+-71.208963,
+-34.761678
+],
+[
+-71.20969,
+-34.761713
+],
+[
+-71.209593,
+-34.761695
+],
+[
+-71.20971,
+-34.761782
+],
+[
+-71.209698,
+-34.761777
+],
+[
+-71.209613,
+-34.761905
+],
+[
+-71.209715,
+-34.761857
+],
+[
+-71.209612,
+-34.761983
+],
+[
+-71.209738,
+-34.761952
+],
+[
+-71.209633,
+-34.762027
+],
+[
+-71.209867,
+-34.762033
+],
+[
+-71.20965,
+-34.762168
+],
+[
+-71.210053,
+-34.762093
+],
+[
+-71.209598,
+-34.76222
+],
+[
+-71.20988,
+-34.762175
+],
+[
+-71.209558,
+-34.762298
+],
+[
+-71.210018,
+-34.762277
+]
+],
+"comuna": "Chépica",
+"opciones": [],
+"distancias_km": {},
+"campo": "Agricola Santa Amelia de Auquinco",
+"estado": "asignado",
+"segun_operacion": true
 }
 ]
 }
