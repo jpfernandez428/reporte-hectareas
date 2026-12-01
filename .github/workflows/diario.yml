@@ -128,7 +128,10 @@ jobs:
         run: |
           git config user.name "Reporte automatico"
           git config user.email "actions@users.noreply.github.com"
-          git add memoria_hileras docs/datos
+          # config.json: el paso "Trabajo sin geocerca" marca los lugares confirmados que ya
+          # tienen geocerca ("ya tiene geocerca: ..."); sin subirlo, el pull --rebase falla
+          # (corrida del 01-12-2026, El Quillay 6-20).
+          git add memoria_hileras docs/datos config.json
           # Solo se sube si hay resultados nuevos; antes se integra lo que se
           # haya subido a GitHub mientras corria (ej. un cambio de codigo).
           if ! git diff --staged --quiet; then
