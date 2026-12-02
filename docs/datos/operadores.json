@@ -1910,6 +1910,53 @@
     "implemento": "PICKER R",
     "operador": "Pirincho"
    }
+  },
+  "2026-12-02": {
+   "Podadora 1": {
+    "campo": "el quillay",
+    "implemento": "ESTRELLA",
+    "operador": "Alberto"
+   },
+   "Shacker SBS 10": {
+    "campo": "Taller",
+    "implemento": "Shaker",
+    "operador": "Carlos S"
+   },
+   "Shacker SBS 7": {
+    "campo": "Taller",
+    "implemento": "Shaker",
+    "operador": "Gaston H"
+   },
+   "Shacker SBS 9": {
+    "campo": "Taller",
+    "implemento": "Shaker",
+    "operador": "Gaston H"
+   },
+   "Tractor 10 Deutz Fahr 115": {
+    "campo": "Agricola Santa Amelia de Auquinco",
+    "implemento": "ESTRELLA",
+    "operador": "Carlos S"
+   },
+   "Tractor 12 Agrotron 185": {
+    "campo": "Hornillas",
+    "implemento": "Encamellonadora",
+    "operador": "jorge mella"
+   },
+   "Tractor 16 Kubota 108": {
+    "campo": "el quillay",
+    "implemento": "PICKER R",
+    "operador": "Beño"
+   },
+   "Tractor 17 Kubota 108": {
+    "campo": "Taller",
+    "implemento": "PICKER R",
+    "operador": "Beño"
+   },
+   "Tractor 8 Kubota 108": {
+    "campo": "el quillay",
+    "implemento": "PICKER R",
+    "operador": "Pirincho"
+   }
   }
  }
 }
