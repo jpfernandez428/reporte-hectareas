@@ -499,6 +499,101 @@ def operacion_segun_traslados(operacion, estadias):
 FRACCION_RESUELTO = 0.9   # pasadas dentro de geocercas en uso para "resuelto" completo
 FRACCION_PARCIAL = 0.1    # desde aqui, solo queda sin geocerca la parte de afuera
 
+# Trabajo o transporte en la parte de AFUERA de un trabajo que ya cae en parte (10-90 %)
+# dentro de cuarteles (regla del usuario 01-12-2026, El Quillay): afuera solo cuenta como
+# trabajo lo que forma hileras paralelas; los caminos entre cuarteles y las pasadas
+# repetidas sobre la misma linea son transporte. Los campos sin cuarteles no se tocan.
+# Resultado para el mapa del informe en docs/datos/sin_geocerca_afuera.json.
+RUTA_AFUERA = os.path.join(rh.CARPETA_DATOS, "sin_geocerca_afuera.json")
+HILERA_LARGO_MIN_M = 25       # pedazo de pasada afuera que puede ser una hilera
+HILERA_MISMA_LINEA_M = 2.0    # dos pasadas a menos de esto son la misma linea (repetida)
+HILERA_SEP_MIN_M, HILERA_SEP_MAX_M = 2.0, 8.0   # distancia entre hileras vecinas
+HILERA_ANGULO_MAX = 12        # grados para considerar dos lineas paralelas
+HILERA_MIN_LINEAS = 4         # al menos 4 hileras distintas...
+HILERA_MIN_ANCHO_M = 12       # ...que cubran al menos 12 m de ancho
+HILERA_PAREJO = 0.7           # espaciado parejo: 70 % de los saltos a +-50 % de la mediana
+
+
+def _a_metros(p, o):
+    return ((p[0] - o[0]) * 111320 * math.cos(math.radians(o[1])), (p[1] - o[1]) * 110540)
+
+
+def hileras_afuera(lineas, geos):
+    """Separa la parte de afuera de las pasadas ([lon1, lat1, lon2, lat2]) en trabajo
+    (hileras paralelas con espaciado parejo) y transporte. Devuelve (metros totales de
+    las pasadas, metros de trabajo afuera, lineas de trabajo, lineas de transporte)."""
+    if not lineas:
+        return 0.0, 0.0, [], []
+    o = (lineas[0][0], lineas[0][1])
+    cerca = [g for g in geos.values()
+             if g["bbox"][0] - 0.03 <= o[0] <= g["bbox"][2] + 0.03 and g["bbox"][1] - 0.03 <= o[1] <= g["bbox"][3] + 0.03]
+    def adentro(p):
+        return any(g["bbox"][0] <= p[0] <= g["bbox"][2] and g["bbox"][1] <= p[1] <= g["bbox"][3]
+                   and rh.punto_en_poligono(p, g["contorno"]) for g in cerca)
+    total, piezas = 0.0, []
+    for x1, y1, x2, y2 in lineas:
+        largo = math.hypot(*_a_metros((x2, y2), (x1, y1))); total += largo
+        n = max(1, min(400, math.ceil(largo / 5)))
+        P = lambda k: (x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n)
+        ini = None
+        for k in range(n + 1):
+            fuera = k < n and not adentro(((P(k)[0] + P(k + 1)[0]) / 2, (P(k)[1] + P(k + 1)[1]) / 2))
+            if fuera and ini is None: ini = P(k)
+            if not fuera and ini is not None: piezas.append((ini, P(k))); ini = None
+    datos = []
+    for a, b in piezas:
+        pa, pb = _a_metros(a, o), _a_metros(b, o)
+        L = math.hypot(pb[0] - pa[0], pb[1] - pa[1])
+        if L < 1: continue
+        ang = math.degrees(math.atan2(pb[1] - pa[1], pb[0] - pa[0])) % 180
+        datos.append({"a": a, "b": b, "pa": pa, "pb": pb, "L": L, "ang": ang})
+    def paralelas(p, q):
+        d = abs(p["ang"] - q["ang"]); return min(d, 180 - d) <= HILERA_ANGULO_MAX
+    def ejes(p):
+        th = math.radians(p["ang"]); return (math.cos(th), math.sin(th)), (-math.sin(th), math.cos(th))
+    def desplazamiento(q, nn):
+        return ((q["pa"][0] + q["pb"][0]) / 2) * nn[0] + ((q["pa"][1] + q["pb"][1]) / 2) * nn[1]
+    # 1) Pasadas repetidas sobre la misma linea: se juntan (cuenta una).
+    distintas = []
+    for p in sorted((d for d in datos if d["L"] >= HILERA_LARGO_MIN_M), key=lambda d: -d["L"]):
+        _, nn = ejes(p)
+        if not any(paralelas(p, q) and abs(desplazamiento(p, ejes(q)[1]) - desplazamiento(q, ejes(q)[1])) < HILERA_MISMA_LINEA_M
+                   for q in distintas):
+            distintas.append(p)
+    # 2) Hileras: lineas distintas paralelas, vecinas a 2-8 m, con largo en comun.
+    ady = {i: set() for i in range(len(distintas))}
+    for i, p in enumerate(distintas):
+        u, nn = ejes(p)
+        for j in range(i + 1, len(distintas)):
+            q = distintas[j]
+            if not paralelas(p, q): continue
+            d = abs(desplazamiento(q, nn) - desplazamiento(p, nn))
+            s1 = sorted([p["pa"][0] * u[0] + p["pa"][1] * u[1], p["pb"][0] * u[0] + p["pb"][1] * u[1]])
+            s2 = sorted([q["pa"][0] * u[0] + q["pa"][1] * u[1], q["pb"][0] * u[0] + q["pb"][1] * u[1]])
+            if HILERA_SEP_MIN_M <= d <= HILERA_SEP_MAX_M and min(s1[1], s2[1]) - max(s1[0], s2[0]) >= 0.5 * min(p["L"], q["L"]):
+                ady[i].add(j); ady[j].add(i)
+    trabajo, visto = set(), set()
+    for i in range(len(distintas)):
+        if i in visto: continue
+        comp, pila = [], [i]
+        while pila:
+            k = pila.pop()
+            if k in visto: continue
+            visto.add(k); comp.append(k); pila.extend(ady[k])
+        if len(comp) < HILERA_MIN_LINEAS: continue
+        _, nn = ejes(distintas[comp[0]])
+        offs = sorted(desplazamiento(distintas[c], nn) for c in comp)
+        saltos = [b - a for a, b in zip(offs, offs[1:])]
+        med = sorted(saltos)[len(saltos) // 2]
+        parejo = sum(1 for x in saltos if 0.5 * med <= x <= 1.5 * med) / len(saltos)
+        if offs[-1] - offs[0] >= HILERA_MIN_ANCHO_M and HILERA_SEP_MIN_M <= med <= HILERA_SEP_MAX_M and parejo >= HILERA_PAREJO:
+            trabajo |= set(comp)
+    redondo = lambda a, b: [round(a[0], 6), round(a[1], 6), round(b[0], 6), round(b[1], 6)]
+    lin_trabajo = [redondo(distintas[i]["a"], distintas[i]["b"]) for i in sorted(trabajo)]
+    lin_trab_set = {id(distintas[i]) for i in trabajo}
+    lin_transporte = [redondo(d["a"], d["b"]) for d in datos if id(d) not in lin_trab_set]
+    return total, sum(distintas[i]["L"] for i in trabajo), lin_trabajo, lin_transporte
+
 
 def dentro_de_geocercas(puntos, geos):
     """{geocerca: n de puntos dentro} y total de puntos dentro."""
@@ -513,7 +608,7 @@ def dentro_de_geocercas(puntos, geos):
     return cuenta, total
 
 
-def resolver(trabajos, geos, hoy, reglas=None):
+def resolver(trabajos, geos, hoy, reglas=None, pasadas=None, afuera=None):
     """Regla permanente (usuario 28-oct-2026): el trabajo sin geocerca cuyas
     pasadas caen dentro de geocercas en uso (por ejemplo, creadas despues) pasa
     a "resuelto: ahora en <geocerca>" y deja de sumarse en las ~ha estimadas,
@@ -535,12 +630,29 @@ def resolver(trabajos, geos, hoy, reglas=None):
             cambios.append(("resuelto", t, donde, f))
             t["estado_anterior"], t["campo_anterior"] = t.get("estado"), t.get("campo")
             t["estado"], t["resuelto_en"], t["fecha_resuelto"] = "resuelto", donde, hoy
-        elif not t.get("parte_resuelta") or f > t["parte_resuelta"]:
-            cambios.append(("parcial", t, donde, f))
-            t.setdefault("ha_original", t["ha"]); t.setdefault("horas_original", t["horas"])
-            t["ha"] = round(t["ha_original"] * (1 - f), 2)
-            t["horas"] = round(t["horas_original"] * (1 - f), 2)
-            t["parte_resuelta"], t["resuelto_en"], t["fecha_resuelto"] = round(f, 2), donde, hoy
+        else:
+            if not t.get("parte_resuelta") or f > t["parte_resuelta"]:
+                cambios.append(("parcial", t, donde, f))
+                t.setdefault("ha_original", t["ha"]); t.setdefault("horas_original", t["horas"])
+                t["ha"] = round(t["ha_original"] * (1 - f), 2)
+                t["horas"] = round(t["horas_original"] * (1 - f), 2)
+                t["parte_resuelta"], t["resuelto_en"], t["fecha_resuelto"] = round(f, 2), donde, hoy
+            # Afuera: solo las hileras paralelas son trabajo; el resto es transporte.
+            lineas = (pasadas or {}).get(clave_pasadas(t))
+            if lineas:
+                total_m, trabajo_m, lin_t, lin_x = hileras_afuera(lineas, geos)
+                if total_m and trabajo_m == 0:
+                    cambios.append(("resuelto", t, donde, f))
+                    t["estado_anterior"], t["campo_anterior"] = t.get("estado"), t.get("campo")
+                    t["estado"], t["resuelto_en"], t["fecha_resuelto"] = "resuelto", donde, hoy
+                    t["motivo_resuelto"] = "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
+                elif total_m:
+                    fr = min(1 - t["parte_resuelta"], trabajo_m / total_m)
+                    t["ha"] = round(t["ha_original"] * fr, 2)
+                    t["horas"] = round(t["horas_original"] * fr, 2)
+                    t["afuera_hileras"] = round(fr, 2)
+                    if afuera is not None:
+                        afuera[clave_pasadas(t)] = {"trabajo": lin_t, "transporte": lin_x}
     for r in reglas or []:
         if r.get("resuelto"):
             continue
@@ -634,9 +746,22 @@ def main(con_direcciones=True, solo_revisar=False):
     from datetime import datetime as _dt
     hoy = _dt.now(rh.ZONA_HORARIA).date().isoformat()
     reglas = [dict(r) for r in rh.CONFIG.get("lugares_confirmados", [])]
-    cambios = resolver(list(por_clave.values()), geos, hoy, reglas)
+    pasadas = {}
+    if os.path.exists(RUTA_PASADAS):
+        with open(RUTA_PASADAS, "r", encoding="utf-8") as f:
+            pasadas = json.load(f)
+    for a in alertas:
+        if isinstance(a.get("trazos"), list) and a["trazos"]:
+            pasadas[clave_pasadas(a)] = a["trazos"]
+    afuera = {}
+    cambios = resolver(list(por_clave.values()), geos, hoy, reglas, pasadas, afuera)
     if solo_revisar:
         return cambios
+    try:
+        with open(RUTA_AFUERA, "w", encoding="utf-8") as f:
+            json.dump(dict(sorted(afuera.items())), f, ensure_ascii=False, separators=(",", ":"))
+    except Exception as e:
+        print(f"No se pudo guardar el trabajo y transporte de afuera ({e}).")
     if any(c[0] == "lugar" for c in cambios):
         import confirmar
         confirmar.guardar_reglas(reglas)

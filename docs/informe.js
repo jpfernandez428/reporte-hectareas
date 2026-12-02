@@ -307,7 +307,7 @@ function resumenDe(filas, cuarteles) {
 }
 
 // ---------------- Excel ----------------
-async function informeExcel(campos, desde, hasta, maquinas, excluidos, editados) {
+async function informeExcel(campos, desde, hasta, maquinas, excluidos, editados, incluirSG = false) {
   await cargarScript(LIBS_INFORME.exceljs);
   const { filas, cuarteles } = datosInforme(campos.map(c => c.raiz), desde, hasta, maquinas, excluidos, editados);
   const wb = new ExcelJS.Workbook();
@@ -358,7 +358,8 @@ async function informeExcel(campos, desde, hasta, maquinas, excluidos, editados)
      ...(maquinas && maquinas.length ? [['Máquinas', textoMaquinas(maquinas)]] : [])]
       .forEach(([k, v], i) => { ws.getCell(2 + i, 1).value = k; ws.getCell(2 + i, 1).font = { bold: true, size: 10, color: { argb: 'FF555555' } }; ws.getCell(2 + i, 2).value = v; });
     ws.getCell(7, 1).value = 'Indicadores principales'; ws.getCell(7, 1).font = { size: 12, bold: true, color: { argb: 'FF' + INF_VERDE } };
-    const haSG = sinGeocercaInforme(campos.filter(c => conCampo || camposTxt.includes(c.nombre)), desde, hasta, maquinas).reduce((t, x) => t + x.ha, 0);
+    // Casilla "Incluir trabajo sin geocerca" (pedido del usuario 01-12-2026, desmarcada por defecto).
+    const haSG = !incluirSG ? 0 : sinGeocercaInforme(campos.filter(c => conCampo || camposTxt.includes(c.nombre)), desde, hasta, maquinas).reduce((t, x) => t + x.ha, 0);
     [...indicadoresDe(r).map(([k, v, t]) => [k, v, t === 'ha' ? NUM : t === 'h' ? '#,##0.0' : '0']),
      ...(haSG > 0 ? [['Ha estimadas sin geocerca (no sumadas)', haSG, NUM]] : [])].forEach(([k, v, f], j) => {
       const a = ws.getCell(8, j + 1), b = ws.getCell(9, j + 1);
@@ -447,8 +448,8 @@ async function informeExcel(campos, desde, hasta, maquinas, excluidos, editados)
     [null, null, FEC, null, null, NUM, null], ['Total', null, null, null, null, det.reduce((t, d) => t + d.area_trabajada_ha, 0), null]);
   ws.autoFilter = { from: 'A4', to: `G${4 + det.length}` };
   [14, 16, 12, 12, 32, 12, 22].forEach((w, j) => { ws.getColumn(j + 1).width = w; });
-  // Trabajo sin geocerca (estimado, aparte)
-  const sg = sinGeocercaInforme(campos, desde, hasta, maquinas);
+  // Trabajo sin geocerca (estimado, aparte), solo con la casilla "Incluir trabajo sin geocerca"
+  const sg = incluirSG ? sinGeocercaInforme(campos, desde, hasta, maquinas) : [];
   if (sg.length) {
     ws = wb.addWorksheet('Sin geocerca (estimado)', { views: [{ state: 'frozen', ySplit: 4, showGridLines: false }],
       pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
@@ -679,6 +680,51 @@ async function dibujarMapaRecorrido(trazos, puntos, ancho, alto) {
   return { imagen: lienzo.toDataURL('image/jpeg', 0.85), conSatelite };
 }
 
+// Mapa del trabajo sin geocerca de un campo CON cuarteles (pedido del usuario 01-12-2026):
+// imagen satelital, contorno blanco de los cuarteles del campo (sin oscurecer lo de afuera)
+// y el trabajo sin geocerca en naranja: trazos de sus pasadas (lineas [lon1, lat1, lon2, lat2])
+// o, si un trabajo no los tiene, sus puntos de muestra. Solo lo que queda fuera de los cuarteles.
+const COLOR_SIN_GEOCERCA = '#FF8A00';
+async function dibujarMapaSinGeocerca(contornos, trazos, puntos, ancho, alto, transporte = []) {
+  const zona = [...Object.values(contornos).flat(), ...[...trazos, ...transporte].flatMap(l => [[l[0], l[1]], [l[2], l[3]]]), ...puntos];
+  const { lienzo, ctx, T, conSatelite } = await fondoSatelital(zona, ancho, alto, 0.06, 300);
+  const poligonos = Object.fromEntries(Object.entries(contornos).map(([n, c]) => [n, c.map(T)]));
+  ctx.lineJoin = 'round';
+  for (const pts of Object.values(poligonos)) {
+    ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath();
+    ctx.lineWidth = ancho / 400; ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)'; ctx.stroke();
+    ctx.lineWidth = ancho / 800; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+  }
+  // Transporte (caminos y pasadas repetidas fuera de los cuarteles): gris punteado, no cuenta.
+  if (transporte.length) {
+    ctx.lineCap = 'round'; ctx.setLineDash([ancho / 220, ancho / 270]); ctx.strokeStyle = 'rgba(215, 215, 215, 0.9)'; ctx.lineWidth = ancho / 900;
+    ctx.beginPath();
+    for (const l of transporte) { const a = T([l[0], l[1]]), b = T([l[2], l[3]]); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  ctx.lineCap = 'round'; ctx.strokeStyle = COLOR_SIN_GEOCERCA; ctx.fillStyle = COLOR_SIN_GEOCERCA; ctx.globalAlpha = 0.95;
+  ctx.lineWidth = Math.max(4, ancho / 450);
+  ctx.beginPath();
+  for (const l of trazos) { const a = T([l[0], l[1]]), b = T([l[2], l[3]]); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+  ctx.stroke();
+  const r = Math.max(5, ancho / 300);
+  for (const p of puntos) { const [x, y] = T(p); ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  // Numero de cada cuartel, chico, para ubicarse
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const px = Math.round(ancho / 120);
+  ctx.font = `bold ${px}px Helvetica, Arial, sans-serif`;
+  for (const [n, pts] of Object.entries(poligonos)) {
+    let p = centroEtiqueta(pts);
+    if (!dentro(p, pts)) p = pts.reduce((s, q) => [s[0] + q[0] / pts.length, s[1] + q[1] / pts.length], [0, 0]);
+    const etiqueta = (n.match(/(\d+)\s*$/) || [null, n])[1];
+    ctx.lineWidth = px / 4; ctx.strokeStyle = 'rgba(0, 0, 0, 0.85)'; ctx.strokeText(etiqueta, p[0], p[1]);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillText(etiqueta, p[0], p[1]);
+  }
+  if (conSatelite) atribucionEsri(ctx, ancho, alto);
+  return { imagen: lienzo.toDataURL('image/jpeg', 0.85), conSatelite };
+}
+
 async function dibujarMapaSatelital(nombres, contornos, estado, pasadas, ancho, alto) {
   const { lienzo, ctx, T, conSatelite } = await fondoSatelital(nombres.flatMap(n => contornos[n]), ancho, alto);
 
@@ -767,7 +813,7 @@ async function logoInforme() {
 }
 
 // ---------------- PDF ----------------
-async function informePdf(campos, desde, hasta, maquinas, excluidos, editados) {
+async function informePdf(campos, desde, hasta, maquinas, excluidos, editados, incluirSG = false) {
   await cargarScript(LIBS_INFORME.jspdf);
   await cargarScript(LIBS_INFORME.autotable);
   if (!geocercasInforme) {
@@ -828,11 +874,12 @@ async function informePdf(campos, desde, hasta, maquinas, excluidos, editados) {
     let yT = yK + 26;
     // Decision A (usuario 26-nov-2026): lo estimado sin geocerca de un campo con cuarteles va
     // en una linea aparte, nunca sumado al total.
-    const aparte = sinGeocercaInforme(campos.filter(c => camposLista.includes(c.nombre)), desde, hasta, maquinas);
+    // Solo con la casilla "Incluir trabajo sin geocerca" (pedido del usuario 01-12-2026).
+    const aparte = !incluirSG ? [] : sinGeocercaInforme(campos.filter(c => camposLista.includes(c.nombre)), desde, hasta, maquinas);
     const haAparte = aparte.reduce((t, x) => t + x.ha, 0);
     if (haAparte > 0) {
       doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...GRIS);
-      doc.text(`Además: ≈ ${n2(haAparte)} ha estimadas de trabajo fuera de los cuarteles dibujados en este período ` +
+      doc.text(`Además: ~${n2(haAparte)} ha estimadas de trabajo fuera de los cuarteles dibujados en este período ` +
                '(no sumadas al total; detalle al final del informe).', 12, yK + 23.5);
       yT += 4;
     }
@@ -974,7 +1021,7 @@ async function informePdf(campos, desde, hasta, maquinas, excluidos, editados) {
       await mapas(c, cs, fs);
     }
   }
-  const sg = sinGeocercaInforme(campos, desde, hasta, maquinas);
+  const sg = incluirSG ? sinGeocercaInforme(campos, desde, hasta, maquinas) : [];
   if (sg.length) {
     doc.addPage();
     doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(...VERDE);
@@ -986,6 +1033,78 @@ async function informePdf(campos, desde, hasta, maquinas, excluidos, editados) {
       headStyles: { fillColor: VERDE, textColor: 255, fontStyle: 'bold' }, alternateRowStyles: { fillColor: [242, 245, 242] },
       head: [['Fecha', 'Máquina', 'Campo', 'Lugar', 'Horas', 'Ha estimadas']],
       body: sg.map(t => [fechaCl(t.fecha), t.maquina, t.campoTxt, t.comuna || '', n2(t.horas), '~' + n2(t.ha)]) });
+    await mapasSinGeocerca(sg, doc.lastAutoTable.finalY);
+  }
+
+  // Mapa del trabajo sin geocerca, uno por campo (pedido del usuario 01-12-2026): en la misma
+  // pagina de la tabla si queda espacio (pocas filas), si no en una pagina aparte.
+  // Parte de una pasada [lon1, lat1, lon2, lat2] que queda fuera de los cuarteles: se corta en
+  // pedazos de ~5 m y se juntan los pedazos seguidos que caen afuera (una pasada que cruza un
+  // cuartel no se pinta adentro).
+  function tramosAfuera(seg, adentro) {
+    const [x1, y1, x2, y2] = seg;
+    const largo = Math.hypot((x2 - x1) * 111320 * Math.cos(y1 * Math.PI / 180), (y2 - y1) * 110540);
+    const n = Math.max(1, Math.min(400, Math.ceil(largo / 5)));
+    const punto = k => [x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n];
+    const out = []; let ini = null;
+    for (let k = 0; k < n; k++) {
+      const a = punto(k), b = punto(k + 1), fuera = !adentro([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+      if (fuera && ini === null) ini = a;
+      if (!fuera && ini !== null) { out.push([ini[0], ini[1], a[0], a[1]]); ini = null; }
+    }
+    if (ini !== null) out.push([ini[0], ini[1], x2, y2]);
+    return out;
+  }
+
+  async function mapasSinGeocerca(sg, yTabla) {
+    const pasadasSG = await cargarPasadasSG();
+    // Trabajos que ya caen en parte dentro de cuarteles: sin_geocerca.py separa afuera el
+    // trabajo (hileras paralelas) del transporte (regla del usuario 01-12-2026).
+    let separado = {};
+    try { const r = await fetch('datos/sin_geocerca_afuera.json?_=' + Date.now()); if (r.ok) separado = await r.json(); } catch (e) { separado = {}; }
+    const enUso = Object.values(geocercasInforme).map(g => g.contorno);
+    const adentro = p => enUso.some(c => dentro(p, c));
+    const porCampo = {};
+    for (const t of sg) {
+      const c = campoTrabajoSG(t); if (!c) continue;
+      const x = porCampo[c.id] = porCampo[c.id] || { nombre: c.nombre, trazos: [], puntos: [], transporte: [] };
+      const sep = separado[clavePasadasSG(t)];
+      const l = pasadasSG[clavePasadasSG(t)];
+      if (sep) { x.trazos.push(...(sep.trabajo || [])); x.transporte.push(...(sep.transporte || [])); }
+      else if (l && l.length) for (const seg of l) x.trazos.push(...tramosAfuera(seg, adentro));
+      else x.puntos.push(...((t.muestras || []).length ? t.muestras : [[t.lon, t.lat]]).filter(p => !adentro(p)));
+    }
+    let y = yTabla + 6;
+    for (const [id, x] of Object.entries(porCampo)) {
+      if (!x.trazos.length && !x.puntos.length && !x.transporte.length) continue;
+      const contornos = Object.fromEntries(Object.entries(geocercasInforme).filter(([n]) => campoDe(n).id === id).map(([n, g]) => [n, g.contorno]));
+      // Alto del mapa: lo que queda en la pagina (hasta y = 188, dejando la leyenda); minimo 80 mm.
+      let alto = 188 - (y + 6);
+      if (alto < 80) { doc.addPage(); y = 10; alto = 160; }
+      alto = Math.min(alto, 160);
+      const ancho = Math.min(273, alto * 273 / 160);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(...VERDE);
+      doc.text(`Mapa del trabajo sin geocerca – campo ${x.nombre} (${fechaCl(desde)} al ${fechaCl(hasta)})`, 12, y + 4);
+      const { imagen, conSatelite } = await dibujarMapaSinGeocerca(contornos, x.trazos, x.puntos, Math.round(ancho * 10), Math.round(alto * 10), x.transporte);
+      doc.addImage(imagen, 'JPEG', 12, y + 6, ancho, alto, undefined, 'FAST');
+      let yl = y + 6 + alto + 4.5;
+      doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+      doc.setFillColor(COLOR_SIN_GEOCERCA); doc.rect(12, yl - 3, 4, 4, 'F');
+      doc.text('Trabajo sin geocerca (estimado, no sumado al total)', 18, yl);
+      let xl = 18 + doc.getTextWidth('Trabajo sin geocerca (estimado, no sumado al total)') + 7;
+      doc.setDrawColor(90, 90, 90); doc.setLineWidth(0.3); doc.setFillColor(255, 255, 255); doc.rect(xl, yl - 3, 4, 4, 'FD');
+      doc.text('Contorno blanco: cuarteles del campo', xl + 6, yl);
+      if (x.transporte.length) {
+        xl += 6 + doc.getTextWidth('Contorno blanco: cuarteles del campo') + 7;
+        doc.setDrawColor(150, 150, 150); doc.setLineWidth(0.6); doc.setLineDashPattern([1.2, 1], 0); doc.line(xl, yl - 1, xl + 6, yl - 1); doc.setLineDashPattern([], 0);
+        doc.text('Gris punteado: transporte (caminos y pasadas repetidas, no cuenta)', xl + 8, yl);
+      }
+      doc.setFontSize(7.5); doc.setTextColor(...GRIS);
+      const nota = (conSatelite ? ESRI_ATRIBUCION + '. ' : 'Sin imagen satelital (no se pudo descargar). ') +
+        'Recorrido GPS (Wialon) fuera de los cuarteles dibujados; las hectáreas son estimadas con las horas y el rendimiento real de cada máquina.';
+      doc.text(doc.splitTextToSize(nota, 273), 12, yl + 4.5);
+      y = 210;  // el siguiente campo, en pagina aparte
+    }
   }
   // Pie de pagina: solo el numero de pagina.
   const paginas = doc.getNumberOfPages();
@@ -1031,6 +1150,8 @@ function abrirInforme() {
   if (!document.getElementById('informeHasta').value) document.getElementById('informeHasta').value = ultimo;
   if (!document.getElementById('informeDesde').value) document.getElementById('informeDesde').value = ultimo.slice(0, 8) + '01';
   document.getElementById('informeAviso').textContent = '';
+  const casillaSG = document.getElementById('informeIncluirSG');
+  if (casillaSG) casillaSG.checked = false;   // desmarcada por defecto cada vez que se abre
   actualizarVistaPrevia();
 }
 function maquinasInforme() {
@@ -1046,6 +1167,7 @@ function pedidoInforme() {
     desde: document.getElementById('informeDesde').value,
     hasta: document.getElementById('informeHasta').value,
     maquinas: maquinasInforme(),
+    incluirSG: !!(document.getElementById('informeIncluirSG') || {}).checked,
   };
 }
 
@@ -1053,7 +1175,7 @@ function actualizarVistaPrevia() {
   const caja = document.getElementById('informeVistaPrevia');
   const panel = document.getElementById('panelInforme');
   if (!caja || !panel || panel.hidden) return;
-  const { campos, desde, hasta, maquinas } = pedidoInforme();
+  const { campos, desde, hasta, maquinas, incluirSG } = pedidoInforme();
   const textoMaq = maquinas.length ? `Máquinas (del filtro de arriba): ${escaparXml(textoMaquinas(maquinas))}`
     : 'Máquinas: todas (para elegir algunas, márcalas en el filtro de arriba)';
   if (!campos.length || !desde || !hasta || desde > hasta) {
@@ -1102,6 +1224,9 @@ function actualizarVistaPrevia() {
         <td class="num">${areaTxt}</td><td class="num">${n2(r.total)}</td><td></td><td>${r.soloEstimado ? '' : r.completos + ' completos'}</td></tr></tfoot>
     </table></div>
     <label class="vp-todos"><input type="checkbox" ${marcadas === todas.length ? 'checked' : ''} onchange="marcarTodasInforme(this.checked)"> Marcar o desmarcar todos</label>
+    ${(() => { const sgv = sinGeocercaInforme(campos, desde, hasta, maquinas); if (!sgv.length) return '';
+      const ha = n2(sgv.reduce((t, x) => t + x.ha, 0));
+      return `<div class="vp-ayuda">Trabajo sin geocerca en este período: ~${ha} ha estimadas en ${sgv.length} día${sgv.length === 1 ? '' : 's'}-máquina · ${incluirSG ? '<b>se incluye</b> en el informe (tabla y mapa aparte, no sumado al total)' : 'no se incluye (marca "Incluir trabajo sin geocerca" para agregarlo)'}.</div>`; })()}
     <div class="vp-total">Total del informe: <b>${n2(r.total)} ha</b> trabajadas${r.soloEstimado ? ' (aprox.)' : ''} · área ${areaTxt}${areaTxt === '—' ? '' : ' ha'}${r.soloEstimado ? '' : ` · ${r.completos} completos`} · ${marcadas} de ${todas.length} cuarteles marcados</div>
     <details class="vp-dias" ${informeDiasAbierto ? 'open' : ''} ontoggle="informeDiasAbierto = this.open">
       <summary>Trabajo por día (${dias.length} días)</summary>
@@ -1144,7 +1269,7 @@ function marcarTodasInforme(marcar) {
 }
 
 async function generarInforme(tipo) {
-  const { campos, desde, hasta, maquinas } = pedidoInforme();
+  const { campos, desde, hasta, maquinas, incluirSG } = pedidoInforme();
   const aviso = document.getElementById('informeAviso');
   if (!campos.length) { aviso.textContent = 'Elige al menos un campo.'; return; }
   if (!desde || !hasta || desde > hasta) { aviso.textContent = 'Revisa las fechas: "desde" debe ser anterior o igual a "hasta".'; return; }
@@ -1156,8 +1281,8 @@ async function generarInforme(tipo) {
   }
   aviso.textContent = `Generando ${tipo === 'pdf' ? 'PDF (con imagen satelital, puede tardar unos segundos)' : 'Excel'}…`;
   try {
-    if (tipo === 'pdf') await informePdf(campos, desde, hasta, maquinas, informeExcluidos, informeEditados);
-    else await informeExcel(campos, desde, hasta, maquinas, informeExcluidos, informeEditados);
+    if (tipo === 'pdf') await informePdf(campos, desde, hasta, maquinas, informeExcluidos, informeEditados, incluirSG);
+    else await informeExcel(campos, desde, hasta, maquinas, informeExcluidos, informeEditados, incluirSG);
     aviso.textContent = 'Listo: el archivo se descargó.';
   } catch (e) {
     aviso.textContent = 'No se pudo generar el informe: ' + e.message;
