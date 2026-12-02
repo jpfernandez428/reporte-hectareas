@@ -15805,7 +15805,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 2.99,
 "horas_original": 2.6,
 "parte_resuelta": 0.81,
@@ -15813,7 +15813,10 @@
 "El Quillay 19"
 ],
 "fecha_resuelto": "2026-12-02",
-"segun_operacion": true
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-05",
@@ -16957,7 +16960,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 2.69,
 "horas_original": 4.9,
 "parte_resuelta": 0.88,
@@ -16965,8 +16968,11 @@
 "El Quillay 17",
 "El Quillay 18"
 ],
-"fecha_resuelto": "2026-12-01",
-"segun_operacion": true
+"fecha_resuelto": "2026-12-02",
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-10",
@@ -19222,7 +19228,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 4.15,
 "horas_original": 5.0,
 "parte_resuelta": 0.72,
@@ -19232,7 +19238,10 @@
 "El Quillay 13"
 ],
 "fecha_resuelto": "2026-12-02",
-"segun_operacion": true
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-16",
@@ -19638,15 +19647,18 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 2.84,
 "horas_original": 2.66,
 "parte_resuelta": 0.64,
 "resuelto_en": [
 "El Quillay 6"
 ],
-"fecha_resuelto": "2026-12-01",
-"segun_operacion": true
+"fecha_resuelto": "2026-12-02",
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-17",
@@ -19907,7 +19919,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 3.05,
 "horas_original": 3.19,
 "parte_resuelta": 0.75,
@@ -19917,8 +19929,11 @@
 "El Quillay 7",
 "El Quillay 14"
 ],
-"fecha_resuelto": "2026-12-01",
-"segun_operacion": true
+"fecha_resuelto": "2026-12-02",
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-17",
@@ -20784,7 +20799,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 1.9,
 "horas_original": 2.2,
 "parte_resuelta": 0.65,
@@ -20792,8 +20807,11 @@
 "El Quillay 17",
 "El Quillay 18"
 ],
-"fecha_resuelto": "2026-12-01",
-"segun_operacion": true
+"fecha_resuelto": "2026-12-02",
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-18",
@@ -20958,7 +20976,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 2.49,
 "horas_original": 3.2,
 "parte_resuelta": 0.83,
@@ -20970,7 +20988,10 @@
 "El Quillay 14"
 ],
 "fecha_resuelto": "2026-12-02",
-"segun_operacion": true
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-18",
@@ -21231,7 +21252,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 1.73,
 "horas_original": 2.13,
 "parte_resuelta": 0.7,
@@ -21239,8 +21260,11 @@
 "El Quillay 17",
 "El Quillay 18"
 ],
-"fecha_resuelto": "2026-12-01",
-"segun_operacion": true
+"fecha_resuelto": "2026-12-02",
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-19",
@@ -21441,7 +21465,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 6.31,
 "horas_original": 6.45,
 "parte_resuelta": 0.71,
@@ -21452,7 +21476,10 @@
 "El Quillay 11"
 ],
 "fecha_resuelto": "2026-12-02",
-"segun_operacion": true
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-19",
@@ -21890,7 +21917,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 2.19,
 "horas_original": 2.17,
 "parte_resuelta": 0.72,
@@ -21899,7 +21926,10 @@
 "El Quillay 18"
 ],
 "fecha_resuelto": "2026-12-02",
-"segun_operacion": true
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-20",
@@ -22515,7 +22545,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 2.71,
 "horas_original": 1.83,
 "parte_resuelta": 0.39,
@@ -22525,8 +22555,11 @@
 "El Quillay 13",
 "El Quillay 9"
 ],
-"fecha_resuelto": "2026-12-01",
-"segun_operacion": true
+"fecha_resuelto": "2026-12-02",
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-21",
@@ -23191,7 +23224,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 2.37,
 "horas_original": 1.48,
 "parte_resuelta": 0.73,
@@ -23204,7 +23237,10 @@
 "El Quillay 18"
 ],
 "fecha_resuelto": "2026-12-02",
-"segun_operacion": true
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-23",
@@ -23437,7 +23473,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 1.88,
 "horas_original": 1.86,
 "parte_resuelta": 0.6,
@@ -23447,7 +23483,10 @@
 "El Quillay 13"
 ],
 "fecha_resuelto": "2026-12-02",
-"segun_operacion": true
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-24",
@@ -23708,7 +23747,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 2.54,
 "horas_original": 1.38,
 "parte_resuelta": 0.8,
@@ -23719,8 +23758,11 @@
 "El Quillay 9",
 "El Quillay 8"
 ],
-"fecha_resuelto": "2026-12-01",
-"segun_operacion": true
+"fecha_resuelto": "2026-12-02",
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-24",
@@ -23909,7 +23951,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 2.1,
 "horas_original": 1.13,
 "parte_resuelta": 0.6,
@@ -23919,8 +23961,11 @@
 "El Quillay 10",
 "El Quillay 7"
 ],
-"fecha_resuelto": "2026-12-01",
-"segun_operacion": true
+"fecha_resuelto": "2026-12-02",
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-25",
@@ -24355,7 +24400,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 3.01,
 "horas_original": 1.71,
 "parte_resuelta": 0.57,
@@ -24366,7 +24411,10 @@
 "El Quillay 16"
 ],
 "fecha_resuelto": "2026-12-02",
-"segun_operacion": true
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-25",
@@ -24627,7 +24675,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 2.28,
 "horas_original": 2.22,
 "parte_resuelta": 0.67,
@@ -24641,8 +24689,11 @@
 "El Quillay 16",
 "El Quillay 15"
 ],
-"fecha_resuelto": "2026-12-01",
-"segun_operacion": true
+"fecha_resuelto": "2026-12-02",
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-26",
@@ -25097,7 +25148,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 2.58,
 "horas_original": 2.13,
 "parte_resuelta": 0.74,
@@ -25111,8 +25162,11 @@
 "El Quillay 15",
 "El Quillay 10"
 ],
-"fecha_resuelto": "2026-12-01",
-"segun_operacion": true
+"fecha_resuelto": "2026-12-02",
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-26",
@@ -25285,7 +25339,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 2.48,
 "horas_original": 1.83,
 "parte_resuelta": 0.74,
@@ -25299,8 +25353,11 @@
 "El Quillay 11",
 "El Quillay 17"
 ],
-"fecha_resuelto": "2026-12-01",
-"segun_operacion": true
+"fecha_resuelto": "2026-12-02",
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-27",
@@ -25743,7 +25800,7 @@
 "El Quillay": 0.0
 },
 "campo": "El Quillay",
-"estado": "asignado",
+"estado": "resuelto",
 "ha_original": 1.93,
 "horas_original": 1.66,
 "parte_resuelta": 0.82,
@@ -25756,8 +25813,11 @@
 "El Quillay 12",
 "El Quillay 13"
 ],
-"fecha_resuelto": "2026-12-01",
-"segun_operacion": true
+"fecha_resuelto": "2026-12-02",
+"segun_operacion": true,
+"estado_anterior": "asignado",
+"campo_anterior": "El Quillay",
+"motivo_resuelto": "fuera de los cuarteles solo hay transporte (caminos y pasadas repetidas)"
 },
 {
 "fecha": "2026-11-30",
