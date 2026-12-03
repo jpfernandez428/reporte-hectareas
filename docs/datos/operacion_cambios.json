@@ -1144,5 +1144,14 @@
   "despues": "Agricola Santa Amelia de Auquinco",
   "id": "mx36tt4vjb9m6d",
   "origen": "App"
+ },
+ {
+  "fecha": "03-12-2026 11:36",
+  "maquina": "Tractor 8 Kubota 108",
+  "cambio": "Campo",
+  "antes": "el quillay",
+  "despues": "Taller",
+  "id": "mx7nqqhh706i95",
+  "origen": "App"
  }
 ]
