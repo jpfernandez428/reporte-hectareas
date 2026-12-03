@@ -1162,5 +1162,14 @@
   "despues": "El Quillay",
   "id": "mx7nquv2rtjm6p",
   "origen": "App"
+ },
+ {
+  "fecha": "03-12-2026 11:36",
+  "maquina": "Podadora 1",
+  "cambio": "Campo",
+  "antes": "el quillay",
+  "despues": "Taller",
+  "id": "mx7nqx1mpvuzla",
+  "origen": "App"
  }
 ]

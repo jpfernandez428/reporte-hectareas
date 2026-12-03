@@ -530,7 +530,7 @@
   "Podadora 1": {
    "implemento": "ESTRELLA",
    "operador": "Alberto",
-   "campo": "el quillay",
+   "campo": "Taller",
    "desde": "",
    "destino": ""
   },
@@ -543,12 +543,6 @@
   }
  },
  "guardados": [
-  {
-   "id": "pmwau5k9p7a5y1i",
-   "recibido": "1794323955531",
-   "aplicado": 1794323998565,
-   "cambios": 0
-  },
   {
    "id": "mwaud3cld8cuyj",
    "recibido": "1794324306566",
@@ -842,6 +836,12 @@
    "recibido": "1796308569101",
    "aplicado": 1796308606867,
    "cambios": 0
+  },
+  {
+   "id": "mx7nqx1mpvuzla",
+   "recibido": "1796308577647",
+   "aplicado": 1796308611893,
+   "cambios": 1
   }
  ]
 }
