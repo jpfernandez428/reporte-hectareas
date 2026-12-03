@@ -97,10 +97,10 @@
 },
 {
 "campo": "Agricola Santa Amelia de Auquinco",
-"lon": -71.209222,
-"lat": -34.762085,
-"trabajos": 2,
-"de": 2
+"lon": -71.209038,
+"lat": -34.762813,
+"trabajos": 3,
+"de": 3
 },
 {
 "campo": "kunako",
@@ -582,8 +582,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
-"hasta": "2026-12-02",
+"desde": "2026-11-04",
+"hasta": "2026-12-03",
 "desde_inicio": true
 }
 ],
@@ -600,8 +600,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
-"hasta": "2026-12-02",
+"desde": "2026-11-04",
+"hasta": "2026-12-03",
 "desde_inicio": true
 }
 ],
@@ -609,8 +609,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
-"hasta": "2026-12-02",
+"desde": "2026-11-04",
+"hasta": "2026-12-03",
 "desde_inicio": true
 }
 ],
@@ -618,7 +618,7 @@
 {
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-12-02",
 "desde_inicio": true
 }
@@ -636,7 +636,7 @@
 {
 "lugar": "kunako",
 "tipo": "campo",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-05",
 "desde_inicio": true
 },
@@ -659,7 +659,7 @@
 {
 "lugar": "MERCOFRUT",
 "tipo": "campo",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-11",
 "desde_inicio": true
 },
@@ -667,7 +667,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-11",
-"hasta": "2026-12-02",
+"hasta": "2026-12-03",
 "desde_inicio": false
 }
 ],
@@ -675,7 +675,7 @@
 {
 "lugar": "Juan Valenzuela",
 "tipo": "campo",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-05",
 "desde_inicio": true
 },
@@ -697,7 +697,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-12",
-"hasta": "2026-12-02",
+"hasta": "2026-12-03",
 "desde_inicio": false
 }
 ],
@@ -735,7 +735,7 @@
 {
 "lugar": "MERCOFRUT",
 "tipo": "campo",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-10",
 "desde_inicio": true
 },
@@ -743,7 +743,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-11",
-"hasta": "2026-12-01",
+"hasta": "2026-12-02",
 "desde_inicio": false
 }
 ],
@@ -751,7 +751,7 @@
 {
 "lugar": "kunako",
 "tipo": "campo",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-05",
 "desde_inicio": true
 },
@@ -780,7 +780,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-17",
-"hasta": "2026-11-25",
+"hasta": "2026-12-02",
 "desde_inicio": false
 }
 ],
@@ -788,7 +788,7 @@
 {
 "lugar": "La Estrella",
 "tipo": "campo",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-24",
 "desde_inicio": true
 },
@@ -804,7 +804,7 @@
 {
 "lugar": "Santa Graciela",
 "tipo": "campo",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-04",
 "desde_inicio": true
 },
@@ -812,7 +812,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-05",
-"hasta": "2026-12-02",
+"hasta": "2026-12-03",
 "desde_inicio": false
 }
 ],
@@ -820,7 +820,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-26",
 "desde_inicio": true
 }
@@ -847,8 +847,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
-"hasta": "2026-12-01",
+"desde": "2026-11-04",
+"hasta": "2026-12-02",
 "desde_inicio": true
 }
 ],
@@ -865,7 +865,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-23",
 "desde_inicio": true
 }
@@ -874,8 +874,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
-"hasta": "2026-12-02",
+"desde": "2026-11-04",
+"hasta": "2026-12-03",
 "desde_inicio": true
 }
 ],
@@ -883,7 +883,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-12-02",
 "desde_inicio": true
 }
@@ -892,7 +892,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-15",
 "desde_inicio": true
 },
@@ -907,7 +907,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-30",
-"hasta": "2026-12-01",
+"hasta": "2026-12-02",
 "desde_inicio": false
 }
 ],
@@ -915,7 +915,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-12-02",
 "desde_inicio": true
 }
@@ -924,7 +924,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-15",
 "desde_inicio": true
 },
@@ -954,7 +954,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-12-02",
 "desde_inicio": true
 }
@@ -963,7 +963,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-12-02",
 "desde_inicio": true
 }
@@ -972,7 +972,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-05",
 "desde_inicio": true
 }
@@ -981,7 +981,7 @@
 {
 "lugar": "Alto Calibre",
 "tipo": "campo",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-19",
 "desde_inicio": true
 },
@@ -989,7 +989,7 @@
 "lugar": "El Quillay",
 "tipo": "campo",
 "desde": "2026-11-20",
-"hasta": "2026-12-02",
+"hasta": "2026-12-03",
 "desde_inicio": false
 }
 ],
@@ -997,7 +997,7 @@
 {
 "lugar": "Alto Calibre",
 "tipo": "campo",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-18",
 "desde_inicio": true
 },
@@ -1020,7 +1020,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-30",
 "desde_inicio": true
 }
@@ -1030,7 +1030,7 @@
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
 "desde": "2026-11-16",
-"hasta": "2026-12-02",
+"hasta": "2026-12-03",
 "desde_inicio": true
 }
 ],
@@ -1038,8 +1038,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-03",
-"hasta": "2026-12-02",
+"desde": "2026-11-04",
+"hasta": "2026-12-03",
 "desde_inicio": true
 }
 ],
@@ -1047,7 +1047,7 @@
 {
 "lugar": "El Quillay",
 "tipo": "campo",
-"desde": "2026-11-03",
+"desde": "2026-11-04",
 "hasta": "2026-11-29",
 "desde_inicio": true
 },
@@ -1055,7 +1055,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-30",
-"hasta": "2026-12-02",
+"hasta": "2026-12-03",
 "desde_inicio": false
 }
 ]
@@ -14351,11 +14351,8 @@
 "MGH Nancagua": 1.8,
 "PALENA SAN GREGORIO": 2.0
 },
-"campo": "kunako",
-"estado": "asignado",
-"traslado": true,
-"segun_operacion": true,
-"ubicacion_aprendida": true
+"campo": null,
+"estado": "probable"
 },
 {
 "fecha": "2026-11-02",
@@ -15040,7 +15037,7 @@
 "lon": -71.285698,
 "horas": 4.57,
 "mapa": "https://www.google.com/maps?q=-34.677537,-71.285698",
-"ha": 5.38,
+"ha": 5.2,
 "muestras": [
 [
 -71.285442,
@@ -15233,7 +15230,7 @@
 "lon": -71.285528,
 "horas": 4.41,
 "mapa": "https://www.google.com/maps?q=-34.677587,-71.285528",
-"ha": 5.19,
+"ha": 5.02,
 "muestras": [
 [
 -71.285023,
@@ -15826,7 +15823,7 @@
 "lon": -71.28611,
 "horas": 2.68,
 "mapa": "https://www.google.com/maps?q=-34.678374,-71.286110",
-"ha": 3.16,
+"ha": 3.05,
 "muestras": [
 [
 -71.286413,
@@ -15947,7 +15944,7 @@
 "lon": -71.286109,
 "horas": 1.98,
 "mapa": "https://www.google.com/maps?q=-34.678355,-71.286109",
-"ha": 2.33,
+"ha": 2.25,
 "muestras": [
 [
 -71.28569,
@@ -17384,7 +17381,7 @@
 "lon": -70.999115,
 "horas": 1.46,
 "mapa": "https://www.google.com/maps?q=-34.716543,-70.999115",
-"ha": 1.94,
+"ha": 1.66,
 "muestras": [
 [
 -70.999878,
@@ -18227,7 +18224,7 @@
 "lon": -70.99816,
 "horas": 4.85,
 "mapa": "https://www.google.com/maps?q=-34.716855,-70.998160",
-"ha": 6.45,
+"ha": 5.52,
 "muestras": [
 [
 -70.99882,
@@ -26239,6 +26236,213 @@
 [
 -71.210165,
 -34.763047
+]
+],
+"comuna": "Chépica",
+"opciones": [],
+"distancias_km": {},
+"campo": "Agricola Santa Amelia de Auquinco",
+"estado": "asignado",
+"segun_operacion": true,
+"ubicacion_aprendida": true
+},
+{
+"fecha": "2026-12-02",
+"maquina": "Tractor 10 Deutz Fahr 115",
+"labor": "Poda",
+"lat": -34.764268,
+"lon": -71.208671,
+"horas": 7.47,
+"mapa": "https://www.google.com/maps?q=-34.764268,-71.208671",
+"ha": 5.34,
+"muestras": [
+[
+-71.209398,
+-34.763122
+],
+[
+-71.207995,
+-34.763427
+],
+[
+-71.208007,
+-34.763502
+],
+[
+-71.207915,
+-34.763578
+],
+[
+-71.208163,
+-34.763657
+],
+[
+-71.208058,
+-34.763762
+],
+[
+-71.20817,
+-34.763803
+],
+[
+-71.207925,
+-34.763922
+],
+[
+-71.207952,
+-34.764012
+],
+[
+-71.209108,
+-34.76381
+],
+[
+-71.20842,
+-34.764047
+],
+[
+-71.20791,
+-34.764163
+],
+[
+-71.208018,
+-34.764243
+],
+[
+-71.207928,
+-34.764335
+],
+[
+-71.20808,
+-34.764422
+],
+[
+-71.207858,
+-34.764538
+],
+[
+-71.207818,
+-34.764635
+],
+[
+-71.207837,
+-34.76464
+],
+[
+-71.207952,
+-34.76474
+],
+[
+-71.207903,
+-34.764838
+],
+[
+-71.207778,
+-34.764937
+],
+[
+-71.207648,
+-34.765012
+],
+[
+-71.207555,
+-34.76513
+],
+[
+-71.207837,
+-34.76521
+],
+[
+-71.207748,
+-34.7653
+],
+[
+-71.207642,
+-34.765393
+],
+[
+-71.2075,
+-34.765488
+],
+[
+-71.207287,
+-34.765588
+],
+[
+-71.207223,
+-34.765648
+],
+[
+-71.207412,
+-34.76572
+],
+[
+-71.207537,
+-34.765698
+],
+[
+-71.209498,
+-34.764637
+],
+[
+-71.20951,
+-34.764627
+],
+[
+-71.209755,
+-34.764533
+],
+[
+-71.209882,
+-34.764437
+],
+[
+-71.209832,
+-34.764367
+],
+[
+-71.210063,
+-34.764238
+],
+[
+-71.210168,
+-34.76413
+],
+[
+-71.210263,
+-34.76406
+],
+[
+-71.210242,
+-34.76397
+],
+[
+-71.209957,
+-34.763957
+],
+[
+-71.210045,
+-34.763832
+],
+[
+-71.21008,
+-34.763775
+],
+[
+-71.210293,
+-34.763675
+],
+[
+-71.209932,
+-34.763595
+],
+[
+-71.21004,
+-34.76352
+],
+[
+-71.209855,
+-34.763467
 ]
 ],
 "comuna": "Chépica",
