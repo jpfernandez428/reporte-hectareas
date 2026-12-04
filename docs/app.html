@@ -94,6 +94,14 @@
   .hoja { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; background: #fff; border-radius: 16px 16px 0 0; max-height: 88vh; overflow: auto;
           padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 20px rgba(0,0,0,.2); }
   .hoja .cerrar { float: right; border: 0; background: #eee; border-radius: 50%; width: 32px; height: 32px; font-size: 18px; cursor: pointer; }
+  /* Cartel obligatorio (operador ya en otra maquina): solo se cierra con sus dos botones */
+  .cartel-fondo { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .cartel { background: #fff; border-radius: 14px; max-width: 420px; width: 100%; padding: 18px 16px; box-shadow: 0 8px 30px rgba(0,0,0,.3); outline: none; }
+  .cartel p { margin: 0 0 16px; font-size: 17px; line-height: 1.35; }
+  .cartel-botones { display: flex; gap: 10px; }
+  .cartel-botones button { flex: 1; padding: 12px; font-size: 16px; font-weight: 700; border-radius: 10px; cursor: pointer; }
+  .cartel-botones .si { background: var(--verde); color: #fff; border: 0; }
+  .cartel-botones .no { background: #fff; color: #333; border: 2px solid #bbb; }
   /* Selector con buscador (campo / operador) */
   .selector-fondo { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
   @media (min-width: 700px) { .selector-fondo { align-items: center; } }
@@ -849,10 +857,66 @@ async function moverACampo(m, boton, campo) {
   // Mover de campo: "Desde" vuelve a automatico (GPS).
   await guardarFilas([filaCompleta(m, { campo, desde: '' })], boton);
 }
+// ---------------------------------------------------------------------------
+// Un operador en una sola maquina (regla del usuario 4-dic-2026), este donde este
+// (tambien en Taller). Mismo operador = mismo nombre sin mayusculas, tildes ni
+// espacios (clave). Al elegir un operador que ya esta en otra maquina sale un
+// cartel obligatorio "X ya esta en Y. ¿Moverlo a Z?" (Mover / Cancelar): Mover
+// guarda las dos maquinas en un solo envio (la otra queda sin operador); Cancelar
+// no guarda nada. El Worker tambien lo revisa (nunca dos maquinas con el mismo).
+// ---------------------------------------------------------------------------
+function otrasConOperador(m, operador) {
+  const k = clave(operador);
+  if (!k) return [];
+  return Object.keys(OP.maquinas).filter(x => x !== m && clave(valorDe(x).operador) === k);
+}
+// Fila de una maquina con lo guardado (y lo que esta por guardarse), sin lo editado en la tabla.
+function filaGuardada(m, cambios) {
+  const p = pendienteDe(m), fp = p && p.filas.find(f => f.maquina === m);
+  const v = { ...(OP.maquinas[m] || {}), ...(fp || {}) };
+  return { maquina: m, ...Object.fromEntries(CAMPOS_FILA.map(k => [k, v[k] || ''])), ...cambios };
+}
+function cartelObligatorio(texto, si, no) {
+  return new Promise(listo => {
+    const capa = document.createElement('div');
+    capa.className = 'cartel-fondo';
+    capa.innerHTML = '<div class="cartel" role="alertdialog" aria-modal="true" tabindex="-1"><p></p>' +
+      '<div class="cartel-botones"><button type="button" class="si" data-cartel-si></button><button type="button" class="no" data-cartel-no></button></div></div>';
+    capa.querySelector('p').textContent = texto;
+    capa.querySelector('[data-cartel-si]').textContent = si;
+    capa.querySelector('[data-cartel-no]').textContent = no;
+    // Escape no lo cierra; tocar afuera tampoco: solo sus dos botones.
+    const teclas = ev => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); } };
+    const fin = v => { document.removeEventListener('keydown', teclas, true); capa.remove(); listo(v); };
+    capa.addEventListener('click', ev => {
+      ev.stopPropagation();
+      if (ev.target.closest('[data-cartel-si]')) fin(true);
+      else if (ev.target.closest('[data-cartel-no]')) fin(false);
+    });
+    document.addEventListener('keydown', teclas, true);
+    document.body.appendChild(capa);
+    capa.querySelector('.cartel').focus();
+  });
+}
+// [] = no hay problema; [maquinas] = aceptó Mover (esas quedan sin operador); null = Cancelar.
+async function revisarOperador(m, operador, actual, yaMovidas = []) {
+  if (!operador || clave(operador) === clave(actual)) return [];
+  const otras = otrasConOperador(m, operador).filter(x => !yaMovidas.includes(x));
+  if (!otras.length) return [];
+  const ok = await cartelObligatorio(`${operador} ya está en ${otras.join(' y ')}. ¿Moverlo a ${m}?`, 'Mover', 'Cancelar');
+  return ok ? otras : null;
+}
+// Guarda el operador de m y, si se movio, deja las otras maquinas sin operador (un solo envio).
+async function guardarOperador(m, operador, mover, boton) {
+  for (const x of mover) if (editado[x]) delete editado[x].operador;
+  await guardarFilas([filaCompleta(m, { operador }), ...mover.map(x => filaGuardada(x, { operador: '' }))], boton);
+}
 async function cambiarOperador(m, boton, operador) {
   if (operador === undefined) operador = await elegir('operador', `Operador de ${m}`, valorDe(m).operador);
   if (operador == null) return;
-  await guardarFilas([filaCompleta(m, { operador })], boton);
+  const mover = await revisarOperador(m, operador, valorDe(m).operador);
+  if (mover == null) return;  // Cancelar: no se guarda nada
+  await guardarOperador(m, operador, mover, boton);
 }
 async function volverATaller(m, boton) { await guardarFilas([filaCompleta(m, { campo: 'Taller', desde: '' })], boton); }
 async function guardarDato(m, k, boton) {
@@ -1100,13 +1164,24 @@ document.addEventListener('click', async ev => {
   if (b && ASIG[m]) {
     const t = b.dataset.smElegir;
     const v = await elegir(t, t === 'campo' ? `¿Adónde va ${m}?` : `Operador de ${m}`, ASIG[m][t]);
+    if (v != null && ASIG[m] && t === 'operador') {
+      const mover = await revisarOperador(m, v, valorDe(m).operador);
+      if (mover != null && ASIG[m]) { ASIG[m].operador = v; ASIG[m].mover = mover; }  // Cancelar: queda como estaba
+      return repintarSeccion(k);
+    }
     if (v != null && ASIG[m] && !(t === 'campo' && esTaller(v))) ASIG[m][t] = v;
     return repintarSeccion(k);
   }
   if (ev.target.closest('[data-sm-cancelar]')) { delete ASIG[m]; return repintarSeccion(k); }
   if (ev.target.closest('[data-sm-guardar]') && ASIG[m] && ASIG[m].campo) {
-    const a = ASIG[m]; delete ASIG[m];
-    await guardarFilas([filaCompleta(m, { campo: a.campo, operador: a.operador, desde: '' })], ev.target);
+    const a = ASIG[m];
+    // Por si otra maquina tomo ese operador mientras tanto: se vuelve a revisar antes de guardar.
+    const mas = await revisarOperador(m, a.operador, valorDe(m).operador, a.mover || []);
+    if (mas == null || ASIG[m] !== a) return;
+    delete ASIG[m];
+    const mover = (a.mover || []).concat(mas);
+    for (const x of mover) if (editado[x]) delete editado[x].operador;
+    await guardarFilas([filaCompleta(m, { campo: a.campo, operador: a.operador, desde: '' }), ...mover.map(x => filaGuardada(x, { operador: '' }))], ev.target);
   }
 });
 function aLaVista(m) {
@@ -1248,6 +1323,7 @@ document.addEventListener('click', async ev => {
     const k = b.dataset.ficha;
     const valor = await elegir(k, k === 'campo' ? `Campo de ${m}` : `Operador de ${m}`, valorDe(m)[k], { vacio: true, taller: true });
     if (valor == null || valor === (valorDe(m)[k] || '')) return;
+    if (k === 'operador') return cambiarOperador(m, b, valor);
     await guardarFilas([filaCompleta(m, k === 'campo' ? { campo: valor, desde: '' } : { [k]: valor })], b);
     return;
   }
@@ -1290,6 +1366,13 @@ function vistaTabla() {
 async function guardarTabla(boton) {
   const ms = Object.keys(editado).filter(cambiada);
   if (!ms.length) return;
+  // Nunca dos maquinas con el mismo operador: se revisa todo antes de enviar.
+  for (const m of ms) {
+    const op = valorDe(m).operador;
+    if (!op || clave(op) === clave(filaGuardada(m, {}).operador)) continue;
+    const otras = otrasConOperador(m, op);
+    if (otras.length) { aviso(`No se guardó: ${op} quedaría en ${m} y en ${otras.join(' y ')}. Elige de nuevo su operador.`, true); return; }
+  }
   const filas = ms.map(m => ({ maquina: m, ...Object.fromEntries(CAMPOS_FILA.map(k => [k, valorDe(m)[k] || ''])) }));
   const anteriores = editado; editado = {};
   await guardarFilas(filas, boton, () => { editado = anteriores; });
@@ -1419,6 +1502,13 @@ document.addEventListener('click', async ev => {
   const m = tr.dataset.m, k = b.dataset.elegir;
   const valor = await elegir(k, k === 'campo' ? `Campo de ${m}` : `Operador de ${m}`, valorDe(m)[k], { vacio: true, taller: true });
   if (valor == null) return;
+  if (k === 'operador') {
+    // Operador en otra maquina: cartel obligatorio; con Mover, la otra queda sin operador
+    // (las dos se guardan juntas con "Guardar cambios").
+    const mover = await revisarOperador(m, (valor || '').trim(), valorDe(m).operador);
+    if (mover == null) return;
+    for (const x of mover) editado[x] = { ...(editado[x] || {}), operador: '' };
+  }
   editado[m] = { ...(editado[m] || {}), [k]: (valor || '').trim() };
   if (k === 'campo') editado[m].desde = '';  // cambia el campo: "Desde" vuelve a automatico
   dibujar();
