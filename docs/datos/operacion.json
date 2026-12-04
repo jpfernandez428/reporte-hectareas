@@ -544,12 +544,6 @@
  },
  "guardados": [
   {
-   "id": "pmwb63zhc5o19xz",
-   "recibido": "1794344036576",
-   "aplicado": 1794344065298,
-   "cambios": 1
-  },
-  {
    "id": "pmwb6ciakde8sde",
    "recibido": "1794344434627",
    "aplicado": 1794344457785,
@@ -841,6 +835,12 @@
    "id": "pmx8wf20d2pgox5",
    "recibido": "1796383606916",
    "aplicado": 1796383640443,
+   "cambios": 0
+  },
+  {
+   "id": "pmx8wf09mr0bysr",
+   "recibido": "1796383604730",
+   "aplicado": 1796383643183,
    "cambios": 0
   }
  ]
