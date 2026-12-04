@@ -1,5 +1,5 @@
 {
- "actualizado": "03-12-2026 11:36",
+ "actualizado": "03-12-2026 21:56",
  "origen": "Cargada una vez desde la planilla del Drive el 26-10-2026 12:16",
  "maquinas": {
   "Barredora 1": {
@@ -375,7 +375,7 @@
   },
   "Tractor 16 Kubota 108": {
    "implemento": "PICKER R",
-   "operador": "Beño",
+   "operador": "Pirincho",
    "campo": "el quillay",
    "desde": "",
    "destino": ""
@@ -543,12 +543,6 @@
   }
  },
  "guardados": [
-  {
-   "id": "mwaud3cld8cuyj",
-   "recibido": "1794324306566",
-   "aplicado": 1794324334317,
-   "cambios": 1
-  },
   {
    "id": "mwaudy2haq5dsl",
    "recibido": "1794324346242",
@@ -841,6 +835,12 @@
    "id": "mx7nqx1mpvuzla",
    "recibido": "1796308577647",
    "aplicado": 1796308611893,
+   "cambios": 1
+  },
+  {
+   "id": "mx89vpj3wxxswi",
+   "recibido": "1796345752726",
+   "aplicado": 1796345782178,
    "cambios": 1
   }
  ]

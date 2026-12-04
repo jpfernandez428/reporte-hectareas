@@ -1171,5 +1171,14 @@
   "despues": "Taller",
   "id": "mx7nqx1mpvuzla",
   "origen": "App"
+ },
+ {
+  "fecha": "03-12-2026 21:56",
+  "maquina": "Tractor 16 Kubota 108",
+  "cambio": "Operador",
+  "antes": "Beño",
+  "despues": "Pirincho",
+  "id": "mx89vpj3wxxswi",
+  "origen": "App"
  }
 ]
