@@ -1225,5 +1225,14 @@
   "despues": "Gaston H",
   "id": "pmx8wevy8iy2886",
   "origen": "Planilla"
+ },
+ {
+  "fecha": "04-12-2026 08:27",
+  "maquina": "Podadora 1",
+  "cambio": "Operador",
+  "antes": "Alberto",
+  "despues": "",
+  "id": "pmx8wfa4qon9xcr",
+  "origen": "Planilla"
  }
 ]

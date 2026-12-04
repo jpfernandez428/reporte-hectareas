@@ -529,7 +529,7 @@
   },
   "Podadora 1": {
    "implemento": "ESTRELLA",
-   "operador": "Alberto",
+   "operador": "",
    "campo": "Taller",
    "desde": "",
    "destino": ""
@@ -543,12 +543,6 @@
   }
  },
  "guardados": [
-  {
-   "id": "pmwb6ciakde8sde",
-   "recibido": "1794344434627",
-   "aplicado": 1794344457785,
-   "cambios": 1
-  },
   {
    "id": "pmwb6d07j0ssnyo",
    "recibido": "1794344457607",
@@ -842,6 +836,12 @@
    "recibido": "1796383604730",
    "aplicado": 1796383643183,
    "cambios": 0
+  },
+  {
+   "id": "pmx8wfa4qon9xcr",
+   "recibido": "1796383617664",
+   "aplicado": 1796383646760,
+   "cambios": 1
   }
  ]
 }
