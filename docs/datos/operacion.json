@@ -1,5 +1,5 @@
 {
- "actualizado": "04-12-2026 08:26",
+ "actualizado": "04-12-2026 08:27",
  "origen": "Cargada una vez desde la planilla del Drive el 26-10-2026 12:16",
  "maquinas": {
   "Barredora 1": {
@@ -235,7 +235,7 @@
   },
   "Shacker SBS 9": {
    "implemento": "Shaker",
-   "operador": "Gaston H",
+   "operador": "",
    "campo": "Taller",
    "desde": "",
    "destino": ""
@@ -544,12 +544,6 @@
  },
  "guardados": [
   {
-   "id": "pmwb1k4eakr0a35",
-   "recibido": "1794336391640",
-   "aplicado": 1794336421971,
-   "cambios": 1
-  },
-  {
    "id": "pmwb1k7ptjwqefo",
    "recibido": "1794336395720",
    "aplicado": 1794336436002,
@@ -842,6 +836,12 @@
    "recibido": "1796383591637",
    "aplicado": 1796383616300,
    "cambios": 0
+  },
+  {
+   "id": "pmx8wes5daff6dn",
+   "recibido": "1796383594186",
+   "aplicado": 1796383622583,
+   "cambios": 1
   }
  ]
 }
