@@ -221,7 +221,7 @@
   },
   "Shacker SBS 7": {
    "implemento": "Shaker",
-   "operador": "",
+   "operador": "Gaston H",
    "campo": "Taller",
    "desde": "",
    "destino": ""
@@ -544,12 +544,6 @@
  },
  "guardados": [
   {
-   "id": "pmwb63kcil3fcr7",
-   "recibido": "1794344017134",
-   "aplicado": 1794344041200,
-   "cambios": 1
-  },
-  {
    "id": "pmwb63n6cj24aos",
    "recibido": "1794344020706",
    "aplicado": 1794344046944,
@@ -841,6 +835,12 @@
    "id": "pmx8wf3l4j9m08b",
    "recibido": "1796383609003",
    "aplicado": 1796383629994,
+   "cambios": 1
+  },
+  {
+   "id": "pmx8wevy8iy2886",
+   "recibido": "1796383599201",
+   "aplicado": 1796383637727,
    "cambios": 1
   }
  ]
