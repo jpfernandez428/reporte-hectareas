@@ -1180,5 +1180,14 @@
   "despues": "Pirincho",
   "id": "mx89vpj3wxxswi",
   "origen": "App"
+ },
+ {
+  "fecha": "04-12-2026 08:26",
+  "maquina": "Tractor 8 Kubota 108",
+  "cambio": "Operador",
+  "antes": "Pirincho",
+  "despues": "",
+  "id": "pmx8wemsy7pkif4",
+  "origen": "Planilla"
  }
 ]

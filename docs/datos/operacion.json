@@ -1,5 +1,5 @@
 {
- "actualizado": "03-12-2026 21:56",
+ "actualizado": "04-12-2026 08:26",
  "origen": "Cargada una vez desde la planilla del Drive el 26-10-2026 12:16",
  "maquinas": {
   "Barredora 1": {
@@ -326,7 +326,7 @@
   },
   "Tractor 8 Kubota 108": {
    "implemento": "PICKER R",
-   "operador": "Pirincho",
+   "operador": "",
    "campo": "Taller",
    "desde": "",
    "destino": ""
@@ -543,12 +543,6 @@
   }
  },
  "guardados": [
-  {
-   "id": "mwaudy2haq5dsl",
-   "recibido": "1794324346242",
-   "aplicado": 1794324375452,
-   "cambios": 1
-  },
   {
    "id": "pmwb1jnopnnfqg4",
    "recibido": "1794336370315",
@@ -841,6 +835,12 @@
    "id": "mx89vpj3wxxswi",
    "recibido": "1796345752726",
    "aplicado": 1796345782178,
+   "cambios": 1
+  },
+  {
+   "id": "pmx8wemsy7pkif4",
+   "recibido": "1796383587358",
+   "aplicado": 1796383612549,
    "cambios": 1
   }
  ]
