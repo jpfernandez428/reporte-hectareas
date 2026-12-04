@@ -289,6 +289,19 @@ async function aplicarOperacion(datos, env, ctx, origen) {
   const marcas = limpio.map(() => '?').join(',');
   const actuales = {};
   for (const r of (await db.prepare(`SELECT * FROM operacion WHERE maquina IN (${marcas})`).bind(...limpio.map(f => f.maquina)).all()).results) actuales[r.maquina] = r;
+  // Un operador en una sola maquina (regla del usuario 4-dic-2026), este donde este (tambien en
+  // Taller). Mismo operador = mismo nombre sin mayusculas, tildes ni espacios. Se rechaza el
+  // guardado que PONE un operador que quedaria tambien en otra maquina; lo que ya estaba antes
+  // no se bloquea. La app manda juntas las dos maquinas cuando se elige "Mover".
+  const final = {};
+  for (const r of (await db.prepare('SELECT maquina, operador FROM operacion').all()).results) final[r.maquina] = r.operador || '';
+  for (const f of limpio) final[f.maquina] = f.operador || '';
+  for (const f of limpio) {
+    const k = claveCampo(f.operador);
+    if (!k || k === claveCampo((actuales[f.maquina] || {}).operador)) continue;
+    const otras = Object.keys(final).filter(m => m !== f.maquina && claveCampo(final[m]) === k);
+    if (otras.length) return mal(`${f.operador} ya está en ${otras.join(' y ')}. Para moverlo a ${f.maquina}, elige «Mover» en la app (o quita primero el operador de esa máquina).`);
+  }
   // Ultimo cambio de cada dato en los 2 min anteriores (para avisar si el otro lado lo cambio recien).
   const recientes = {};
   for (const r of (await db.prepare(`SELECT maquina, cambio, ts, origen, despues FROM cambios WHERE ts > ? AND maquina IN (${marcas}) ORDER BY n`)
