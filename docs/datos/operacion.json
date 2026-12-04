@@ -1,5 +1,5 @@
 {
- "actualizado": "04-12-2026 08:27",
+ "actualizado": "04-12-2026 08:53",
  "origen": "Cargada una vez desde la planilla del Drive el 26-10-2026 12:16",
  "maquinas": {
   "Barredora 1": {
@@ -544,12 +544,6 @@
  },
  "guardados": [
   {
-   "id": "pmwb6d07j0ssnyo",
-   "recibido": "1794344457607",
-   "aplicado": 1794344482098,
-   "cambios": 1
-  },
-  {
    "id": "pmwb6dtzz0ffmv1",
    "recibido": "1794344496486",
    "aplicado": 1794344521785,
@@ -842,6 +836,12 @@
    "recibido": "1796383617664",
    "aplicado": 1796383646760,
    "cambios": 1
+  },
+  {
+   "id": "pmx8xda91y67rtf",
+   "recibido": "1796385203891",
+   "aplicado": 1796385233217,
+   "cambios": 0
   }
  ]
 }
