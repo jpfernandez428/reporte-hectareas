@@ -1,0 +1,424 @@
+{
+ "actualizado": "04-12-2026 12:06",
+ "estadias": {},
+ "maquinas": {
+  "Barredora 1": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1793727231,
+   "ultimo_afuera": 1793727169,
+   "visto": 1796396744
+  },
+  "Barredora 10": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1779227623,
+   "ultimo_afuera": 1779227588,
+   "visto": 1785170274
+  },
+  "Barredora 11": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1788809161,
+   "ultimo_afuera": 1788809154,
+   "visto": 1791984272
+  },
+  "Barredora 12": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1780597646,
+   "ultimo_afuera": 1780597533,
+   "visto": 1791987520
+  },
+  "Barredora 15": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1781530403,
+   "ultimo_afuera": 1781273795,
+   "visto": 1781535296
+  },
+  "Barredora 16": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1777415564,
+   "ultimo_afuera": 1777415501,
+   "visto": 1783998910
+  },
+  "Barredora 17": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1777326717,
+   "ultimo_afuera": 1777326686,
+   "visto": 1779124499
+  },
+  "Barredora 2": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1791983515,
+   "ultimo_afuera": 1791983506,
+   "visto": 1792429351
+  },
+  "Barredora 20 Weiss s/cab": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1779213168,
+   "ultimo_afuera": 1779213138,
+   "visto": 1796396751
+  },
+  "Barredora 21 Weiss s/cab": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1778873174,
+   "ultimo_afuera": 1778873111,
+   "visto": 1788010776
+  },
+  "Barredora 23": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1793727266,
+   "ultimo_afuera": 1793727173,
+   "visto": 1796396492
+  },
+  "Barredora 24 Weiss c/cab": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1777911083,
+   "ultimo_afuera": 1777911023,
+   "visto": 1785944068
+  },
+  "Barredora 3": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1777397039,
+   "ultimo_afuera": 1777397006,
+   "visto": 1796385630
+  },
+  "Barredora 4": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1781615384,
+   "ultimo_afuera": 1781557559,
+   "visto": 1788202766
+  },
+  "Barredora 5": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1778620364,
+   "ultimo_afuera": 1778620285,
+   "visto": 1796155541
+  },
+  "Barredora 6": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1793311836,
+   "ultimo_afuera": 1793311804,
+   "visto": 1796396470
+  },
+  "Barredora 7": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1778538989,
+   "ultimo_afuera": 1778538907,
+   "visto": 1779403025
+  },
+  "Barredora 8": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1778538985,
+   "ultimo_afuera": 1778538909,
+   "visto": 1785047169
+  },
+  "Barredora 9 Weiss c/cab": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1780597601,
+   "ultimo_afuera": 1780597536,
+   "visto": 1790714161
+  },
+  "Podadora 1": {
+   "antes_de": null,
+   "fuente": "gps",
+   "llegada": 1796075046,
+   "visto": 1796396151
+  },
+  "Recogedora 2": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1777167188,
+   "ultimo_afuera": 1777167104,
+   "visto": 1777404467
+  },
+  "Recogedora 3": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1778707715,
+   "ultimo_afuera": 1778707622,
+   "visto": 1787689110
+  },
+  "Recogedora 4": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1780078058,
+   "ultimo_afuera": 1780077975,
+   "visto": 1790717497
+  },
+  "Recogedora 5": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1779746191,
+   "ultimo_afuera": 1779746120,
+   "visto": 1780517860
+  },
+  "Recogedora 6": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1792085369,
+   "ultimo_afuera": 1792085340,
+   "visto": 1796386376
+  },
+  "Recogedora 7": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1778873174,
+   "ultimo_afuera": 1778873111,
+   "visto": 1787675860
+  },
+  "Shacker SBS 1": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1778756960,
+   "ultimo_afuera": 1778756214,
+   "visto": 1778765157
+  },
+  "Shacker SBS 10": {
+   "antes_de": null,
+   "fuente": "gps",
+   "llegada": 1795627958,
+   "visto": 1796393379
+  },
+  "Shacker SBS 11": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1793891723,
+   "ultimo_afuera": 1793891672,
+   "visto": 1796396723
+  },
+  "Shacker SBS 12": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1778105321,
+   "ultimo_afuera": 1778105280,
+   "visto": 1795699573
+  },
+  "Shacker SBS 13": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1779312218,
+   "ultimo_afuera": 1779312153,
+   "visto": 1796214845
+  },
+  "Shacker SBS 14": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1777929627,
+   "ultimo_afuera": 1777929593,
+   "visto": 1794428583
+  },
+  "Shacker SBS 15 OMC": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1776440549,
+   "ultimo_afuera": 1776440466,
+   "visto": 1777361233
+  },
+  "Shacker SBS 3": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1777415559,
+   "ultimo_afuera": 1777415502,
+   "visto": 1795099406
+  },
+  "Shacker SBS 4": {
+   "antes_de": null,
+   "fuente": "gps",
+   "llegada": 1794410850,
+   "visto": 1796214626
+  },
+  "Shacker SBS 5": {
+   "antes_de": null,
+   "fuente": "gps",
+   "llegada": 1794410901,
+   "visto": 1796396565
+  },
+  "Shacker SBS 6": {
+   "antes_de": null,
+   "fuente": "gps",
+   "llegada": 1794515123,
+   "visto": 1796324202
+  },
+  "Shacker SBS 7": {
+   "antes_de": null,
+   "fuente": "gps",
+   "llegada": 1795627991,
+   "visto": 1796396598
+  },
+  "Shacker SBS 8": {
+   "antes_de": null,
+   "fuente": "gps",
+   "llegada": 1794410918,
+   "visto": 1796299726
+  },
+  "Shacker SBS 9": {
+   "antes_de": null,
+   "fuente": "gps",
+   "llegada": 1794952091,
+   "visto": 1796396757
+  },
+  "Shacker SBS Campo": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1775861931,
+   "ultimo_afuera": 1775861852,
+   "visto": 1780435410
+  },
+  "Shacker de Suelo 1": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1778245246,
+   "ultimo_afuera": 1777911885,
+   "visto": 1791915187
+  },
+  "Shacker de Suelo 10 Orchard Rite": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1777069262,
+   "ultimo_afuera": 1777069207,
+   "visto": 1784043540
+  },
+  "Shacker de Suelo 2": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1778538985,
+   "ultimo_afuera": 1778538907,
+   "visto": 1785716337
+  },
+  "Shacker de Suelo 4": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1781211049,
+   "ultimo_afuera": 1781210976,
+   "visto": 1790704762
+  },
+  "Shacker de Suelo 5": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1777397069,
+   "ultimo_afuera": 1777397007,
+   "visto": 1787435900
+  },
+  "Shacker de Suelo 6": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1778620355,
+   "ultimo_afuera": 1778620281,
+   "visto": 1796389992
+  },
+  "Shacker de Suelo 7": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1781211097,
+   "ultimo_afuera": 1781210981,
+   "visto": 1796385678
+  },
+  "Shacker de Suelo 8": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1777326763,
+   "ultimo_afuera": 1777326687,
+   "visto": 1789566033
+  },
+  "Shacker de Suelo 9": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1780078052,
+   "ultimo_afuera": 1780077972,
+   "visto": 1791310820
+  },
+  "Tractor 1 Deutz-Fahr Agroplus": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1791244382,
+   "ultimo_afuera": 1791244336,
+   "visto": 1796383526
+  },
+  "Tractor 11 Deutz Fahr 115": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1788562258,
+   "ultimo_afuera": 1788562178,
+   "visto": 1792820920
+  },
+  "Tractor 13 Deutz Fahr 115": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1792617565,
+   "ultimo_afuera": 1792617507,
+   "visto": 1796396156
+  },
+  "Tractor 14 Deutz Fahr 115": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1792167601,
+   "ultimo_afuera": 1792167527,
+   "visto": 1796396016
+  },
+  "Tractor 15 Deutz Fahr 115": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1791487161,
+   "ultimo_afuera": 1791487114,
+   "visto": 1793897080
+  },
+  "Tractor 2 Same Explorer 95": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1786651042,
+   "ultimo_afuera": 1786650928,
+   "visto": 1795517838
+  },
+  "Tractor 3 Same Frutetto 100": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1790785010,
+   "ultimo_afuera": 1790784894,
+   "visto": 1795433550
+  },
+  "Tractor 4 Same Frutetto 100": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1792167602,
+   "ultimo_afuera": 1792167529,
+   "visto": 1796396489
+  },
+  "Tractor 7 Kubota 95": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1793043218,
+   "ultimo_afuera": 1793043180,
+   "visto": 1796396159
+  },
+  "Tractor 8 Kubota 108": {
+   "antes_de": null,
+   "fuente": "gps",
+   "llegada": 1796075045,
+   "visto": 1796396602
+  },
+  "Tractor 9 Deutz Fahr 115": {
+   "antes_de": null,
+   "fuente": "wialon_busqueda",
+   "llegada": 1793311857,
+   "ultimo_afuera": 1793311803,
+   "visto": 1796396228
+  }
+ }
+}

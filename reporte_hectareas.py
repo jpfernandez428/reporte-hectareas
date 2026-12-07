@@ -91,6 +91,9 @@ RUTA_ESTADO_MAQUINAS = os.path.join(CARPETA_DATOS, "estado_maquinas.json")
 # Tablero de la flota (pestana "Flota" de la web): estado, ultima conexion,
 # ubicacion y lo que hizo cada maquina en los ultimos 30 dias.
 RUTA_FLOTA = os.path.join(CARPETA_DATOS, "flota.json")
+# Llegada al patio CYH de cada maquina (no se pierde a los 30 dias del tablero;
+# se cierra solo cuando el GPS la ve fuera del patio). Pedido del usuario 4-dic-2026.
+RUTA_LLEGADAS_CYH = os.path.join(CARPETA_DATOS, "llegadas_cyh.json")
 # Contorno de todas las geocercas en uso (mapas del informe para el cliente).
 RUTA_GEOCERCAS_WEB = os.path.join(CARPETA_DATOS, "geocercas.json")
 # Ultimo dia que proceso la corrida de la noche (lo lee el correo diario y
@@ -3334,6 +3337,96 @@ def resumen_dia_flota(puntos, indice, geocercas, patio):
             "entrada_lugar": entrada, "ultimo_movimiento": movimiento}
 
 
+MARGEN_SALIDA_PATIO_M = CONFIG.get("margen_salida_patio_m", 300)
+ESTADIAS_CYH_GUARDADAS = 20
+
+
+def distancia_al_patio(punto, patio):
+    """Metros desde el punto al borde del patio (0 si esta adentro)."""
+    if not patio or punto_en_poligono(punto, patio["contorno"]):
+        return 0.0
+    c = patio["contorno"]
+    mejor = float("inf")
+    for a, b in zip(c, c[1:] + c[:1]):
+        ax, ay = punto_a_metros(a, punto)
+        bx, by = punto_a_metros(b, punto)
+        dx, dy = bx - ax, by - ay
+        k = max(0.0, min(1.0, -(ax * dx + ay * dy) / (dx * dx + dy * dy))) if dx or dy else 0.0
+        mejor = min(mejor, math.hypot(ax + k * dx, ay + k * dy))
+    return mejor
+
+
+def salio_del_patio(lugar, punto, patio):
+    """Prueba firme de que la maquina salio: esta en una geocerca (campo) o a
+    mas de MARGEN_SALIDA_PATIO_M del patio. Un salto del GPS en el borde no cuenta."""
+    return lugar not in (None, "CYH") or (punto is not None and distancia_al_patio(punto, patio) > MARGEN_SALIDA_PATIO_M)
+
+
+def llegada_cyh_ventana(registros, patio):
+    """(hora, segura) de la llegada a CYH segun los dias del tablero. segura=False:
+    ya estaba en CYH el primer dia que guarda el tablero (llego antes)."""
+    desde = None
+    for d in reversed(registros):
+        if d.get("sin_datos"):
+            continue  # GPS dormido en el patio: no corta la estadia
+        fin = d.get("fin") or {}
+        trabajo = d.get("horas_geocercas") or d.get("sin_geocerca")
+        if fin.get("lugar") != "CYH":
+            if fin and not trabajo and not salio_del_patio(fin.get("lugar"), (fin["lon"], fin["lat"]), patio):
+                continue  # termino el dia junto al patio (salto del GPS): no corta la estadia
+            return desde, True
+        desde = d["entrada_lugar"]  # llego a CYH ese dia (o ya estaba)
+        if trabajo:
+            return desde, True  # ese dia trabajo y volvio: la estadia empieza ahi
+    return desde, False
+
+
+def cargar_llegadas_cyh():
+    if os.path.exists(RUTA_LLEGADAS_CYH):
+        try:
+            with open(RUTA_LLEGADAS_CYH, "r", encoding="utf-8") as f:
+                datos = json.load(f)
+            if isinstance(datos.get("maquinas"), dict):
+                datos.setdefault("estadias", {})
+                return datos
+        except Exception as e:  # archivo danado: se rearma con los 30 dias del tablero
+            print(f"ADVERTENCIA: no se pudo leer {RUTA_LLEGADAS_CYH} ({e}); se rearma con los dias del tablero.")
+    return {"maquinas": {}, "estadias": {}}
+
+
+def actualizar_llegada_cyh(llegadas, nombre, en_cyh, registros, t_ultimo, punto, lugar, patio, primer_dia):
+    """Mantiene la llegada al patio de una maquina. Devuelve el registro abierto o None."""
+    abierto = llegadas["maquinas"].get(nombre)
+
+    def cerrar(salida):
+        e = dict(abierto, salida=salida)
+        llegadas["estadias"][nombre] = (llegadas["estadias"].get(nombre, []) + [e])[-ESTADIAS_CYH_GUARDADAS:]
+        llegadas["maquinas"].pop(nombre, None)
+
+    if en_cyh:
+        desde, segura = llegada_cyh_ventana(registros, patio)
+        if abierto and segura and desde and (abierto.get("llegada") is None or desde > abierto["llegada"] + 3600):
+            cerrar(None)  # salio y volvio entre dos corridas: estadia nueva
+            abierto = None
+        if abierto and abierto.get("fuente") == "gps_aprox" and segura and desde:
+            abierto.update(llegada=desde, fuente="gps")  # ya esta el dia en el tablero: hora exacta
+        if not abierto:
+            if segura and desde:
+                abierto = {"llegada": desde, "antes_de": None, "fuente": "gps"}
+            elif segura:  # el dia de hoy aun no esta en el tablero: primera posicion vista en CYH
+                abierto = {"llegada": t_ultimo, "antes_de": None, "fuente": "gps_aprox"}
+            else:  # ya estaba el primer dia del tablero
+                abierto = {"llegada": None, "fuente": "gps",
+                           "antes_de": datetime.fromtimestamp(desde, ZONA_HORARIA).date().isoformat() if desde else primer_dia}
+            llegadas["maquinas"][nombre] = abierto
+        if t_ultimo:
+            abierto["visto"] = max(abierto.get("visto") or 0, t_ultimo)
+        return abierto
+    if abierto and t_ultimo and t_ultimo > (abierto.get("visto") or 0) and salio_del_patio(lugar, punto, patio):
+        cerrar(t_ultimo)
+    return None
+
+
 def construir_flota(sid, geocercas, patio):
     """Arma docs/datos/flota.json. Los dias completos ya calculados se
     reutilizan; se bajan solo los dias que faltan (la primera vez, 30 dias) y
@@ -3349,6 +3442,7 @@ def construir_flota(sid, geocercas, patio):
     ultimos = ultimos_mensajes(sid)
     indice = indice_geocercas(geocercas)
     referencia_alertas = geocercas + ([patio] if patio else [])
+    llegadas = cargar_llegadas_cyh()
 
     historico = cargar_historico()
     ha_por = {}
@@ -3406,6 +3500,9 @@ def construir_flota(sid, geocercas, patio):
 
         # Estado (en este orden): rojo, amarillo, verde, gris.
         lugar_actual = lugar_de((lon, lat), geocercas, patio) if lon is not None else None
+        llegada = actualizar_llegada_cyh(llegadas, nombre, lugar_actual == "CYH", registros, t_ultimo,
+                                         (lon, lat) if lon is not None else None, lugar_actual, patio,
+                                         dias[0].isoformat())
         sin_senal = t_ultimo is None or ahora - t_ultimo > HORAS_SIN_SENAL * 3600
         recientes = sorted(d["fecha"] for d in registros if d.get("sin_geocerca")
                            and (hoy - date.fromisoformat(d["fecha"])).days < DIAS_ROJO_FLOTA)
@@ -3420,16 +3517,11 @@ def construir_flota(sid, geocercas, patio):
             texto = f"Sin señal desde el {fmt(t_ultimo)}"
         elif lugar_actual == "CYH":
             estado = "amarillo"
-            desde = None
-            for d in reversed(registros):
-                if d.get("sin_datos"):
-                    continue  # GPS dormido en el patio: no corta la estadia
-                if (d.get("fin") or {}).get("lugar") != "CYH":
-                    break
-                desde = d["entrada_lugar"]  # llego a CYH ese dia (o ya estaba)
-                if d.get("horas_geocercas") or d.get("sin_geocerca"):
-                    break  # ese dia trabajo y volvio: la estadia empieza ahi
-            texto = f"En CYH desde el {fmt(desde)}" if desde else f"En CYH desde antes del {dias[0]:%d-%m}"
+            # Llegada guardada en llegadas_cyh.json (no se pierde a los 30 dias).
+            if llegada.get("llegada"):
+                texto = f"En CYH desde el {fmt(llegada['llegada'])}"
+            else:
+                texto = f"En CYH desde antes del {date.fromisoformat(llegada['antes_de']):%d-%m-%Y}"
         elif trabajo and (hoy - date.fromisoformat(trabajo[-1]["fecha"])).days <= 1:
             estado = "verde"
             actuales = {g for g, h in trabajo[-1]["horas_geocercas"].items() if h >= HORAS_MINIMAS_ALERTA}
@@ -3457,6 +3549,9 @@ def construir_flota(sid, geocercas, patio):
             "sin_senal": sin_senal, "dias": registros,
             # Horometro: contador de horas de motor de la unidad en Wialon.
             "horometro": round(horometro, 1) if horometro else None,
+            # Llegada al patio CYH (solo si hoy esta en CYH): t = hora unix; antes_de = llego antes de esa fecha.
+            "llegada_cyh": {"t": llegada.get("llegada"), "antes_de": llegada.get("antes_de"),
+                            "fuente": llegada.get("fuente")} if llegada else None,
         })
 
     sin_senal = []
@@ -3480,6 +3575,11 @@ def construir_flota(sid, geocercas, patio):
     }
     with open(RUTA_FLOTA, "w", encoding="utf-8") as f:
         json.dump(flota, f, ensure_ascii=False)
+    llegadas["actualizado"] = flota["actualizado"]
+    temporal = RUTA_LLEGADAS_CYH + ".tmp"
+    with open(temporal, "w", encoding="utf-8") as f:
+        json.dump(llegadas, f, ensure_ascii=False, indent=1, sort_keys=True)
+    os.replace(temporal, RUTA_LLEGADAS_CYH)
     print(f"Tablero de la flota: {len(maquinas)} maquinas, {descargas} dias descargados, "
           f"{len(sin_senal)} alertas de GPS sin senal, {len(flota['sin_geocerca_30_dias'])} maquinas/lugares sin geocerca.")
     return flota
