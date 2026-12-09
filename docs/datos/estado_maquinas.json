@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-07",
+ "fecha": "2026-12-08",
  "patio": "C&H Maquinaria",
  "en_patio": [
   "Barredora 1",
@@ -7,10 +7,8 @@
   "Barredora 23",
   "Barredora 6",
   "Podadora 1",
-  "Shacker SBS 10",
   "Shacker SBS 11",
   "Shacker SBS 5",
-  "Shacker SBS 7",
   "Shacker SBS 9",
   "Tractor 13 Deutz Fahr 115",
   "Tractor 14 Deutz Fahr 115",
@@ -19,7 +17,7 @@
   "Tractor 8 Kubota 108",
   "Tractor 9 Deutz Fahr 115"
  ],
- "maquinas_con_datos": 21,
+ "maquinas_con_datos": 19,
  "sin_geocerca": [
   {
    "maquina": "Tractor 16 Kubota 108",
@@ -32,7 +30,7 @@
    "dias_trabajados": 4,
    "horas": 8.7,
    "ha_aprox": 8.8,
-   "hace_dias": 28
+   "hace_dias": 29
   },
   {
    "maquina": "Shacker SBS 6",
@@ -45,7 +43,7 @@
    "dias_trabajados": 2,
    "horas": 6.3,
    "ha_aprox": 6.1,
-   "hace_dias": 26
+   "hace_dias": 27
   },
   {
    "maquina": "Tractor 17 Kubota 108",
@@ -58,7 +56,7 @@
    "dias_trabajados": 2,
    "horas": 3.5,
    "ha_aprox": 3.1,
-   "hace_dias": 26
+   "hace_dias": 27
   },
   {
    "maquina": "Tractor 10 Deutz Fahr 115",
@@ -71,7 +69,7 @@
    "dias_trabajados": 4,
    "horas": 18.8,
    "ha_aprox": 20.9,
-   "hace_dias": 21
+   "hace_dias": 22
   },
   {
    "maquina": "Tractor 16 Kubota 108",
@@ -84,7 +82,7 @@
    "dias_trabajados": 1,
    "horas": 2.7,
    "ha_aprox": 2.3,
-   "hace_dias": 20
+   "hace_dias": 21
   },
   {
    "maquina": "Tractor 17 Kubota 108",
@@ -97,7 +95,7 @@
    "dias_trabajados": 1,
    "horas": 1.9,
    "ha_aprox": 2.5,
-   "hace_dias": 20
+   "hace_dias": 21
   },
   {
    "maquina": "Tractor 8 Kubota 108",
@@ -110,7 +108,7 @@
    "dias_trabajados": 1,
    "horas": 1.8,
    "ha_aprox": 2.7,
-   "hace_dias": 17
+   "hace_dias": 18
   },
   {
    "maquina": "Tractor 10 Deutz Fahr 115",
@@ -123,7 +121,7 @@
    "dias_trabajados": 6,
    "horas": 40.3,
    "ha_aprox": 32.4,
-   "hace_dias": 7
+   "hace_dias": 8
   }
  ],
  "alertas": [

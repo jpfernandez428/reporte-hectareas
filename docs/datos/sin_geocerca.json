@@ -369,19 +369,6 @@
 ]
 },
 {
-"maquina": "Shacker SBS 7",
-"desde_lugar": "MGH Nancagua",
-"hacia": "CYH",
-"fecha_gps": "2026-11-11",
-"fecha_operacion": "2026-11-11",
-"incierta": true,
-"alerta": null,
-"punto": [
--71.265955,
--34.654905
-]
-},
-{
 "maquina": "Shacker SBS 8",
 "desde_lugar": "MERCOFRUT",
 "hacia": "CYH",
@@ -608,8 +595,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
-"hasta": "2026-12-08",
+"desde": "2026-11-10",
+"hasta": "2026-12-09",
 "desde_inicio": true
 }
 ],
@@ -635,8 +622,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
-"hasta": "2026-12-08",
+"desde": "2026-11-10",
+"hasta": "2026-12-09",
 "desde_inicio": true
 }
 ],
@@ -645,7 +632,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-04",
-"hasta": "2026-12-08",
+"hasta": "2026-12-09",
 "desde_inicio": true
 }
 ],
@@ -653,8 +640,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
-"hasta": "2026-12-08",
+"desde": "2026-11-10",
+"hasta": "2026-12-09",
 "desde_inicio": true
 }
 ],
@@ -662,8 +649,8 @@
 {
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
-"desde": "2026-11-09",
-"hasta": "2026-12-08",
+"desde": "2026-11-10",
+"hasta": "2026-12-09",
 "desde_inicio": true
 }
 ],
@@ -680,7 +667,7 @@
 {
 "lugar": "MERCOFRUT",
 "tipo": "campo",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-11-11",
 "desde_inicio": true
 },
@@ -696,7 +683,7 @@
 {
 "lugar": "MERCOFRUT",
 "tipo": "campo",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-11-11",
 "desde_inicio": true
 },
@@ -704,7 +691,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-11",
-"hasta": "2026-12-08",
+"hasta": "2026-12-09",
 "desde_inicio": false
 }
 ],
@@ -712,7 +699,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-11-10",
 "desde_inicio": true
 },
@@ -733,18 +720,11 @@
 ],
 "Shacker SBS 7": [
 {
-"lugar": "MGH Nancagua",
-"tipo": "campo",
-"desde": "2026-11-09",
-"hasta": "2026-11-09",
-"desde_inicio": true
-},
-{
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-11",
 "hasta": "2026-11-16",
-"desde_inicio": false
+"desde_inicio": true
 },
 {
 "lugar": "La Estrella",
@@ -765,7 +745,7 @@
 {
 "lugar": "MERCOFRUT",
 "tipo": "campo",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-11-10",
 "desde_inicio": true
 },
@@ -781,7 +761,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-11-10",
 "desde_inicio": true
 },
@@ -803,7 +783,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-17",
-"hasta": "2026-12-08",
+"hasta": "2026-12-09",
 "desde_inicio": false
 }
 ],
@@ -811,7 +791,7 @@
 {
 "lugar": "La Estrella",
 "tipo": "campo",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-11-24",
 "desde_inicio": true
 },
@@ -827,8 +807,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
-"hasta": "2026-12-08",
+"desde": "2026-11-10",
+"hasta": "2026-12-09",
 "desde_inicio": true
 }
 ],
@@ -863,7 +843,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-12-04",
 "desde_inicio": true
 }
@@ -881,7 +861,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-11-23",
 "desde_inicio": true
 }
@@ -890,8 +870,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
-"hasta": "2026-12-08",
+"desde": "2026-11-10",
+"hasta": "2026-12-09",
 "desde_inicio": true
 }
 ],
@@ -899,8 +879,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
-"hasta": "2026-12-08",
+"desde": "2026-11-10",
+"hasta": "2026-12-09",
 "desde_inicio": true
 }
 ],
@@ -908,7 +888,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-11-15",
 "desde_inicio": true
 },
@@ -923,7 +903,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-30",
-"hasta": "2026-12-08",
+"hasta": "2026-12-09",
 "desde_inicio": false
 }
 ],
@@ -931,8 +911,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
-"hasta": "2026-12-08",
+"desde": "2026-11-10",
+"hasta": "2026-12-09",
 "desde_inicio": true
 }
 ],
@@ -940,7 +920,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-11-15",
 "desde_inicio": true
 },
@@ -962,7 +942,7 @@
 "lugar": "Agricola Santa Amelia de Auquinco",
 "tipo": "campo",
 "desde": "2026-11-30",
-"hasta": "2026-12-08",
+"hasta": "2026-12-09",
 "desde_inicio": false
 }
 ],
@@ -970,8 +950,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
-"hasta": "2026-12-08",
+"desde": "2026-11-10",
+"hasta": "2026-12-09",
 "desde_inicio": true
 }
 ],
@@ -979,8 +959,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
-"hasta": "2026-12-08",
+"desde": "2026-11-10",
+"hasta": "2026-12-09",
 "desde_inicio": true
 }
 ],
@@ -988,7 +968,7 @@
 {
 "lugar": "Alto Calibre",
 "tipo": "campo",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-11-19",
 "desde_inicio": true
 },
@@ -996,7 +976,7 @@
 "lugar": "El Quillay",
 "tipo": "campo",
 "desde": "2026-11-20",
-"hasta": "2026-12-08",
+"hasta": "2026-12-09",
 "desde_inicio": false
 }
 ],
@@ -1004,7 +984,7 @@
 {
 "lugar": "Alto Calibre",
 "tipo": "campo",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-11-18",
 "desde_inicio": true
 },
@@ -1019,7 +999,7 @@
 "lugar": "El Quillay",
 "tipo": "campo",
 "desde": "2026-11-30",
-"hasta": "2026-12-08",
+"hasta": "2026-12-09",
 "desde_inicio": false
 }
 ],
@@ -1036,7 +1016,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-12-04",
 "desde_inicio": true
 }
@@ -1046,7 +1026,7 @@
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
 "desde": "2026-11-16",
-"hasta": "2026-12-08",
+"hasta": "2026-12-09",
 "desde_inicio": true
 }
 ],
@@ -1054,7 +1034,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-12-04",
 "desde_inicio": true
 }
@@ -1063,7 +1043,7 @@
 {
 "lugar": "El Quillay",
 "tipo": "campo",
-"desde": "2026-11-09",
+"desde": "2026-11-10",
 "hasta": "2026-11-29",
 "desde_inicio": true
 },
@@ -1071,7 +1051,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-30",
-"hasta": "2026-12-08",
+"hasta": "2026-12-09",
 "desde_inicio": false
 }
 ]
