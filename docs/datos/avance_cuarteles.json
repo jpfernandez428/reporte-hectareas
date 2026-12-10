@@ -10427,6 +10427,7 @@
         "Picado": {
           "maquinas": [
             "Tractor 16 Kubota 108",
+            "Tractor 17 Kubota 108",
             "Tractor 8 Kubota 108"
           ],
           "trabajado_ha": 0.147,
@@ -10453,6 +10454,7 @@
         "Picado": {
           "maquinas": [
             "Tractor 16 Kubota 108",
+            "Tractor 17 Kubota 108",
             "Tractor 8 Kubota 108"
           ],
           "trabajado_ha": 0.7419,
@@ -10530,6 +10532,7 @@
         "Picado": {
           "maquinas": [
             "Tractor 16 Kubota 108",
+            "Tractor 17 Kubota 108",
             "Tractor 8 Kubota 108"
           ],
           "trabajado_ha": 0.7467,
@@ -10555,6 +10558,7 @@
         "Picado": {
           "maquinas": [
             "Tractor 16 Kubota 108",
+            "Tractor 17 Kubota 108",
             "Tractor 8 Kubota 108"
           ],
           "trabajado_ha": 0.7282,
@@ -10606,6 +10610,7 @@
         "Picado": {
           "maquinas": [
             "Tractor 16 Kubota 108",
+            "Tractor 17 Kubota 108",
             "Tractor 8 Kubota 108"
           ],
           "trabajado_ha": 3.011,
@@ -10632,6 +10637,7 @@
         "Picado": {
           "maquinas": [
             "Tractor 16 Kubota 108",
+            "Tractor 17 Kubota 108",
             "Tractor 8 Kubota 108"
           ],
           "trabajado_ha": 1.1752,
@@ -10699,6 +10705,15 @@
     "El Quillay 4": {
       "area_total_ha": 1.3712,
       "labores": {
+        "Picado": {
+          "maquinas": [
+            "Tractor 16 Kubota 108"
+          ],
+          "trabajado_ha": 0.0,
+          "porcentaje": 0.0,
+          "completo": false,
+          "temporada": "2026-27"
+        },
         "Poda": {
           "maquinas": [
             "Podadora 1"
@@ -10742,6 +10757,7 @@
         "Picado": {
           "maquinas": [
             "Tractor 16 Kubota 108",
+            "Tractor 17 Kubota 108",
             "Tractor 8 Kubota 108"
           ],
           "trabajado_ha": 0.1344,
@@ -10768,6 +10784,7 @@
         "Picado": {
           "maquinas": [
             "Tractor 16 Kubota 108",
+            "Tractor 17 Kubota 108",
             "Tractor 8 Kubota 108"
           ],
           "trabajado_ha": 1.4055,
@@ -10794,6 +10811,7 @@
         "Picado": {
           "maquinas": [
             "Tractor 16 Kubota 108",
+            "Tractor 17 Kubota 108",
             "Tractor 8 Kubota 108"
           ],
           "trabajado_ha": 1.1047,
