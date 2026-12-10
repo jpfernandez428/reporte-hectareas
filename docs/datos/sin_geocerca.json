@@ -627,6 +627,19 @@
 -71.208756,
 -34.746332
 ]
+},
+{
+"maquina": "Tractor 10 Deutz Fahr 115",
+"desde_lugar": "Agricola Santa Amelia de Auquinco",
+"hacia": "CYH",
+"fecha_gps": "2026-12-10",
+"fecha_operacion": null,
+"incierta": false,
+"alerta": null,
+"punto": [
+-71.265382,
+-34.654917
+]
 }
 ],
 "estadias": {
@@ -860,7 +873,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-11",
-"hasta": "2026-11-11",
+"hasta": "2026-12-10",
 "desde_inicio": true
 }
 ],
@@ -967,6 +980,13 @@
 "lugar": "Agricola Santa Amelia de Auquinco",
 "tipo": "campo",
 "desde": "2026-11-30",
+"hasta": "2026-12-09",
+"desde_inicio": false
+},
+{
+"lugar": "CYH",
+"tipo": "cyh",
+"desde": "2026-12-10",
 "hasta": "2026-12-10",
 "desde_inicio": false
 }
