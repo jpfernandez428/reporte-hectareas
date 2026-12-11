@@ -59467,5 +59467,85 @@
     "area_total_ha": 1.35,
     "area_trabajada_ha": 1.35,
     "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-10",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 12",
+    "labor": "Picado",
+    "n_hileras": 21,
+    "area_total_ha": 1.47,
+    "area_trabajada_ha": 0.46,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-10",
+    "maquina": "Tractor 17 Kubota 108",
+    "cuartel": "El Quillay 12",
+    "labor": "Picado",
+    "n_hileras": 13,
+    "area_total_ha": 1.47,
+    "area_trabajada_ha": 0.03,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-10",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 15",
+    "labor": "Picado",
+    "n_hileras": 19,
+    "area_total_ha": 2.32,
+    "area_trabajada_ha": 0.58,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-10",
+    "maquina": "Tractor 17 Kubota 108",
+    "cuartel": "El Quillay 15",
+    "labor": "Picado",
+    "n_hileras": 14,
+    "area_total_ha": 2.32,
+    "area_trabajada_ha": 0.04,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-10",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 16",
+    "labor": "Picado",
+    "n_hileras": 21,
+    "area_total_ha": 2.47,
+    "area_trabajada_ha": 0.58,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-10",
+    "maquina": "Tractor 17 Kubota 108",
+    "cuartel": "El Quillay 16",
+    "labor": "Picado",
+    "n_hileras": 13,
+    "area_total_ha": 2.47,
+    "area_trabajada_ha": 0.06,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-10",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 19",
+    "labor": "Picado",
+    "n_hileras": 24,
+    "area_total_ha": 4.34,
+    "area_trabajada_ha": 0.85,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-10",
+    "maquina": "Tractor 17 Kubota 108",
+    "cuartel": "El Quillay 19",
+    "labor": "Picado",
+    "n_hileras": 13,
+    "area_total_ha": 4.34,
+    "area_trabajada_ha": 0.11,
+    "temporada": "2026-27"
   }
 ]
