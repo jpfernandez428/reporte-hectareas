@@ -635,7 +635,7 @@
 "fecha_gps": "2026-12-09",
 "fecha_operacion": null,
 "incierta": false,
-"alerta": null,
+"alerta": "el GPS la lleva a Agricola Santa Amelia de Auquinco, pero Operación dice Titi crespo",
 "punto": [
 -71.208756,
 -34.746332
@@ -646,7 +646,7 @@
 "desde_lugar": "Agricola Santa Amelia de Auquinco",
 "hacia": "CYH",
 "fecha_gps": "2026-12-10",
-"fecha_operacion": null,
+"fecha_operacion": "2026-12-14",
 "incierta": false,
 "alerta": null,
 "punto": [
