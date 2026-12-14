@@ -653,6 +653,32 @@
 -71.26546,
 -34.654853
 ]
+},
+{
+"maquina": "Barredora 20 Weiss s/cab",
+"desde_lugar": "Agricola Santa Amelia de Auquinco",
+"hacia": "CYH",
+"fecha_gps": "2026-12-14",
+"fecha_operacion": null,
+"incierta": false,
+"alerta": "el GPS la lleva a CYH, pero Operación dice Titi crespo",
+"punto": [
+-71.266182,
+-34.65484
+]
+},
+{
+"maquina": "Tractor 10 Deutz Fahr 115",
+"desde_lugar": "CYH",
+"hacia": "lugar sin campo conocido",
+"fecha_gps": "2026-12-14",
+"fecha_operacion": null,
+"incierta": false,
+"alerta": null,
+"punto": [
+-71.565072,
+-35.574593
+]
 }
 ],
 "estadias": {
@@ -692,6 +718,15 @@
 "desde_inicio": true
 }
 ],
+"Barredora 10": [
+{
+"lugar": "CYH",
+"tipo": "cyh",
+"desde": "2026-12-14",
+"hasta": "2026-12-14",
+"desde_inicio": true
+}
+],
 "Barredora 20 Weiss s/cab": [
 {
 "lugar": "CYH",
@@ -704,6 +739,13 @@
 "lugar": "Agricola Santa Amelia de Auquinco",
 "tipo": "campo",
 "desde": "2026-12-09",
+"hasta": "2026-12-13",
+"desde_inicio": false
+},
+{
+"lugar": "CYH",
+"tipo": "cyh",
+"desde": "2026-12-14",
 "hasta": "2026-12-14",
 "desde_inicio": false
 }
@@ -849,7 +891,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-01",
-"hasta": "2026-12-10",
+"hasta": "2026-12-14",
 "desde_inicio": true
 }
 ],
@@ -972,6 +1014,13 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-10",
+"hasta": "2026-12-13",
+"desde_inicio": false
+},
+{
+"lugar": "lugar sin campo conocido",
+"tipo": "punto",
+"desde": "2026-12-14",
 "hasta": "2026-12-14",
 "desde_inicio": false
 }
