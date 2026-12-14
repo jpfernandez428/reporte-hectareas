@@ -2276,6 +2276,11 @@
    }
   },
   "2026-12-14": {
+   "Barredora 20 Weiss s/cab": {
+    "campo": "Tito crespo",
+    "implemento": "",
+    "operador": "jorge mella"
+   },
    "Shacker SBS 7": {
     "campo": "Taller",
     "implemento": "Shaker",
@@ -2285,11 +2290,6 @@
     "campo": "Agricola Santa Amelia de Auquinco",
     "implemento": "ESTRELLA",
     "operador": "Carlos S"
-   },
-   "Tractor 12 Agrotron 185": {
-    "campo": "Taller",
-    "implemento": "Encamellonadora",
-    "operador": "jorge mella"
    },
    "Tractor 16 Kubota 108": {
     "campo": "el quillay",

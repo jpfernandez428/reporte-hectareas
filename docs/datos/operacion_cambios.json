@@ -1261,5 +1261,23 @@
   "despues": "Tito crespo",
   "id": "mxn6nva5suuadu",
   "origen": "App"
+ },
+ {
+  "fecha": "14-12-2026 08:23",
+  "maquina": "Barredora 20 Weiss s/cab",
+  "cambio": "Operador",
+  "antes": "",
+  "despues": "jorge mella",
+  "id": "mxn6o1jmgci3my",
+  "origen": "App"
+ },
+ {
+  "fecha": "14-12-2026 08:23",
+  "maquina": "Tractor 12 Agrotron 185",
+  "cambio": "Operador",
+  "antes": "jorge mella",
+  "despues": "",
+  "id": "mxn6o1jmgci3my",
+  "origen": "App"
  }
 ]

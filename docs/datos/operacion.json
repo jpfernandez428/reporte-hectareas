@@ -1,5 +1,5 @@
 {
- "actualizado": "14-12-2026 08:22",
+ "actualizado": "14-12-2026 08:23",
  "origen": "Cargada una vez desde la planilla del Drive el 26-10-2026 12:16",
  "maquinas": {
   "Barredora 1": {
@@ -137,7 +137,7 @@
   },
   "Barredora 20 Weiss s/cab": {
    "implemento": "",
-   "operador": "",
+   "operador": "jorge mella",
    "campo": "Tito crespo",
    "desde": "",
    "destino": ""
@@ -536,19 +536,13 @@
   },
   "Tractor 12 Agrotron 185": {
    "implemento": "Encamellonadora",
-   "operador": "jorge mella",
+   "operador": "",
    "campo": "Taller",
    "desde": "",
    "destino": ""
   }
  },
  "guardados": [
-  {
-   "id": "pmwc6qk4p5panos",
-   "recibido": "1794405556194",
-   "aplicado": 1794405585507,
-   "cambios": 1
-  },
   {
    "id": "mwcfge2ds2nhfw",
    "recibido": "1794420203569",
@@ -842,6 +836,12 @@
    "recibido": "1797247340671",
    "aplicado": 1797247377040,
    "cambios": 1
+  },
+  {
+   "id": "mxn6o1jmgci3my",
+   "recibido": "1797247348817",
+   "aplicado": 1797247380901,
+   "cambios": 2
   }
  ]
 }
