@@ -1252,5 +1252,14 @@
   "despues": "automática",
   "id": "mxn6lylg1lbk0x",
   "origen": "App"
+ },
+ {
+  "fecha": "14-12-2026 08:22",
+  "maquina": "Barredora 20 Weiss s/cab",
+  "cambio": "Campo",
+  "antes": "Taller",
+  "despues": "Tito crespo",
+  "id": "mxn6nva5suuadu",
+  "origen": "App"
  }
 ]
