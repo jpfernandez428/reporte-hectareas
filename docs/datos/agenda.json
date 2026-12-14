@@ -1,5 +1,5 @@
 {
- "actualizado": "26-11-2026 12:44",
+ "actualizado": "14-12-2026 08:28",
  "trabajos": {
   "mvuyvvp9dmgm": {
    "id": "mvuyvvp9dmgm",
@@ -16,7 +16,7 @@
      "cantidad": 1
     }
    ],
-   "estado": "por_confirmar",
+   "estado": "terminado",
    "notas": "",
    "maquinas": [
     "autopropulsada"
@@ -43,6 +43,12 @@
    "recibido": "1795707857329",
    "aplicado": 1795707884472,
    "cambios": 0
+  },
+  {
+   "id": "mxn6ummit99og",
+   "recibido": "1797247656009",
+   "aplicado": 1797247680592,
+   "cambios": 1
   }
  ]
 }
