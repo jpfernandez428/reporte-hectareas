@@ -138,7 +138,7 @@
   "Barredora 20 Weiss s/cab": {
    "implemento": "",
    "operador": "jorge mella",
-   "campo": "Tito crespo",
+   "campo": "Titi crespo",
    "desde": "",
    "destino": ""
   },
@@ -546,12 +546,6 @@
   {
    "id": "mwcfge2ds2nhfw",
    "recibido": "1794420203569",
-   "aplicado": 1794420227272,
-   "cambios": 1
-  },
-  {
-   "id": "mwcfge2ds2nhfw",
-   "recibido": "1794420203569",
    "aplicado": 1794420232053,
    "cambios": 0
   },
@@ -842,6 +836,12 @@
    "recibido": "1797247348817",
    "aplicado": 1797247380901,
    "cambios": 2
+  },
+  {
+   "id": "pmxn6ounbe3rbme",
+   "recibido": "1797247386903",
+   "aplicado": 1797247413734,
+   "cambios": 1
   }
  ]
 }
