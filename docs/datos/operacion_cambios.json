@@ -1234,5 +1234,23 @@
   "despues": "",
   "id": "pmx8wfa4qon9xcr",
   "origen": "Planilla"
+ },
+ {
+  "fecha": "14-12-2026 08:21",
+  "maquina": "Tractor 12 Agrotron 185",
+  "cambio": "Campo",
+  "antes": "Hornillas",
+  "despues": "Taller",
+  "id": "mxn6lylg1lbk0x",
+  "origen": "App"
+ },
+ {
+  "fecha": "14-12-2026 08:21",
+  "maquina": "Tractor 12 Agrotron 185",
+  "cambio": "Desde",
+  "antes": "2026-11-27",
+  "despues": "automática",
+  "id": "mxn6lylg1lbk0x",
+  "origen": "App"
  }
 ]
