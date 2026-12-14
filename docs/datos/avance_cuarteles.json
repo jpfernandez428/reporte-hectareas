@@ -10563,10 +10563,11 @@
             "Tractor 17 Kubota 108",
             "Tractor 8 Kubota 108"
           ],
-          "trabajado_ha": 2.291,
-          "porcentaje": 92.9,
-          "completo": false,
-          "temporada": "2026-27"
+          "trabajado_ha": 2.4655,
+          "porcentaje": 100.0,
+          "completo": true,
+          "temporada": "2026-27",
+          "fecha_completo": "2026-12-13"
         },
         "Poda": {
           "maquinas": [
@@ -10643,10 +10644,11 @@
             "Tractor 17 Kubota 108",
             "Tractor 8 Kubota 108"
           ],
-          "trabajado_ha": 3.4245,
-          "porcentaje": 78.9,
-          "completo": false,
-          "temporada": "2026-27"
+          "trabajado_ha": 4.3418,
+          "porcentaje": 100.0,
+          "completo": true,
+          "temporada": "2026-27",
+          "fecha_completo": "2026-12-13"
         },
         "Poda": {
           "maquinas": [

@@ -59657,5 +59657,25 @@
     "area_total_ha": 4.34,
     "area_trabajada_ha": 0.06,
     "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-13",
+    "maquina": "Tractor 17 Kubota 108",
+    "cuartel": "El Quillay 16",
+    "labor": "Picado",
+    "n_hileras": 31,
+    "area_total_ha": 2.47,
+    "area_trabajada_ha": 0.17,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-13",
+    "maquina": "Tractor 17 Kubota 108",
+    "cuartel": "El Quillay 19",
+    "labor": "Picado",
+    "n_hileras": 32,
+    "area_total_ha": 4.34,
+    "area_trabajada_ha": 0.92,
+    "temporada": "2026-27"
   }
 ]
