@@ -1297,5 +1297,14 @@
   "despues": "Mestro Pedro",
   "id": "pmxn6puyysnl6s0",
   "origen": "Planilla"
+ },
+ {
+  "fecha": "14-12-2026 08:27",
+  "maquina": "Tractor 10 Deutz Fahr 115",
+  "cambio": "Campo",
+  "antes": "Agricola Santa Amelia de Auquinco",
+  "despues": "Taller",
+  "id": "mxn6ud4b8r82h5",
+  "origen": "App"
  }
 ]
