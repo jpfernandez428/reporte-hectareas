@@ -1,5 +1,5 @@
 {
- "actualizado": "14-12-2026 08:23",
+ "actualizado": "14-12-2026 08:24",
  "origen": "Cargada una vez desde la planilla del Drive el 26-10-2026 12:16",
  "maquinas": {
   "Barredora 1": {
@@ -453,7 +453,7 @@
   "Shacker de Suelo 10 Orchard Rite": {
    "implemento": "",
    "operador": "",
-   "campo": "Taller",
+   "campo": "Mestro Pedro",
    "desde": "",
    "destino": ""
   },
@@ -543,12 +543,6 @@
   }
  },
  "guardados": [
-  {
-   "id": "mwcfge2ds2nhfw",
-   "recibido": "1794420203569",
-   "aplicado": 1794420232053,
-   "cambios": 0
-  },
   {
    "id": "mwcfgnlufz48j7",
    "recibido": "1794420210475",
@@ -841,6 +835,12 @@
    "id": "pmxn6ounbe3rbme",
    "recibido": "1797247386903",
    "aplicado": 1797247413734,
+   "cambios": 1
+  },
+  {
+   "id": "pmxn6puyysnl6s0",
+   "recibido": "1797247433624",
+   "aplicado": 1797247460682,
    "cambios": 1
   }
  ]

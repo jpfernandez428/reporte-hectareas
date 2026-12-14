@@ -1288,5 +1288,14 @@
   "despues": "Titi crespo",
   "id": "pmxn6ounbe3rbme",
   "origen": "Planilla"
+ },
+ {
+  "fecha": "14-12-2026 08:24",
+  "maquina": "Shacker de Suelo 10 Orchard Rite",
+  "cambio": "Campo",
+  "antes": "Taller",
+  "despues": "Mestro Pedro",
+  "id": "pmxn6puyysnl6s0",
+  "origen": "Planilla"
  }
 ]
