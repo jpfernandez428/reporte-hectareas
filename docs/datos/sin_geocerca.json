@@ -686,8 +686,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
-"hasta": "2026-12-14",
+"desde": "2026-11-16",
+"hasta": "2026-12-15",
 "desde_inicio": true
 }
 ],
@@ -713,8 +713,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
-"hasta": "2026-12-14",
+"desde": "2026-11-16",
+"hasta": "2026-12-15",
 "desde_inicio": true
 }
 ],
@@ -746,7 +746,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-14",
-"hasta": "2026-12-14",
+"hasta": "2026-12-15",
 "desde_inicio": false
 }
 ],
@@ -754,8 +754,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
-"hasta": "2026-12-14",
+"desde": "2026-11-16",
+"hasta": "2026-12-15",
 "desde_inicio": true
 }
 ],
@@ -763,8 +763,8 @@
 {
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
-"desde": "2026-11-15",
-"hasta": "2026-12-14",
+"desde": "2026-11-16",
+"hasta": "2026-12-15",
 "desde_inicio": true
 }
 ],
@@ -781,7 +781,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
+"desde": "2026-11-16",
 "hasta": "2026-12-02",
 "desde_inicio": true
 }
@@ -790,7 +790,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
+"desde": "2026-11-16",
 "hasta": "2026-12-09",
 "desde_inicio": true
 }
@@ -799,7 +799,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
+"desde": "2026-11-16",
 "hasta": "2026-12-03",
 "desde_inicio": true
 }
@@ -808,7 +808,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
+"desde": "2026-11-16",
 "hasta": "2026-11-16",
 "desde_inicio": true
 },
@@ -831,7 +831,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
+"desde": "2026-11-16",
 "hasta": "2026-12-03",
 "desde_inicio": true
 }
@@ -840,7 +840,7 @@
 {
 "lugar": "La Estrella",
 "tipo": "campo",
-"desde": "2026-11-15",
+"desde": "2026-11-16",
 "hasta": "2026-11-17",
 "desde_inicio": true
 },
@@ -848,7 +848,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-17",
-"hasta": "2026-12-14",
+"hasta": "2026-12-15",
 "desde_inicio": false
 }
 ],
@@ -856,7 +856,7 @@
 {
 "lugar": "La Estrella",
 "tipo": "campo",
-"desde": "2026-11-15",
+"desde": "2026-11-16",
 "hasta": "2026-11-24",
 "desde_inicio": true
 },
@@ -872,8 +872,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
-"hasta": "2026-12-14",
+"desde": "2026-11-16",
+"hasta": "2026-12-15",
 "desde_inicio": true
 }
 ],
@@ -891,7 +891,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-01",
-"hasta": "2026-12-14",
+"hasta": "2026-12-15",
 "desde_inicio": true
 }
 ],
@@ -908,7 +908,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
+"desde": "2026-11-16",
 "hasta": "2026-12-04",
 "desde_inicio": true
 }
@@ -926,7 +926,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
+"desde": "2026-11-16",
 "hasta": "2026-11-23",
 "desde_inicio": true
 }
@@ -935,8 +935,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
-"hasta": "2026-12-14",
+"desde": "2026-11-16",
+"hasta": "2026-12-15",
 "desde_inicio": true
 }
 ],
@@ -944,31 +944,24 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
-"hasta": "2026-12-14",
+"desde": "2026-11-16",
+"hasta": "2026-12-15",
 "desde_inicio": true
 }
 ],
 "Tractor 8 Kubota 108": [
 {
-"lugar": "CYH",
-"tipo": "cyh",
-"desde": "2026-11-15",
-"hasta": "2026-11-15",
-"desde_inicio": true
-},
-{
 "lugar": "El Quillay",
 "tipo": "campo",
 "desde": "2026-11-16",
 "hasta": "2026-11-29",
-"desde_inicio": false
+"desde_inicio": true
 },
 {
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-30",
-"hasta": "2026-12-14",
+"hasta": "2026-12-15",
 "desde_inicio": false
 }
 ],
@@ -976,25 +969,18 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
-"hasta": "2026-12-14",
+"desde": "2026-11-16",
+"hasta": "2026-12-15",
 "desde_inicio": true
 }
 ],
 "Tractor 10 Deutz Fahr 115": [
 {
-"lugar": "CYH",
-"tipo": "cyh",
-"desde": "2026-11-15",
-"hasta": "2026-11-15",
-"desde_inicio": true
-},
-{
 "lugar": "Ferbas",
 "tipo": "campo",
 "desde": "2026-11-16",
 "hasta": "2026-11-20",
-"desde_inicio": false
+"desde_inicio": true
 },
 {
 "lugar": "CYH",
@@ -1021,7 +1007,7 @@
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
 "desde": "2026-12-14",
-"hasta": "2026-12-14",
+"hasta": "2026-12-15",
 "desde_inicio": false
 }
 ],
@@ -1029,8 +1015,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
-"hasta": "2026-12-14",
+"desde": "2026-11-16",
+"hasta": "2026-12-15",
 "desde_inicio": true
 }
 ],
@@ -1038,8 +1024,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
-"hasta": "2026-12-14",
+"desde": "2026-11-16",
+"hasta": "2026-12-15",
 "desde_inicio": true
 }
 ],
@@ -1047,7 +1033,7 @@
 {
 "lugar": "Alto Calibre",
 "tipo": "campo",
-"desde": "2026-11-15",
+"desde": "2026-11-16",
 "hasta": "2026-11-19",
 "desde_inicio": true
 },
@@ -1055,7 +1041,7 @@
 "lugar": "El Quillay",
 "tipo": "campo",
 "desde": "2026-11-20",
-"hasta": "2026-12-14",
+"hasta": "2026-12-15",
 "desde_inicio": false
 }
 ],
@@ -1063,7 +1049,7 @@
 {
 "lugar": "Alto Calibre",
 "tipo": "campo",
-"desde": "2026-11-15",
+"desde": "2026-11-16",
 "hasta": "2026-11-18",
 "desde_inicio": true
 },
@@ -1078,7 +1064,7 @@
 "lugar": "El Quillay",
 "tipo": "campo",
 "desde": "2026-11-30",
-"hasta": "2026-12-14",
+"hasta": "2026-12-15",
 "desde_inicio": false
 }
 ],
@@ -1095,7 +1081,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
+"desde": "2026-11-16",
 "hasta": "2026-12-04",
 "desde_inicio": true
 }
@@ -1105,7 +1091,7 @@
 "lugar": "Ag. nnnn Cuartel",
 "tipo": "campo",
 "desde": "2026-12-09",
-"hasta": "2026-12-14",
+"hasta": "2026-12-15",
 "desde_inicio": true
 }
 ],
@@ -1122,7 +1108,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-15",
+"desde": "2026-11-16",
 "hasta": "2026-12-04",
 "desde_inicio": true
 }
@@ -1131,7 +1117,7 @@
 {
 "lugar": "El Quillay",
 "tipo": "campo",
-"desde": "2026-11-15",
+"desde": "2026-11-16",
 "hasta": "2026-11-29",
 "desde_inicio": true
 },
@@ -1139,7 +1125,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-30",
-"hasta": "2026-12-14",
+"hasta": "2026-12-15",
 "desde_inicio": false
 }
 ]
@@ -20168,7 +20154,7 @@
 "lon": -71.227559,
 "horas": 2.72,
 "mapa": "https://www.google.com/maps?q=-32.712784,-71.227559",
-"ha": 4.81,
+"ha": 4.99,
 "muestras": [
 [
 -71.233135,
@@ -20366,7 +20352,7 @@
 "lon": -71.226849,
 "horas": 1.88,
 "mapa": "https://www.google.com/maps?q=-32.713485,-71.226849",
-"ha": 3.32,
+"ha": 3.45,
 "muestras": [
 [
 -71.231882,

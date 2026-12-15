@@ -10507,6 +10507,7 @@
         "Picado": {
           "maquinas": [
             "Tractor 16 Kubota 108",
+            "Tractor 17 Kubota 108",
             "Tractor 8 Kubota 108"
           ],
           "trabajado_ha": 1.6873,
@@ -10665,6 +10666,16 @@
     "El Quillay 2": {
       "area_total_ha": 0.7619,
       "labores": {
+        "Picado": {
+          "maquinas": [
+            "Tractor 16 Kubota 108",
+            "Tractor 17 Kubota 108"
+          ],
+          "trabajado_ha": 0.4908,
+          "porcentaje": 64.4,
+          "completo": false,
+          "temporada": "2026-27"
+        },
         "Poda": {
           "maquinas": [
             "Podadora 1"
@@ -10695,6 +10706,16 @@
     "El Quillay 3": {
       "area_total_ha": 0.8607,
       "labores": {
+        "Picado": {
+          "maquinas": [
+            "Tractor 16 Kubota 108",
+            "Tractor 17 Kubota 108"
+          ],
+          "trabajado_ha": 0.4579,
+          "porcentaje": 53.2,
+          "completo": false,
+          "temporada": "2026-27"
+        },
         "Poda": {
           "maquinas": [
             "Podadora 1"
@@ -10715,8 +10736,8 @@
             "Tractor 16 Kubota 108",
             "Tractor 17 Kubota 108"
           ],
-          "trabajado_ha": 0.0,
-          "porcentaje": 0.0,
+          "trabajado_ha": 0.6577,
+          "porcentaje": 48.0,
           "completo": false,
           "temporada": "2026-27"
         },
