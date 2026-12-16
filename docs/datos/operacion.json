@@ -1,5 +1,5 @@
 {
- "actualizado": "16-12-2026 13:54",
+ "actualizado": "16-12-2026 13:55",
  "origen": "Cargada una vez desde la planilla del Drive el 26-10-2026 12:16",
  "maquinas": {
   "Barredora 1": {
@@ -320,8 +320,8 @@
   "Tractor 7 Kubota 95": {
    "implemento": "PICKER R",
    "operador": "",
-   "campo": "Taller",
-   "desde": "2026-10-26",
+   "campo": "Ballerina",
+   "desde": "",
    "destino": ""
   },
   "Tractor 8 Kubota 108": {
@@ -543,12 +543,6 @@
   }
  },
  "guardados": [
-  {
-   "id": "mwcfgyxv83st0y",
-   "recibido": "1794420225160",
-   "aplicado": 1794420253252,
-   "cambios": 1
-  },
   {
    "id": "mwcfh3hropcea9",
    "recibido": "1794420231047",
@@ -842,6 +836,12 @@
    "recibido": "1797440069441",
    "aplicado": 1797440097457,
    "cambios": 1
+  },
+  {
+   "id": "mxqdewi7rib92r",
+   "recibido": "1797440078198",
+   "aplicado": 1797440103898,
+   "cambios": 2
   }
  ]
 }

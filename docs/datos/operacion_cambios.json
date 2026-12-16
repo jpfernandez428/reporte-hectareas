@@ -1315,5 +1315,23 @@
   "despues": "Taller",
   "id": "mxqdepq63dfv68",
   "origen": "App"
+ },
+ {
+  "fecha": "16-12-2026 13:55",
+  "maquina": "Tractor 7 Kubota 95",
+  "cambio": "Campo",
+  "antes": "Taller",
+  "despues": "Ballerina",
+  "id": "mxqdewi7rib92r",
+  "origen": "App"
+ },
+ {
+  "fecha": "16-12-2026 13:55",
+  "maquina": "Tractor 7 Kubota 95",
+  "cambio": "Desde",
+  "antes": "2026-10-26",
+  "despues": "automática",
+  "id": "mxqdewi7rib92r",
+  "origen": "App"
  }
 ]
