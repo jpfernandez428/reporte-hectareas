@@ -1,5 +1,5 @@
 {
- "actualizado": "14-12-2026 08:27",
+ "actualizado": "16-12-2026 13:54",
  "origen": "Cargada una vez desde la planilla del Drive el 26-10-2026 12:16",
  "maquinas": {
   "Barredora 1": {
@@ -138,7 +138,7 @@
   "Barredora 20 Weiss s/cab": {
    "implemento": "",
    "operador": "jorge mella",
-   "campo": "Titi crespo",
+   "campo": "Taller",
    "desde": "",
    "destino": ""
   },
@@ -544,12 +544,6 @@
  },
  "guardados": [
   {
-   "id": "mwcfgv3r021lon",
-   "recibido": "1794420220235",
-   "aplicado": 1794420247831,
-   "cambios": 1
-  },
-  {
    "id": "mwcfgyxv83st0y",
    "recibido": "1794420225160",
    "aplicado": 1794420253252,
@@ -841,6 +835,12 @@
    "id": "mxn6ud4b8r82h5",
    "recibido": "1797247643738",
    "aplicado": 1797247675703,
+   "cambios": 1
+  },
+  {
+   "id": "mxqdepq63dfv68",
+   "recibido": "1797440069441",
+   "aplicado": 1797440097457,
    "cambios": 1
   }
  ]

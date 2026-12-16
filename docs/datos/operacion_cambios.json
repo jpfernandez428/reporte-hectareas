@@ -1306,5 +1306,14 @@
   "despues": "Taller",
   "id": "mxn6ud4b8r82h5",
   "origen": "App"
+ },
+ {
+  "fecha": "16-12-2026 13:54",
+  "maquina": "Barredora 20 Weiss s/cab",
+  "cambio": "Campo",
+  "antes": "Titi crespo",
+  "despues": "Taller",
+  "id": "mxqdepq63dfv68",
+  "origen": "App"
  }
 ]
