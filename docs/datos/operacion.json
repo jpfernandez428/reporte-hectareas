@@ -341,7 +341,7 @@
   "Tractor 10 Deutz Fahr 115": {
    "implemento": "ESTRELLA",
    "operador": "Carlos S",
-   "campo": "Taller",
+   "campo": "los renuevos",
    "desde": "",
    "destino": ""
   },
@@ -543,12 +543,6 @@
   }
  },
  "guardados": [
-  {
-   "id": "mwcfh3hropcea9",
-   "recibido": "1794420231047",
-   "aplicado": 1794420262027,
-   "cambios": 1
-  },
   {
    "id": "pmwchptc8dioqvw",
    "recibido": "1794423997469",
@@ -842,6 +836,12 @@
    "recibido": "1797440078198",
    "aplicado": 1797440103898,
    "cambios": 2
+  },
+  {
+   "id": "mxqdf3y1h6sd4j",
+   "recibido": "1797440087853",
+   "aplicado": 1797440115898,
+   "cambios": 1
   }
  ]
 }

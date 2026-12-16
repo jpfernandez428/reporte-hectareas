@@ -1333,5 +1333,14 @@
   "despues": "automática",
   "id": "mxqdewi7rib92r",
   "origen": "App"
+ },
+ {
+  "fecha": "16-12-2026 13:55",
+  "maquina": "Tractor 10 Deutz Fahr 115",
+  "cambio": "Campo",
+  "antes": "Taller",
+  "despues": "los renuevos",
+  "id": "mxqdf3y1h6sd4j",
+  "origen": "App"
  }
 ]
