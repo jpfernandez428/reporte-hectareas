@@ -512,6 +512,19 @@
 ]
 },
 {
+"maquina": "Shacker SBS 9",
+"desde_lugar": "La estrella",
+"hacia": "CYH",
+"fecha_gps": "2026-11-18",
+"fecha_operacion": "2026-11-18",
+"incierta": false,
+"alerta": null,
+"punto": [
+-71.265942,
+-34.655043
+]
+},
+{
 "maquina": "Tractor 17 Kubota 108",
 "desde_lugar": "Alto Calibre",
 "hacia": "CYH",
@@ -552,7 +565,7 @@
 },
 {
 "maquina": "Shacker SBS 10",
-"desde_lugar": "La Estrella",
+"desde_lugar": "La estrella",
 "hacia": "CYH",
 "fecha_gps": "2026-11-25",
 "fecha_operacion": "2026-11-25",
@@ -686,8 +699,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
-"hasta": "2026-12-15",
+"desde": "2026-11-17",
+"hasta": "2026-12-16",
 "desde_inicio": true
 }
 ],
@@ -713,8 +726,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
-"hasta": "2026-12-15",
+"desde": "2026-11-17",
+"hasta": "2026-12-16",
 "desde_inicio": true
 }
 ],
@@ -746,7 +759,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-14",
-"hasta": "2026-12-15",
+"hasta": "2026-12-16",
 "desde_inicio": false
 }
 ],
@@ -754,8 +767,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
-"hasta": "2026-12-15",
+"desde": "2026-11-17",
+"hasta": "2026-12-16",
 "desde_inicio": true
 }
 ],
@@ -763,8 +776,8 @@
 {
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
-"desde": "2026-11-16",
-"hasta": "2026-12-15",
+"desde": "2026-11-17",
+"hasta": "2026-12-16",
 "desde_inicio": true
 }
 ],
@@ -781,8 +794,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
-"hasta": "2026-12-15",
+"desde": "2026-11-17",
+"hasta": "2026-12-16",
 "desde_inicio": true
 }
 ],
@@ -790,7 +803,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-12-09",
 "desde_inicio": true
 }
@@ -799,25 +812,18 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-12-03",
 "desde_inicio": true
 }
 ],
 "Shacker SBS 7": [
 {
-"lugar": "CYH",
-"tipo": "cyh",
-"desde": "2026-11-16",
-"hasta": "2026-11-16",
-"desde_inicio": true
-},
-{
 "lugar": "La Estrella",
 "tipo": "campo",
 "desde": "2026-11-17",
 "hasta": "2026-11-24",
-"desde_inicio": false
+"desde_inicio": true
 },
 {
 "lugar": "CYH",
@@ -831,32 +837,32 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-12-03",
 "desde_inicio": true
 }
 ],
 "Shacker SBS 9": [
 {
-"lugar": "La Estrella",
+"lugar": "La estrella",
 "tipo": "campo",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-11-17",
 "desde_inicio": true
 },
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-17",
+"desde": "2026-11-18",
 "hasta": "2026-12-15",
 "desde_inicio": false
 }
 ],
 "Shacker SBS 10": [
 {
-"lugar": "La Estrella",
+"lugar": "La estrella",
 "tipo": "campo",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-11-24",
 "desde_inicio": true
 },
@@ -872,8 +878,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
-"hasta": "2026-12-15",
+"desde": "2026-11-17",
+"hasta": "2026-12-16",
 "desde_inicio": true
 }
 ],
@@ -891,7 +897,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-01",
-"hasta": "2026-12-15",
+"hasta": "2026-12-16",
 "desde_inicio": true
 }
 ],
@@ -900,7 +906,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-10",
-"hasta": "2026-12-15",
+"hasta": "2026-12-16",
 "desde_inicio": true
 }
 ],
@@ -908,7 +914,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-12-04",
 "desde_inicio": true
 }
@@ -926,7 +932,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-11-23",
 "desde_inicio": true
 }
@@ -935,8 +941,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
-"hasta": "2026-12-15",
+"desde": "2026-11-17",
+"hasta": "2026-12-16",
 "desde_inicio": true
 }
 ],
@@ -944,8 +950,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
-"hasta": "2026-12-15",
+"desde": "2026-11-17",
+"hasta": "2026-12-16",
 "desde_inicio": true
 }
 ],
@@ -953,7 +959,7 @@
 {
 "lugar": "El Quillay",
 "tipo": "campo",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-11-29",
 "desde_inicio": true
 },
@@ -961,7 +967,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-30",
-"hasta": "2026-12-15",
+"hasta": "2026-12-16",
 "desde_inicio": false
 }
 ],
@@ -969,8 +975,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
-"hasta": "2026-12-15",
+"desde": "2026-11-17",
+"hasta": "2026-12-16",
 "desde_inicio": true
 }
 ],
@@ -978,7 +984,7 @@
 {
 "lugar": "Ferbas",
 "tipo": "campo",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-11-20",
 "desde_inicio": true
 },
@@ -1007,7 +1013,7 @@
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
 "desde": "2026-12-14",
-"hasta": "2026-12-15",
+"hasta": "2026-12-16",
 "desde_inicio": false
 }
 ],
@@ -1015,8 +1021,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
-"hasta": "2026-12-15",
+"desde": "2026-11-17",
+"hasta": "2026-12-16",
 "desde_inicio": true
 }
 ],
@@ -1024,8 +1030,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
-"hasta": "2026-12-15",
+"desde": "2026-11-17",
+"hasta": "2026-12-16",
 "desde_inicio": true
 }
 ],
@@ -1033,7 +1039,7 @@
 {
 "lugar": "Alto Calibre",
 "tipo": "campo",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-11-19",
 "desde_inicio": true
 },
@@ -1041,7 +1047,7 @@
 "lugar": "El Quillay",
 "tipo": "campo",
 "desde": "2026-11-20",
-"hasta": "2026-12-15",
+"hasta": "2026-12-16",
 "desde_inicio": false
 }
 ],
@@ -1049,7 +1055,7 @@
 {
 "lugar": "Alto Calibre",
 "tipo": "campo",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-11-18",
 "desde_inicio": true
 },
@@ -1064,7 +1070,7 @@
 "lugar": "El Quillay",
 "tipo": "campo",
 "desde": "2026-11-30",
-"hasta": "2026-12-15",
+"hasta": "2026-12-16",
 "desde_inicio": false
 }
 ],
@@ -1081,7 +1087,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-12-04",
 "desde_inicio": true
 }
@@ -1091,7 +1097,7 @@
 "lugar": "Ag. nnnn Cuartel",
 "tipo": "campo",
 "desde": "2026-12-09",
-"hasta": "2026-12-15",
+"hasta": "2026-12-16",
 "desde_inicio": true
 }
 ],
@@ -1099,7 +1105,7 @@
 {
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-12-14",
 "desde_inicio": true
 }
@@ -1108,7 +1114,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-12-04",
 "desde_inicio": true
 }
@@ -1117,7 +1123,7 @@
 {
 "lugar": "El Quillay",
 "tipo": "campo",
-"desde": "2026-11-16",
+"desde": "2026-11-17",
 "hasta": "2026-11-29",
 "desde_inicio": true
 },
@@ -1125,7 +1131,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-30",
-"hasta": "2026-12-15",
+"hasta": "2026-12-16",
 "desde_inicio": false
 }
 ]
@@ -27698,6 +27704,263 @@
 "estado": "asignado",
 "segun_operacion": true,
 "ubicacion_aprendida": true
+},
+{
+"fecha": "2026-12-15",
+"maquina": "Tractor 10 Deutz Fahr 115",
+"labor": "Poda",
+"lat": -35.574946,
+"lon": -71.566803,
+"horas": 6.51,
+"mapa": "https://www.google.com/maps?q=-35.574946,-71.566803",
+"ha": 5.22,
+"muestras": [
+[
+-71.56514,
+-35.574623
+],
+[
+-71.56761,
+-35.574263
+],
+[
+-71.568485,
+-35.575348
+],
+[
+-71.568427,
+-35.575117
+],
+[
+-71.56813,
+-35.574807
+],
+[
+-71.567712,
+-35.574353
+],
+[
+-71.567947,
+-35.57459
+],
+[
+-71.568525,
+-35.575393
+],
+[
+-71.56829,
+-35.575047
+],
+[
+-71.568295,
+-35.574932
+],
+[
+-71.567712,
+-35.574418
+],
+[
+-71.567723,
+-35.5746
+],
+[
+-71.567598,
+-35.574472
+],
+[
+-71.567543,
+-35.574547
+],
+[
+-71.567382,
+-35.574295
+],
+[
+-71.567585,
+-35.574692
+],
+[
+-71.567408,
+-35.574498
+],
+[
+-71.567507,
+-35.574762
+],
+[
+-71.567215,
+-35.574407
+],
+[
+-71.567413,
+-35.574847
+],
+[
+-71.567187,
+-35.574472
+],
+[
+-71.567192,
+-35.574672
+],
+[
+-71.567175,
+-35.57463
+],
+[
+-71.567202,
+-35.574785
+],
+[
+-71.567063,
+-35.574637
+],
+[
+-71.567135,
+-35.5749
+],
+[
+-71.567087,
+-35.574817
+],
+[
+-71.567035,
+-35.57489
+],
+[
+-71.566968,
+-35.57481
+],
+[
+-71.566955,
+-35.574988
+],
+[
+-71.56694,
+-35.574905
+],
+[
+-71.566892,
+-35.575025
+],
+[
+-71.566725,
+-35.574813
+],
+[
+-71.566345,
+-35.57444
+],
+[
+-71.566823,
+-35.575095
+],
+[
+-71.566657,
+-35.57494
+],
+[
+-71.566645,
+-35.57501
+],
+[
+-71.566585,
+-35.57496
+],
+[
+-71.566632,
+-35.575108
+],
+[
+-71.56656,
+-35.575037
+],
+[
+-71.566542,
+-35.575213
+],
+[
+-71.566418,
+-35.575083
+],
+[
+-71.566418,
+-35.575155
+],
+[
+-71.566372,
+-35.575188
+],
+[
+-71.566302,
+-35.575207
+],
+[
+-71.56628,
+-35.57527
+],
+[
+-71.566265,
+-35.575362
+],
+[
+-71.56615,
+-35.575222
+],
+[
+-71.566297,
+-35.575508
+],
+[
+-71.566092,
+-35.575265
+],
+[
+-71.566072,
+-35.57535
+],
+[
+-71.565912,
+-35.575217
+],
+[
+-71.56612,
+-35.575632
+],
+[
+-71.565827,
+-35.575257
+],
+[
+-71.565893,
+-35.57546
+],
+[
+-71.565877,
+-35.575443
+],
+[
+-71.565893,
+-35.575633
+],
+[
+-71.5659,
+-35.575617
+],
+[
+-71.565778,
+-35.575647
+],
+[
+-71.565728,
+-35.575563
+]
+],
+"comuna": "San Clemente",
+"opciones": [],
+"distancias_km": {},
+"campo": null,
+"estado": "sin campo"
 }
 ]
 }

@@ -10383,6 +10383,17 @@
     "El Quillay 1": {
       "area_total_ha": 0.1805,
       "labores": {
+        "Picado": {
+          "maquinas": [
+            "Tractor 16 Kubota 108",
+            "Tractor 17 Kubota 108"
+          ],
+          "trabajado_ha": 0.1805,
+          "porcentaje": 100.0,
+          "completo": true,
+          "temporada": "2026-27",
+          "fecha_completo": "2026-12-15"
+        },
         "Poda": {
           "maquinas": [
             "Podadora 1"
@@ -10671,10 +10682,11 @@
             "Tractor 16 Kubota 108",
             "Tractor 17 Kubota 108"
           ],
-          "trabajado_ha": 0.4908,
-          "porcentaje": 64.4,
-          "completo": false,
-          "temporada": "2026-27"
+          "trabajado_ha": 0.7619,
+          "porcentaje": 100.0,
+          "completo": true,
+          "temporada": "2026-27",
+          "fecha_completo": "2026-12-15"
         },
         "Poda": {
           "maquinas": [
@@ -10691,6 +10703,16 @@
     "El Quillay 20": {
       "area_total_ha": 1.3545,
       "labores": {
+        "Picado": {
+          "maquinas": [
+            "Tractor 16 Kubota 108",
+            "Tractor 17 Kubota 108"
+          ],
+          "trabajado_ha": 0.5281,
+          "porcentaje": 39.0,
+          "completo": false,
+          "temporada": "2026-27"
+        },
         "Poda": {
           "maquinas": [
             "Podadora 1"
@@ -10711,10 +10733,11 @@
             "Tractor 16 Kubota 108",
             "Tractor 17 Kubota 108"
           ],
-          "trabajado_ha": 0.4579,
-          "porcentaje": 53.2,
-          "completo": false,
-          "temporada": "2026-27"
+          "trabajado_ha": 0.8607,
+          "porcentaje": 100.0,
+          "completo": true,
+          "temporada": "2026-27",
+          "fecha_completo": "2026-12-15"
         },
         "Poda": {
           "maquinas": [
@@ -10736,10 +10759,11 @@
             "Tractor 16 Kubota 108",
             "Tractor 17 Kubota 108"
           ],
-          "trabajado_ha": 0.6577,
-          "porcentaje": 48.0,
-          "completo": false,
-          "temporada": "2026-27"
+          "trabajado_ha": 1.3712,
+          "porcentaje": 100.0,
+          "completo": true,
+          "temporada": "2026-27",
+          "fecha_completo": "2026-12-15"
         },
         "Poda": {
           "maquinas": [

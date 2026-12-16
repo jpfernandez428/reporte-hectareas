@@ -59727,5 +59727,75 @@
     "area_total_ha": 1.37,
     "area_trabajada_ha": 0.66,
     "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-15",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 1",
+    "labor": "Picado",
+    "n_hileras": 11,
+    "area_total_ha": 0.18,
+    "area_trabajada_ha": 0.18,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-15",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 2",
+    "labor": "Picado",
+    "n_hileras": 19,
+    "area_total_ha": 0.76,
+    "area_trabajada_ha": 0.23,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-15",
+    "maquina": "Tractor 17 Kubota 108",
+    "cuartel": "El Quillay 2",
+    "labor": "Picado",
+    "n_hileras": 17,
+    "area_total_ha": 0.76,
+    "area_trabajada_ha": 0.04,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-15",
+    "maquina": "Tractor 17 Kubota 108",
+    "cuartel": "El Quillay 3",
+    "labor": "Picado",
+    "n_hileras": 14,
+    "area_total_ha": 0.86,
+    "area_trabajada_ha": 0.4,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-15",
+    "maquina": "Tractor 17 Kubota 108",
+    "cuartel": "El Quillay 4",
+    "labor": "Picado",
+    "n_hileras": 22,
+    "area_total_ha": 1.37,
+    "area_trabajada_ha": 0.71,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-15",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 20",
+    "labor": "Picado",
+    "n_hileras": 20,
+    "area_total_ha": 1.35,
+    "area_trabajada_ha": 0.43,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-15",
+    "maquina": "Tractor 17 Kubota 108",
+    "cuartel": "El Quillay 20",
+    "labor": "Picado",
+    "n_hileras": 10,
+    "area_total_ha": 1.35,
+    "area_trabajada_ha": 0.1,
+    "temporada": "2026-27"
   }
 ]
