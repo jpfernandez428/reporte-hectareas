@@ -544,12 +544,6 @@
  },
  "guardados": [
   {
-   "id": "mwjms3wgab4wzc",
-   "recibido": "1794855765316",
-   "aplicado": 1794855795934,
-   "cambios": 1
-  },
-  {
    "id": "mwjmszsna5f52k",
    "recibido": "1794855806604",
    "aplicado": 1794855834185,
@@ -842,6 +836,12 @@
    "recibido": "1797512851766",
    "aplicado": 1797512881812,
    "cambios": 1
+  },
+  {
+   "id": "mxrkqn947x1o03",
+   "recibido": "1797512851989",
+   "aplicado": 1797512886726,
+   "cambios": 0
   }
  ]
 }
