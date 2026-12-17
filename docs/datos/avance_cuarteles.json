@@ -4486,10 +4486,11 @@
         },
         "Picado": {
           "maquinas": [
-            "Tractor 16 Kubota 108"
+            "Tractor 16 Kubota 108",
+            "Tractor 7 Kubota 95"
           ],
-          "trabajado_ha": 31.8298,
-          "porcentaje": 81.4,
+          "trabajado_ha": 33.5406,
+          "porcentaje": 85.8,
           "completo": false,
           "temporada": "2026-27"
         },
@@ -4543,7 +4544,8 @@
         },
         "Picado": {
           "maquinas": [
-            "Tractor 16 Kubota 108"
+            "Tractor 16 Kubota 108",
+            "Tractor 7 Kubota 95"
           ],
           "trabajado_ha": 10.5503,
           "porcentaje": 50.9,
@@ -4612,7 +4614,8 @@
         },
         "Picado": {
           "maquinas": [
-            "Tractor 16 Kubota 108"
+            "Tractor 16 Kubota 108",
+            "Tractor 7 Kubota 95"
           ],
           "trabajado_ha": 2.3666,
           "porcentaje": 6.5,
@@ -4874,7 +4877,8 @@
         },
         "Picado": {
           "maquinas": [
-            "Tractor 16 Kubota 108"
+            "Tractor 16 Kubota 108",
+            "Tractor 7 Kubota 95"
           ],
           "trabajado_ha": 0.0,
           "porcentaje": 0.0,
@@ -4987,7 +4991,8 @@
         },
         "Picado": {
           "maquinas": [
-            "Tractor 16 Kubota 108"
+            "Tractor 16 Kubota 108",
+            "Tractor 7 Kubota 95"
           ],
           "trabajado_ha": 3.745,
           "porcentaje": 59.8,
@@ -10708,10 +10713,11 @@
             "Tractor 16 Kubota 108",
             "Tractor 17 Kubota 108"
           ],
-          "trabajado_ha": 0.5281,
-          "porcentaje": 39.0,
-          "completo": false,
-          "temporada": "2026-27"
+          "trabajado_ha": 1.3545,
+          "porcentaje": 100.0,
+          "completo": true,
+          "temporada": "2026-27",
+          "fecha_completo": "2026-12-16"
         },
         "Poda": {
           "maquinas": [

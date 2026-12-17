@@ -59797,5 +59797,35 @@
     "area_total_ha": 1.35,
     "area_trabajada_ha": 0.1,
     "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-16",
+    "maquina": "Tractor 7 Kubota 95",
+    "cuartel": "BALLERINA_N17_JP",
+    "labor": "Picado",
+    "n_hileras": 40,
+    "area_total_ha": 39.09,
+    "area_trabajada_ha": 1.71,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-16",
+    "maquina": "Tractor 16 Kubota 108",
+    "cuartel": "El Quillay 20",
+    "labor": "Picado",
+    "n_hileras": 40,
+    "area_total_ha": 1.35,
+    "area_trabajada_ha": 0.72,
+    "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-16",
+    "maquina": "Tractor 17 Kubota 108",
+    "cuartel": "El Quillay 20",
+    "labor": "Picado",
+    "n_hileras": 24,
+    "area_total_ha": 1.35,
+    "area_trabajada_ha": 0.11,
+    "temporada": "2026-27"
   }
 ]
