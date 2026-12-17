@@ -1,5 +1,5 @@
 {
- "actualizado": "17-12-2026 10:08",
+ "actualizado": "17-12-2026 10:12",
  "origen": "Cargada una vez desde la planilla del Drive el 26-10-2026 12:16",
  "maquinas": {
   "Barredora 1": {
@@ -137,7 +137,7 @@
   },
   "Barredora 20 Weiss s/cab": {
    "implemento": "",
-   "operador": "jorge mella",
+   "operador": "",
    "campo": "Taller",
    "desde": "",
    "destino": ""
@@ -318,8 +318,8 @@
    "destino": ""
   },
   "Tractor 7 Kubota 95": {
-   "implemento": "PICKER R",
-   "operador": "",
+   "implemento": "",
+   "operador": "jorge mella",
    "campo": "Ballerina",
    "desde": "",
    "destino": ""
@@ -543,12 +543,6 @@
   }
  },
  "guardados": [
-  {
-   "id": "mwjmszsna5f52k",
-   "recibido": "1794855806604",
-   "aplicado": 1794855834185,
-   "cambios": 1
-  },
   {
    "id": "mwjmtsc20wrfsn",
    "recibido": "1794855843624",
@@ -842,6 +836,12 @@
    "recibido": "1797512851989",
    "aplicado": 1797512886726,
    "cambios": 0
+  },
+  {
+   "id": "mxrkwkvgy3i8jl",
+   "recibido": "1797513128641",
+   "aplicado": 1797513158736,
+   "cambios": 3
   }
  ]
 }

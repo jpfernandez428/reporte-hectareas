@@ -2357,11 +2357,6 @@
    }
   },
   "2026-12-17": {
-   "Barredora 20 Weiss s/cab": {
-    "campo": "Taller",
-    "implemento": "",
-    "operador": "jorge mella"
-   },
    "Shacker SBS 7": {
     "campo": "Taller",
     "implemento": "Shaker",
@@ -2381,6 +2376,11 @@
     "campo": "Taller",
     "implemento": "PICKER R",
     "operador": "Beño"
+   },
+   "Tractor 7 Kubota 95": {
+    "campo": "Ballerina",
+    "implemento": "",
+    "operador": "jorge mella"
    }
   }
  }

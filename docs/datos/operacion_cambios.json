@@ -1360,5 +1360,32 @@
   "despues": "Taller",
   "id": "mxrkqn947x1o03",
   "origen": "App"
+ },
+ {
+  "fecha": "17-12-2026 10:12",
+  "maquina": "Barredora 20 Weiss s/cab",
+  "cambio": "Operador",
+  "antes": "jorge mella",
+  "despues": "",
+  "id": "mxrkwkvgy3i8jl",
+  "origen": "App"
+ },
+ {
+  "fecha": "17-12-2026 10:12",
+  "maquina": "Tractor 7 Kubota 95",
+  "cambio": "Implemento",
+  "antes": "PICKER R",
+  "despues": "",
+  "id": "mxrkwkvgy3i8jl",
+  "origen": "App"
+ },
+ {
+  "fecha": "17-12-2026 10:12",
+  "maquina": "Tractor 7 Kubota 95",
+  "cambio": "Operador",
+  "antes": "",
+  "despues": "jorge mella",
+  "id": "mxrkwkvgy3i8jl",
+  "origen": "App"
  }
 ]
