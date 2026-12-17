@@ -18,6 +18,10 @@ on:
         description: 'Fecha fin (AAAA-MM-DD). Vacio = igual a fecha inicio, o ayer.'
         required: false
         default: ''
+      prueba_maquina:
+        description: 'Calibracion: nombre de una maquina (ej. Tractor 10) para ver su voltaje en el registro.'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -49,6 +53,7 @@ jobs:
           DRIVE_CLAVE: ${{ secrets.DRIVE_CLAVE }}
           FECHA_INICIO: ${{ inputs.fecha_inicio }}
           FECHA_FIN: ${{ inputs.fecha_fin }}
+          PRUEBA_MAQUINA: ${{ inputs.prueba_maquina }}
         run: python3 wialon_drive.py
 
       - name: Guardar los archivos tambien en la corrida (30 dias)

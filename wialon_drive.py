@@ -319,6 +319,29 @@ def dias_a_exportar():
     return [desde + timedelta(days=k) for k in range((hasta - desde).days + 1)]
 
 
+def imprimir_calibracion(fecha, nombre, msgs, p_llave, p_volt):
+    """Para calibrar el umbral: minutos con llave dada por cada 0,1 V, y los
+    cambios de llave con el voltaje de antes y despues (solo en el registro)."""
+    por_volt = {}
+    for a, b in zip(msgs, msgs[1:]):
+        dt = b["t"] - a["t"]
+        if 0 < dt <= INTERVALO_MAXIMO_S and llave(a, p_llave):
+            v = voltaje(a, p_volt)
+            clave = f"{v:.1f}" if v is not None else "sin dato"
+            por_volt[clave] = por_volt.get(clave, 0) + dt / 60
+    for clave in sorted(por_volt):
+        print(f"CALIBRACION | {fecha} | {nombre} | {clave} V | {por_volt[clave]:.1f} min con llave")
+    anterior = None
+    for i, m in enumerate(msgs):
+        k = llave(m, p_llave)
+        if anterior is not None and k != anterior:
+            tramo = msgs[max(0, i - 3):i + 6]
+            serie = " ".join(f"{hora_local(x['t']).strftime('%H:%M:%S')}={voltaje(x, p_volt)}V/{llave(x, p_llave)}"
+                             for x in tramo)
+            print(f"CAMBIO LLAVE | {fecha} | {nombre} | {anterior}->{k} | {serie}")
+        anterior = k
+
+
 def exportar_dia(sid, dia, fichas):
     resumen, minutos = [], []
     fecha = dia.isoformat()
@@ -352,8 +375,13 @@ def exportar_dia(sid, dia, fichas):
             })
             for f in serie_por_minuto(msgs, p_llave, p_volt):
                 minutos.append({"fecha": fecha, "maquina": u["nombre"], **f})
-            print(f"{fecha} | {u['nombre']}: {len(msgs)} mensajes, llave {seg['llave']} min, "
-                  f"movimiento {seg['mov']} min, voltaje {p_volt or '-'}")
+            print(f"{fecha} | {u['nombre']}: {len(msgs)} mensajes, motor {seg['motor']} min, "
+                  f"llave {seg['llave']} min, llave con motor apagado {seg['llave_motor_apagado']} min, "
+                  f"sin voltaje {seg['llave_sin_voltaje']} min, movimiento {seg['mov']} min, "
+                  f"voltaje {p_volt or '-'} con llave {con_llave} sin llave {sin_llave}, umbral {umbral}")
+            prueba = os.environ.get("PRUEBA_MAQUINA", "").strip().lower()
+            if prueba and prueba in u["nombre"].lower():
+                imprimir_calibracion(fecha, u["nombre"], msgs, p_llave, p_volt)
         except Exception as e:   # una maquina con problemas no bota el dia
             fila["error"] = type(e).__name__
             print(f"{fecha} | {u['nombre']}: ERROR {type(e).__name__}")
