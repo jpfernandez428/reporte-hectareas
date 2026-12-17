@@ -2,10 +2,10 @@
 
 Por cada maquina de config.json baja los mensajes del dia (hora de Chile) y
 deja dos archivos CSV:
-  - wialon_resumen_AAAA-MM-DD.csv: una fila por maquina con los minutos con
-    llave dada, en movimiento, con llave y sin movimiento, el voltaje (minimo,
+  - wialon_resumen_AAAA-MM-DD.csv: una fila por maquina con las horas de
+    motor propias (llave dada Y voltaje de carga), los minutos con llave dada, en movimiento, con llave y sin movimiento, el voltaje (minimo,
     maximo y promedio, con y sin llave) y los parametros que manda el equipo.
-  - wialon_minutos_AAAA-MM-DD.csv: la serie por minuto (llave, velocidad,
+  - wialon_minutos_AAAA-MM-DD.csv: la serie por minuto (llave, motor, velocidad,
     movimiento, voltaje) de cada maquina.
 
 Los sube a la carpeta "Wialon diario CYH" del Drive del usuario a traves de
@@ -47,6 +47,14 @@ PARAMETRO_LLAVE_DEFECTO = "io_239"
 PARAMETROS_VOLTAJE = ("pwr_ext", "io_66")   # voltaje externo (bateria/alternador)
 PARAMETRO_MOVIMIENTO = "io_240"
 TAMANO_MAXIMO_ARCHIVO = 8_000_000        # bytes por archivo enviado a Drive
+
+# Contador propio de horas de motor (regla del usuario, 17-12-2026): el motor
+# cuenta como encendido solo si hay llave dada Y el voltaje muestra que el
+# alternador esta cargando. Llave dada sin subida de voltaje = motor apagado.
+# Umbral inicial (a calibrar con el Tractor 10 del 15 y 16-12): 13,2 V en
+# equipos de 12 V; en equipos de 24 V (voltaje en reposo sobre 20 V), 26,4 V.
+UMBRAL_MOTOR_12V = float(os.environ.get("UMBRAL_MOTOR_12V", "13.2"))
+UMBRAL_MOTOR_24V = float(os.environ.get("UMBRAL_MOTOR_24V", "26.4"))
 
 
 def wialon(sid, svc, params, intentos=4):
@@ -145,18 +153,49 @@ def hora_local(t):
     return datetime.fromtimestamp(t, ZONA)
 
 
+def umbral_motor(mensajes, p_volt):
+    """Umbral de voltaje de motor encendido segun el sistema del equipo (12 o
+    24 V), mirando el voltaje mas bajo del dia. None si no hay voltaje."""
+    volts = [v for m in mensajes if (v := voltaje(m, p_volt)) is not None and v > 5]
+    if not volts:
+        return None
+    return UMBRAL_MOTOR_24V if min(volts) > 20 else UMBRAL_MOTOR_12V
+
+
+def motor(mensaje, p_llave, p_volt, umbral):
+    """1 = llave dada y voltaje de carga; 0 = no; None = no se puede saber."""
+    k = llave(mensaje, p_llave)
+    if k is None:
+        return None
+    if not k:
+        return 0
+    v = voltaje(mensaje, p_volt)
+    if umbral is None or v is None:
+        return None
+    return 1 if v >= umbral else 0
+
+
 def resumir(mensajes, p_llave, p_volt):
-    """Minutos con llave / en movimiento (cada intervalo entre dos mensajes se
-    le asigna al estado del primero) y voltajes."""
-    seg = {"llave": 0.0, "mov": 0.0, "llave_sin_mov": 0.0, "mov_sin_llave": 0.0}
+    """Minutos con llave / con motor / en movimiento (cada intervalo entre dos
+    mensajes se le asigna al estado del primero) y voltajes."""
+    seg = {"llave": 0.0, "mov": 0.0, "llave_sin_mov": 0.0, "mov_sin_llave": 0.0,
+           "motor": 0.0, "llave_motor_apagado": 0.0, "llave_sin_voltaje": 0.0}
+    umbral = umbral_motor(mensajes, p_volt)
     for a, b in zip(mensajes, mensajes[1:]):
         dt = b["t"] - a["t"]
         if not 0 < dt <= INTERVALO_MAXIMO_S:
             continue
         k = llave(a, p_llave)
         mov = velocidad(a) >= VELOCIDAD_MOVIMIENTO_KMH
+        mo = motor(a, p_llave, p_volt, umbral)
         if k:
             seg["llave"] += dt
+            if mo == 1:
+                seg["motor"] += dt
+            elif mo == 0:
+                seg["llave_motor_apagado"] += dt
+            else:
+                seg["llave_sin_voltaje"] += dt
             if not mov:
                 seg["llave_sin_mov"] += dt
         if mov:
@@ -171,13 +210,14 @@ def resumir(mensajes, p_llave, p_volt):
             return "", "", ""
         return min(lista), max(lista), round(sum(lista) / len(lista), 2)
 
-    return {k: round(v / 60, 1) for k, v in seg.items()}, est(con_llave), est(sin_llave)
+    return {k: round(v / 60, 1) for k, v in seg.items()}, est(con_llave), est(sin_llave), umbral
 
 
 def serie_por_minuto(mensajes, p_llave, p_volt):
     """Una fila por minuto con mensajes: llave (1 si estuvo dada en algun
     mensaje), velocidad maxima, movimiento del equipo (io_240) y voltaje
     promedio."""
+    umbral = umbral_motor(mensajes, p_volt)
     minutos = {}
     for m in mensajes:
         clave = hora_local(m["t"]).strftime("%H:%M")
@@ -189,9 +229,11 @@ def serie_por_minuto(mensajes, p_llave, p_volt):
         volts = [v for v in (voltaje(m, p_volt) for m in grupo) if v is not None]
         movs = [valor_parametro(m, PARAMETRO_MOVIMIENTO) for m in grupo]
         movs = [x for x in movs if x is not None]
+        motores = [x for x in (motor(m, p_llave, p_volt, umbral) for m in grupo) if x is not None]
         filas.append({
             "hora": hhmm,
             "llave": max(llaves) if llaves else "",
+            "motor": max(motores) if motores else "",
             "velocidad_kmh": round(max(velocidad(m) for m in grupo), 1),
             "movimiento_equipo": max(movs) if movs else "",
             "voltaje": round(sum(volts) / len(volts), 2) if volts else "",
@@ -201,12 +243,14 @@ def serie_por_minuto(mensajes, p_llave, p_volt):
 
 
 COLUMNAS_RESUMEN = ["fecha", "maquina", "labor", "id_wialon", "mensajes", "primer_mensaje", "ultimo_mensaje",
-                    "parametro_llave", "min_llave", "min_movimiento", "min_llave_sin_movimiento",
+                    "parametro_llave", "horas_motor_propias", "min_motor", "min_llave",
+                    "min_llave_motor_apagado", "min_llave_sin_voltaje", "umbral_voltaje_motor",
+                    "min_movimiento", "min_llave_sin_movimiento",
                     "min_movimiento_sin_llave", "parametro_voltaje",
                     "volt_min_llave", "volt_max_llave", "volt_prom_llave",
                     "volt_min_sin_llave", "volt_max_sin_llave", "volt_prom_sin_llave",
                     "horometro_wialon_h", "parametros_del_equipo", "error"]
-COLUMNAS_MINUTOS = ["fecha", "maquina", "hora", "llave", "velocidad_kmh", "movimiento_equipo", "voltaje", "mensajes"]
+COLUMNAS_MINUTOS = ["fecha", "maquina", "hora", "llave", "motor", "velocidad_kmh", "movimiento_equipo", "voltaje", "mensajes"]
 
 
 def a_csv(columnas, filas):
@@ -285,14 +329,19 @@ def exportar_dia(sid, dia, fichas):
             msgs = mensajes_dia(sid, u["id"], dia)
             p_llave = parametro_llave(ficha)
             p_volt = parametro_voltaje(msgs)
-            seg, con_llave, sin_llave = resumir(msgs, p_llave, p_volt)
+            seg, con_llave, sin_llave, umbral = resumir(msgs, p_llave, p_volt)
             parametros = sorted({p for m in msgs for p in (m.get("p") or {})})
             fila.update({
                 "mensajes": len(msgs),
                 "primer_mensaje": hora_local(msgs[0]["t"]).strftime("%H:%M:%S") if msgs else "",
                 "ultimo_mensaje": hora_local(msgs[-1]["t"]).strftime("%H:%M:%S") if msgs else "",
                 "parametro_llave": p_llave,
-                "min_llave": seg["llave"], "min_movimiento": seg["mov"],
+                "horas_motor_propias": round(seg["motor"] / 60, 2),
+                "min_motor": seg["motor"], "min_llave": seg["llave"],
+                "min_llave_motor_apagado": seg["llave_motor_apagado"],
+                "min_llave_sin_voltaje": seg["llave_sin_voltaje"],
+                "umbral_voltaje_motor": umbral if umbral is not None else "",
+                "min_movimiento": seg["mov"],
                 "min_llave_sin_movimiento": seg["llave_sin_mov"], "min_movimiento_sin_llave": seg["mov_sin_llave"],
                 "parametro_voltaje": p_volt or "",
                 "volt_min_llave": con_llave[0], "volt_max_llave": con_llave[1], "volt_prom_llave": con_llave[2],
