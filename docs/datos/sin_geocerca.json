@@ -698,7 +698,7 @@
 "desde_lugar": "El Quillay",
 "hacia": "CYH",
 "fecha_gps": "2026-12-16",
-"fecha_operacion": null,
+"fecha_operacion": "2026-12-17",
 "incierta": false,
 "alerta": null,
 "punto": [
@@ -711,7 +711,7 @@
 "desde_lugar": "El Quillay",
 "hacia": "CYH",
 "fecha_gps": "2026-12-16",
-"fecha_operacion": "2026-11-30",
+"fecha_operacion": "2026-12-17",
 "incierta": false,
 "alerta": null,
 "punto": [
@@ -724,7 +724,7 @@
 "desde_lugar": "CYH",
 "hacia": "Ballerina",
 "fecha_gps": "2026-12-16",
-"fecha_operacion": null,
+"fecha_operacion": "2026-12-17",
 "incierta": false,
 "alerta": null,
 "punto": [
