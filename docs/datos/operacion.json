@@ -1,5 +1,5 @@
 {
- "actualizado": "17-12-2026 10:07",
+ "actualizado": "17-12-2026 10:08",
  "origen": "Cargada una vez desde la planilla del Drive el 26-10-2026 12:16",
  "maquinas": {
   "Barredora 1": {
@@ -383,7 +383,7 @@
   "Tractor 17 Kubota 108": {
    "implemento": "PICKER R",
    "operador": "Beño",
-   "campo": "El Quillay",
+   "campo": "Taller",
    "desde": "",
    "destino": ""
   },
@@ -543,12 +543,6 @@
   }
  },
  "guardados": [
-  {
-   "id": "mwjmry0ij1yie0",
-   "recibido": "1794855757683",
-   "aplicado": 1794855790396,
-   "cambios": 1
-  },
   {
    "id": "mwjms3wgab4wzc",
    "recibido": "1794855765316",
@@ -841,6 +835,12 @@
    "id": "mxrkqkox70m72l",
    "recibido": "1797512848479",
    "aplicado": 1797512876080,
+   "cambios": 1
+  },
+  {
+   "id": "mxrkqn947x1o03",
+   "recibido": "1797512851766",
+   "aplicado": 1797512881812,
    "cambios": 1
   }
  ]

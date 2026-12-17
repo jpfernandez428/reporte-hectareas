@@ -1351,5 +1351,14 @@
   "despues": "Taller",
   "id": "mxrkqkox70m72l",
   "origen": "App"
+ },
+ {
+  "fecha": "17-12-2026 10:08",
+  "maquina": "Tractor 17 Kubota 108",
+  "cambio": "Campo",
+  "antes": "El Quillay",
+  "despues": "Taller",
+  "id": "mxrkqn947x1o03",
+  "origen": "App"
  }
 ]
