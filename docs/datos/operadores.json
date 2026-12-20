@@ -2436,6 +2436,33 @@
     "implemento": "",
     "operador": "jorge mella"
    }
+  },
+  "2026-12-20": {
+   "Shacker SBS 7": {
+    "campo": "Taller",
+    "implemento": "Shaker",
+    "operador": "Gaston H"
+   },
+   "Tractor 10 Deutz Fahr 115": {
+    "campo": "los renuevos",
+    "implemento": "ESTRELLA",
+    "operador": "Carlos S"
+   },
+   "Tractor 16 Kubota 108": {
+    "campo": "Taller",
+    "implemento": "PICKER R",
+    "operador": "Pirincho"
+   },
+   "Tractor 17 Kubota 108": {
+    "campo": "Taller",
+    "implemento": "PICKER R",
+    "operador": "Beño"
+   },
+   "Tractor 7 Kubota 95": {
+    "campo": "Ballerina",
+    "implemento": "",
+    "operador": "jorge mella"
+   }
   }
  }
 }
