@@ -47,6 +47,75 @@ PARAMETRO_LLAVE_DEFECTO = "io_239"
 PARAMETROS_VOLTAJE = ("pwr_ext", "io_66")   # voltaje externo (bateria/alternador)
 PARAMETRO_MOVIMIENTO = "io_240"
 TAMANO_MAXIMO_ARCHIVO = 8_000_000        # bytes por archivo enviado a Drive
+RUTA_GEOCERCAS = os.path.join(CARPETA, "docs", "datos", "geocercas.json")
+
+
+def cargar_geocercas():
+    """Contornos de las geocercas (cuarteles) que deja la corrida de la noche
+    en docs/datos/geocercas.json. Solo se leen; no se pide nada nuevo a Wialon."""
+    try:
+        with open(RUTA_GEOCERCAS, encoding="utf-8") as f:
+            datos = json.load(f)
+    except (OSError, ValueError):
+        print("GEOCERCAS | no se pudo leer docs/datos/geocercas.json; el archivo sale sin geocerca")
+        return []
+    geocercas = []
+    for nombre, g in datos.items():
+        contorno = g.get("contorno") or []
+        if len(contorno) < 3:
+            continue
+        xs, ys = [p[0] for p in contorno], [p[1] for p in contorno]
+        geocercas.append({"nombre": nombre, "area_ha": g.get("area_ha") or 0, "contorno": contorno,
+                          "caja": (min(xs), max(xs), min(ys), max(ys))})
+    # La mas chica primero: si una geocerca esta dentro de otra (ej. un cuartel
+    # dentro de un campo completo), gana la del cuartel.
+    geocercas.sort(key=lambda g: g["area_ha"])
+    print(f"GEOCERCAS | {len(geocercas)} geocercas cargadas")
+    return geocercas
+
+
+def dentro(lon, lat, contorno):
+    """Punto dentro del poligono (regla del rayo)."""
+    adentro = False
+    j = len(contorno) - 1
+    for i in range(len(contorno)):
+        xi, yi = contorno[i]
+        xj, yj = contorno[j]
+        if (yi > lat) != (yj > lat) and lon < (xj - xi) * (lat - yi) / (yj - yi) + xi:
+            adentro = not adentro
+        j = i
+    return adentro
+
+
+def geocerca_de(lon, lat, geocercas, cache):
+    clave = (round(lon, 4), round(lat, 4))   # ~10 m: mismo punto, misma respuesta
+    if clave not in cache:
+        cache[clave] = ""
+        for g in geocercas:
+            x0, x1, y0, y1 = g["caja"]
+            if x0 <= lon <= x1 and y0 <= lat <= y1 and dentro(lon, lat, g["contorno"]):
+                cache[clave] = g["nombre"]
+                break
+    return cache[clave]
+
+
+def posicion(mensaje):
+    pos = mensaje.get("pos") or {}
+    lon, lat = pos.get("x"), pos.get("y")
+    if lon is None or lat is None or (lon == 0 and lat == 0):
+        return None
+    return float(lon), float(lat)
+
+
+def geocercas_con_motor(filas):
+    """Minutos con motor por geocerca, de mayor a menor: 'Cuartel A (320); Cuartel B (40)'."""
+    cuenta = {}
+    for f in filas:
+        if f.get("motor") == 1:
+            g = f.get("geocerca") or "fuera de geocerca"
+            cuenta[g] = cuenta.get(g, 0) + 1
+    orden = sorted(cuenta.items(), key=lambda kv: -kv[1])
+    return orden
 
 # Contador propio de horas de motor (regla del usuario, 17-12-2026): el motor
 # cuenta como encendido solo si hay llave dada Y el voltaje muestra que el
@@ -213,10 +282,11 @@ def resumir(mensajes, p_llave, p_volt):
     return {k: round(v / 60, 1) for k, v in seg.items()}, est(con_llave), est(sin_llave), umbral
 
 
-def serie_por_minuto(mensajes, p_llave, p_volt):
+def serie_por_minuto(mensajes, p_llave, p_volt, geocercas=(), cache=None):
     """Una fila por minuto con mensajes: llave (1 si estuvo dada en algun
-    mensaje), velocidad maxima, movimiento del equipo (io_240) y voltaje
-    promedio."""
+    mensaje), velocidad maxima, movimiento del equipo (io_240), voltaje
+    promedio, y la ultima posicion GPS del minuto con su geocerca."""
+    cache = {} if cache is None else cache
     umbral = umbral_motor(mensajes, p_volt)
     minutos = {}
     for m in mensajes:
@@ -230,7 +300,12 @@ def serie_por_minuto(mensajes, p_llave, p_volt):
         movs = [valor_parametro(m, PARAMETRO_MOVIMIENTO) for m in grupo]
         movs = [x for x in movs if x is not None]
         motores = [x for x in (motor(m, p_llave, p_volt, umbral) for m in grupo) if x is not None]
+        puntos = [p for p in (posicion(m) for m in grupo) if p is not None]
+        lon, lat = puntos[-1] if puntos else (None, None)
         filas.append({
+            "latitud": round(lat, 6) if puntos else "",
+            "longitud": round(lon, 6) if puntos else "",
+            "geocerca": geocerca_de(lon, lat, geocercas, cache) if puntos else "",
             "hora": hhmm,
             "llave": max(llaves) if llaves else "",
             "motor": max(motores) if motores else "",
@@ -249,8 +324,10 @@ COLUMNAS_RESUMEN = ["fecha", "maquina", "labor", "id_wialon", "mensajes", "prime
                     "min_movimiento_sin_llave", "parametro_voltaje",
                     "volt_min_llave", "volt_max_llave", "volt_prom_llave",
                     "volt_min_sin_llave", "volt_max_sin_llave", "volt_prom_sin_llave",
-                    "horometro_wialon_h", "parametros_del_equipo", "error"]
-COLUMNAS_MINUTOS = ["fecha", "maquina", "hora", "llave", "motor", "velocidad_kmh", "movimiento_equipo", "voltaje", "mensajes"]
+                    "horometro_wialon_h", "geocerca_principal", "geocercas_con_motor",
+                    "parametros_del_equipo", "error"]
+COLUMNAS_MINUTOS = ["fecha", "maquina", "hora", "llave", "motor", "velocidad_kmh", "movimiento_equipo", "voltaje",
+                    "latitud", "longitud", "geocerca", "mensajes"]
 
 
 def a_csv(columnas, filas):
@@ -342,8 +419,9 @@ def imprimir_calibracion(fecha, nombre, msgs, p_llave, p_volt):
         anterior = k
 
 
-def exportar_dia(sid, dia, fichas):
+def exportar_dia(sid, dia, fichas, geocercas=(), cache=None):
     resumen, minutos = [], []
+    cache = {} if cache is None else cache
     fecha = dia.isoformat()
     for u in CONFIG["unidades"]:
         fila = {"fecha": fecha, "maquina": u["nombre"], "labor": u.get("labor", ""), "id_wialon": u["id"]}
@@ -373,12 +451,17 @@ def exportar_dia(sid, dia, fichas):
                 "horometro_wialon_h": round(ficha["cneh"], 1) if ficha.get("cneh") is not None else "",
                 "parametros_del_equipo": " ".join(parametros),
             })
-            for f in serie_por_minuto(msgs, p_llave, p_volt):
+            serie = serie_por_minuto(msgs, p_llave, p_volt, geocercas, cache)
+            for f in serie:
                 minutos.append({"fecha": fecha, "maquina": u["nombre"], **f})
+            con_motor = geocercas_con_motor(serie)
+            fila["geocerca_principal"] = con_motor[0][0] if con_motor else ""
+            fila["geocercas_con_motor"] = "; ".join(f"{g} ({n})" for g, n in con_motor)
             print(f"{fecha} | {u['nombre']}: {len(msgs)} mensajes, motor {seg['motor']} min, "
                   f"llave {seg['llave']} min, llave con motor apagado {seg['llave_motor_apagado']} min, "
                   f"sin voltaje {seg['llave_sin_voltaje']} min, movimiento {seg['mov']} min, "
-                  f"voltaje {p_volt or '-'} con llave {con_llave} sin llave {sin_llave}, umbral {umbral}")
+                  f"voltaje {p_volt or '-'} con llave {con_llave} sin llave {sin_llave}, umbral {umbral}, "
+                  f"geocerca {fila['geocerca_principal'] or '-'}")
             prueba = os.environ.get("PRUEBA_MAQUINA", "").strip().lower()
             if prueba and prueba in u["nombre"].lower():
                 imprimir_calibracion(fecha, u["nombre"], msgs, p_llave, p_volt)
@@ -400,9 +483,11 @@ def main():
             fichas[u["id"]] = ficha_unidad(sid, u["id"])
         except RuntimeError:
             fichas[u["id"]] = {}
+    geocercas = cargar_geocercas()
+    cache = {}
     fallas = 0
     for dia in dias_a_exportar():
-        resumen, minutos = exportar_dia(sid, dia, fichas)
+        resumen, minutos = exportar_dia(sid, dia, fichas, geocercas, cache)
         archivos = [(f"wialon_resumen_{dia.isoformat()}.csv", a_csv(COLUMNAS_RESUMEN, resumen))]
         trozos = partes(a_csv(COLUMNAS_MINUTOS, minutos))
         for k, trozo in enumerate(trozos, 1):
