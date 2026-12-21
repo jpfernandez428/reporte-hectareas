@@ -1875,3 +1875,25 @@ defecto, envío real solo cuando el usuario diga "lánzalo".
   repaso 46,7 % ✓, Remecido 99,4 % ✓, Picado 92,6 % ✗; GS 7 Barrido 0 % ✓;
   GS 8 Barrido 100 % + repaso 61,4 %, Picado y Remecido 100 % ✓; N3
   Barrido del 23-09 0,32 ha ✗ (ver pendientes); Longaví 8/5 no comparables.
+
+## Conector MCP de Wialon "wialon-walter" (21-dic-2026, rama wialon-mcp)
+
+- Pedido del usuario (21-12-2026): conector propio de Wialon **solo lectura**
+  para que Walter (tarea diaria del canal "Agente Wialon") y Claude consulten
+  Wialon a cualquier hora sin el Mac. Archivo `cloudflare/wialon_mcp.js`, Worker
+  **aparte** (`wialon-walter`); no toca `disparador-reporte`.
+- Secretos del Worker (los carga el usuario en Cloudflare, nunca en el chat ni
+  el repositorio): `WIALON_TOKEN` (solo lectura, ideal permisos 0x300 = 768) y
+  `CLAVE_CONECTOR` (24+ caracteres). Direcciones: `/mcp/<clave>` (la que se
+  agrega en Claude: Settings > Plugins > Add custom connector) y
+  `/prueba/<clave>` (entra a Wialon, cuenta máquinas y sale). Sin la clave
+  responde "No encontrado".
+- Solo lectura en el código: `wialon()` rechaza todo comando fuera de
+  `COMANDOS_PERMITIDOS` (login/logout, search_items/search_item,
+  messages/load_interval, report/exec_report + leer filas + cleanup_result).
+- Herramientas: lista_maquinas, estado_maquina (posición, geocerca de
+  `docs/datos/geocercas.json`, dirección, llave, voltaje, traslado), mensajes_dia
+  (resumen / minuto / mensajes), horas_motor (máx. 14 días, mismas reglas que
+  `wialon_drive.py`: huecos > 15 min no cuentan; motor propio = llave + 13,2 V
+  o 26,4 V), lista_informes y correr_informe (plantillas ya guardadas en Wialon,
+  máx. 31 días). Horas siempre de Chile.
