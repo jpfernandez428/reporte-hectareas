@@ -757,6 +757,19 @@
 -71.265803,
 -34.654363
 ]
+},
+{
+"maquina": "Tractor 13 Deutz Fahr 115",
+"desde_lugar": "CYH",
+"hacia": "lugar sin campo conocido",
+"fecha_gps": "2026-12-21",
+"fecha_operacion": null,
+"incierta": false,
+"alerta": null,
+"punto": [
+-70.655708,
+-34.12353
+]
 }
 ],
 "estadias": {
@@ -842,7 +855,7 @@
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
 "desde": "2026-11-22",
-"hasta": "2026-12-20",
+"hasta": "2026-12-21",
 "desde_inicio": true
 }
 ],
@@ -1032,7 +1045,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-30",
-"hasta": "2026-12-20",
+"hasta": "2026-12-21",
 "desde_inicio": false
 }
 ],
@@ -1087,8 +1100,15 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-22",
-"hasta": "2026-12-21",
+"hasta": "2026-12-20",
 "desde_inicio": true
+},
+{
+"lugar": "lugar sin campo conocido",
+"tipo": "punto",
+"desde": "2026-12-21",
+"hasta": "2026-12-21",
+"desde_inicio": false
 }
 ],
 "Tractor 14 Deutz Fahr 115": [
