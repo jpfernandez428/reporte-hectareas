@@ -1,0 +1,66 @@
+name: Datos de Wialon a Drive
+# Solo lectura de Wialon. Deja cada dia en el Drive del usuario (carpeta
+# "Wialon diario CYH") el resumen por maquina y la serie por minuto del dia
+# anterior. No escribe en el repositorio ni toca la corrida diaria.
+
+on:
+  schedule:
+    - cron: '23 9 * * *'   # 06:23 de Chile en verano (05:23 en invierno)
+  push:
+    branches: [wialon-drive]   # prueba: al subir la rama corre con el dia de ayer
+  workflow_dispatch:
+    inputs:
+      fecha_inicio:
+        description: 'Fecha inicio (AAAA-MM-DD). Vacio = ayer.'
+        required: false
+        default: ''
+      fecha_fin:
+        description: 'Fecha fin (AAAA-MM-DD). Vacio = igual a fecha inicio, o ayer.'
+        required: false
+        default: ''
+      prueba_maquina:
+        description: 'Calibracion: nombre de una maquina (ej. Tractor 10) para ver su voltaje en el registro.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wialon-drive
+  cancel-in-progress: false
+
+jobs:
+  exportar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar librerias
+        run: pip install requests
+
+      - name: Bajar los datos de Wialon y guardarlos en Drive
+        env:
+          WIALON_TOKEN: ${{ secrets.WIALON_TOKEN }}
+          DRIVE_WEBAPP_URL: ${{ secrets.DRIVE_WEBAPP_URL }}
+          DRIVE_CLAVE: ${{ secrets.DRIVE_CLAVE }}
+          FECHA_INICIO: ${{ inputs.fecha_inicio }}
+          FECHA_FIN: ${{ inputs.fecha_fin }}
+          PRUEBA_MAQUINA: ${{ inputs.prueba_maquina }}
+        run: python3 wialon_drive.py
+
+      - name: Guardar los archivos tambien en la corrida (30 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wialon-diario
+          path: salida_wialon_drive/
+          if-no-files-found: ignore
+          retention-days: 30
