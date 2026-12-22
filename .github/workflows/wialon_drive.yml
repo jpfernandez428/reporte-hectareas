@@ -4,6 +4,15 @@ name: Datos de Wialon a Drive
 # anterior. No escribe en el repositorio ni toca la corrida diaria.
 
 on:
+  # Lo normal: sale apenas termina la corrida de la noche (la lanza el Worker de
+  # Cloudflare a las 00:30 de Chile), porque los horarios de GitHub se atrasan
+  # horas o no salen. El horario de las 06:23 queda de respaldo; si sale, vuelve
+  # a dejar el archivo del mismo dia (lo reemplaza, con los datos que el GPS
+  # haya subido tarde).
+  workflow_run:
+    workflows: ['Reporte diario de hectareas']
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '23 9 * * *'   # 06:23 de Chile en verano (05:23 en invierno)
   push:
@@ -32,6 +41,9 @@ concurrency:
 
 jobs:
   exportar:
+    # Desde la corrida de la noche, solo la que lanza el Worker a las 00:30
+    # (no las manuales ni los respaldos de GitHub, para no repetir el envio).
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.display_title == 'Corrida de la noche' && github.event.workflow_run.event == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
