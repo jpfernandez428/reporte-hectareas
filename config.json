@@ -439,8 +439,8 @@
     {"id": 402340386, "nombre": "L200 Katana VYHG48"},
     {"id": 402340506, "nombre": "L200 Katana VYJB82"},
     {"id": 401976258, "nombre": "LZYC98 Citroen Berlingo"},
-    {"id": 400801786, "nombre": "SDFD14 MAXUS GRIS"},
-    {"id": 401976268, "nombre": "SKTY32 MAXUS T90", "activo": false}
+    {"id": 400801786, "nombre": "SDFD14 MAXUS GRIS", "activo": false},
+    {"id": 401976268, "nombre": "SKTY32 MAXUS T90"}
   ],
   "campos_unidos": {
     "Agrícola El Carmen y Ochagavía (San Gregorio)": ["ag el carmen san gregorio cuartel", "ag. el carmen-san gregorio cuartel", "ochagavia (san gregorio)", "ochagavia san gregorio", "ochagavia san gregorio prueba", "san gregorio agricola el carmen"],

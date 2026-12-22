@@ -856,8 +856,10 @@ Registro:
 - **Vehículos** (`config.json` → `vehiculos`, 12 confirmados por el usuario el
   19-oct-2026, con su nombre de Wialon; el camión lleva `"tipo": "camion"`):
   no entran al cálculo de hectáreas ni al panel Flota. KFHF20 FORD RANGER y
-  SKTY32 MAXUS T90 están con `"activo": false` (fuera del correo, pedido del
-  usuario 20-oct-2026; no borrarlas): quedan 9 camionetas y el camión.
+  SDFD14 MAXUS GRIS están con `"activo": false` (fuera del correo; no
+  borrarlas): quedan 9 camionetas y el camión. SKTY32 MAXUS T90 estuvo
+  apagada desde el 20-oct-2026 y volvió el 22-dic-2026 en lugar de la Maxus
+  gris (pedido del usuario; ese día su GPS marcaba recorrido en Wialon).
 - Por máquina (7 días): un día cuenta si la máquina trabajó o tuvo horas.
 - **Trabajo sin geocerca · últimos 7 días** (pedido del usuario 20-oct-2026,
   para saber dónde crear geocercas): las alertas del tablero de esos días,
