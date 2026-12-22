@@ -1387,5 +1387,14 @@
   "despues": "jorge mella",
   "id": "mxrkwkvgy3i8jl",
   "origen": "App"
+ },
+ {
+  "fecha": "22-12-2026 17:54",
+  "maquina": "Tractor 10 Deutz Fahr 115",
+  "cambio": "Campo",
+  "antes": "los renuevos",
+  "despues": "Taller",
+  "id": "mxz6kt3828eij1",
+  "origen": "App"
  }
 ]

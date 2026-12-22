@@ -1,5 +1,5 @@
 {
- "actualizado": "17-12-2026 10:12",
+ "actualizado": "22-12-2026 17:54",
  "origen": "Cargada una vez desde la planilla del Drive el 26-10-2026 12:16",
  "maquinas": {
   "Barredora 1": {
@@ -341,7 +341,7 @@
   "Tractor 10 Deutz Fahr 115": {
    "implemento": "ESTRELLA",
    "operador": "Carlos S",
-   "campo": "los renuevos",
+   "campo": "Taller",
    "desde": "",
    "destino": ""
   },
@@ -543,12 +543,6 @@
   }
  },
  "guardados": [
-  {
-   "id": "mwjmtsc20wrfsn",
-   "recibido": "1794855843624",
-   "aplicado": 1794855874002,
-   "cambios": 1
-  },
   {
    "id": "mwjmvmyz6js9fi",
    "recibido": "1794855929989",
@@ -842,6 +836,12 @@
    "recibido": "1797513128641",
    "aplicado": 1797513158736,
    "cambios": 3
+  },
+  {
+   "id": "mxz6kt3828eij1",
+   "recibido": "1797972792221",
+   "aplicado": 1797972842466,
+   "cambios": 1
   }
  ]
 }
