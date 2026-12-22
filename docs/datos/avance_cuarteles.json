@@ -4720,7 +4720,8 @@
         },
         "Picado": {
           "maquinas": [
-            "Tractor 16 Kubota 108"
+            "Tractor 16 Kubota 108",
+            "Tractor 7 Kubota 95"
           ],
           "trabajado_ha": 20.6423,
           "porcentaje": 100.0,
@@ -4828,7 +4829,8 @@
         },
         "Picado": {
           "maquinas": [
-            "Tractor 16 Kubota 108"
+            "Tractor 16 Kubota 108",
+            "Tractor 7 Kubota 95"
           ],
           "trabajado_ha": 13.0047,
           "porcentaje": 67.9,
