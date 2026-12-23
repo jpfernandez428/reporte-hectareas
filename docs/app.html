@@ -375,11 +375,37 @@ function horaTablero(m) {
   const f = FLOTA && (FLOTA.maquinas || []).find(x => x.nombre === m);
   return f && f.ultima_conexion ? f.ultima_conexion : '';
 }
+// GPS con dato dudoso (pedido del usuario 22-dic-2026): el tablero (cada 4 h) marca
+// "gps_dudoso" cuando el GPS se reinicio y manda una posicion vieja (Tractor 13, 21-12:
+// Nancagua -> Codegua sin moverse). Si la posicion al momento o la del reporte es esa
+// posicion falsa, se usa la ultima posicion buena y se avisa.
+function dudosoDe(m) {
+  const f = FLOTA && (FLOTA.maquinas || []).find(x => x.nombre === m);
+  return (f && f.gps_dudoso) || gpsBase(m).gps_dudoso || null;
+}
+function esPosicionFalsa(d, lat, lon) {
+  return !!(d && d.lat_falsa != null && lat != null && lon != null && Math.hypot(...metros(lat, lon, d.lat_falsa, d.lon_falsa)) < 300);
+}
+const notaDudoso = d => `GPS con dato dudoso desde el ${String(d.desde || '').slice(0, 5)} a las ${String(d.desde || '').slice(11)} (reinicio del GPS): se usa su posición de antes`;
 function gpsDe(m) {
   if (sinGps(m)) return SIN_GPS;
-  const b = gpsBase(m), x = VIVO && VIVO.maquinas && VIVO.maquinas[m];
+  const d = dudosoDe(m);
+  let b = gpsBase(m), x = VIVO && VIVO.maquinas && VIVO.maquinas[m];
+  if (esPosicionFalsa(d, b.lat, b.lon)) {
+    b = d.lat == null ? { ...b, lat: null, lon: null, lugar: null, mapa: null, comuna: '', cercanos: [], gps: notaDudoso(d), dudoso: true }
+      : { ...b, lat: d.lat, lon: d.lon, mapa: `https://www.google.com/maps?q=${d.lat.toFixed(6)},${d.lon.toFixed(6)}`,
+          lugar: lugarEn(d.lat, d.lon, b) || b.lugar, comuna: '', cercanos: cercanosEn(d.lat, d.lon), dudoso: true };
+    if (d.lat != null) {
+      b.gps = `${b.lugar === 'CYH' ? 'en CYH' : b.lugar && b.lugar !== 'fuera de geocercas' ? 'en ' + nombreCampo(campoDeLugar(b.lugar)) : 'fuera de geocercas'} · ${notaDudoso(d)}`;
+      if (b.lugar === 'CYH') Object.assign(b, esTaller(valorDe(m).campo) ? { estado: 'ok', texto: 'GPS calza (CYH)' } : { estado: 'confirmar', texto: 'Confirmar · GPS en CYH' });
+    }
+  }
+  if (x && esPosicionFalsa(d, x.lat, x.lon)) {
+    x = d.lat == null ? null : { ...x, lat: d.lat, lon: d.lon, t: d.t_buena || x.t, v: 0, vmax: 0, traslado: false, dir: '', dudoso: true };
+  }
   if (!x) {
     const h = horaTablero(m);
+    if (b.dudoso) return b;
     return h ? { ...b, hora: h.slice(11) + (h.slice(0, 5) === fechaChile(Date.now()).slice(0, 5) ? '' : ` del ${h.slice(0, 5)}`), gps: `${b.gps || ''} · posición de las ${h.slice(11)}${h.slice(0, 5) === fechaChile(Date.now()).slice(0, 5) ? '' : ' del ' + h.slice(0, 5)} (tablero)` } : b;
   }
   const memo = MEMO_GPS.get(m);
@@ -400,6 +426,8 @@ function gpsDe(m) {
   else if (g.lugar === 'CYH') Object.assign(g, esTaller(v.campo) ? { estado: 'ok', texto: 'GPS calza (CYH)' } : { estado: 'confirmar', texto: `Confirmar · GPS en CYH` });
   else if (g.lugar && g.lugar !== 'fuera de geocercas') Object.assign(g, calzaCampo(v.campo, g.lugar) || clave(v.campo) === clave(g.lugar) ? { estado: 'ok', texto: 'GPS calza' } : { estado: 'confirmar', texto: `Confirmar · GPS en ${nombreCampo(campoDeLugar(g.lugar))}` });
   else if (g.lugar === 'fuera de geocercas' && !enCampo && b.estado === 'ok') Object.assign(g, { estado: 'confirmar', texto: 'Confirmar · GPS fuera de CYH' });
+  g.dudoso = !!x.dudoso;
+  if (x.dudoso) g.gps += ' · ' + notaDudoso(d);
   MEMO_GPS.set(m, { t: x.t, campo: v.campo, g });
   return g;
 }

@@ -630,6 +630,10 @@ def datos_pagina_v2(datos, ctx, trabajo, oper):
             gps_maquinas[m].update({"lat": lat, "lon": lon, "comuna": comuna_en(ctx, lat, lon),
                                     "cercanos": campos_cercanos(ctx, lat, lon)})
         gps_maquinas[m]["dias_sin_senal"] = g["dias_sin_senal"]
+        # GPS reiniciado con una posicion vieja (el tablero ya usa la ultima buena).
+        dudoso = ctx.por_maquina.get(m, {}).get("gps_dudoso")
+        if dudoso:
+            gps_maquinas[m]["gps_dudoso"] = dudoso
         gps_maquinas[m]["trabajo_ayer"] = any(r["maquina"] == m and r["fecha"] == ctx.fa and r["area_trabajada_ha"] > 0 for r in ctx.historico) \
             or any(d["fecha"] == ctx.fa and (d.get("horas_geocercas") or d.get("sin_geocerca")) for d in ctx.por_maquina.get(m, {}).get("dias", []))
     # Maquinas sin GPS: "sin GPS (manual)", sin lugar (no hay sugerencias ni alertas del GPS).

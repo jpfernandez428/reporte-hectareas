@@ -636,6 +636,30 @@ hectáreas. Reemplaza el panel lateral anterior. Datos en
   5-oct-2026 también si quedan repartidas en varias vecinas, ej. Aurora 19 y
   22).
 
+### GPS con dato dudoso (rama `gps-posiciones-falsas`, 23-dic-2026; falta el OK del usuario para unir a main)
+
+- Caso: Tractor 13, 21-12-2026. A las 06:03 el GPS se reinició por batería baja
+  (0 satélites, `io_68` = 88) y cargó una posición vieja de Tunca, Codegua; hasta
+  las 05:54 marcaba la central de Nancagua (dentro de CYH). Después siguió mandando
+  ese mismo punto CON satélites y el odómetro `io_16` quedó más bajo (1.798.710 vs
+  1.798.874). La app de Operación sugería "está fuera de CYH según el GPS".
+- Regla (`marcar_posiciones_falsas`): posición falsa si llega sin satélites, o si
+  salta más de 2 km desde la última buena a más de 150 km/h o con el odómetro
+  bajando; los mensajes siguientes pegados a menos de 200 m de ese punto, con el
+  odómetro sin pasar el de la última buena, también son falsos. Un traslado real
+  en camión (puntos seguidos con velocidad) no se toca.
+- Tablero (`construir_flota`): por cada máquina con señal en los últimos 30 días
+  revisa sus últimos 200 mensajes (`messages/load_last`, solo lectura); si la
+  última posición es falsa usa la última buena para ubicación, mapa, estado y
+  llegada a CYH, y guarda `gps_dudoso` en `flota.json` (desde, posición falsa,
+  posición buena, odómetro). La corrida siguiente sigue reconociendo la posición
+  pegada con el `gps_dudoso` anterior. Si la revisión falla, queda la posición de
+  Wialon como antes. `mensajes_entre` (días del tablero) descarta las falsas.
+- `reporte_v2.py` pasa `gps_dudoso` a `v2.gps_maquinas`. App (`gpsDe` en
+  `app.html`): si la posición del GPS al momento o la del reporte es la falsa, usa
+  la buena y agrega "GPS con dato dudoso desde el …"; Flota (`app_ayer_flota.js`)
+  muestra el aviso bajo el estado. El Worker de Cloudflare no cambió.
+
 ## Geocercas nuevas (activa en la corrida diaria)
 
 - Se guarda la lista de geocercas conocidas por id de Wialon

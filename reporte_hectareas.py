@@ -3287,8 +3287,119 @@ def mensajes_entre(sid, unit_id, desde_unix, hasta_unix):
                          "flags": 0, "flagsMask": 0, "loadCount": 0xFFFFFFFF})
     r = requests.get(f"{WIALON_HOST}/wialon/ajax.html",
                      params={"svc": "messages/load_interval", "params": params, "sid": sid}, timeout=60)
+    mensajes = sorted((m for m in r.json().get("messages", []) if m.get("pos")), key=lambda m: m.get("t") or 0)
+    # Sin las posiciones falsas (GPS reiniciado que manda una posicion vieja).
+    falsas = marcar_posiciones_falsas(mensajes)
     return [{"punto": (m["pos"]["x"], m["pos"]["y"]), "t": m.get("t")}
-            for m in r.json().get("messages", []) if m.get("pos")]
+            for m, falsa in zip(mensajes, falsas) if not falsa]
+
+
+# ---------------------------------------------------------------------------
+# Posiciones falsas del GPS (pedido del usuario 22-dic-2026). Tractor 13, 21-12:
+# a las 06:03 el GPS se reinicio por bateria baja (0 satelites) y cargo una
+# posicion vieja de Codegua, a 80 km de Nancagua donde estaba; despues siguio
+# mandando ese mismo punto (con satelites) y su odometro (io_16) quedo MAS BAJO
+# que antes. Una posicion es falsa si:
+#   - llega sin satelites, o
+#   - salta mas de 2 km desde la ultima buena a una velocidad imposible
+#     (> 150 km/h entre los dos mensajes) o con el odometro bajando;
+#   - y los mensajes siguientes pegados en ese punto (< 200 m) con el odometro
+#     sin pasar el de la ultima buena tambien son falsos.
+# Un traslado real en camion manda puntos seguidos con velocidad: no se toca.
+# ---------------------------------------------------------------------------
+SALTO_FALSO_M = 2000
+VELOCIDAD_IMPOSIBLE_KMH = 150
+RADIO_POSICION_PEGADA_M = 200
+MENSAJES_REVISION_GPS = 200
+
+
+def odometro_de(mensaje):
+    v = (mensaje.get("p") or {}).get("io_16")
+    return v if isinstance(v, (int, float)) else None
+
+
+def distancia_m(a, b):
+    """Metros entre dos puntos (lon, lat)."""
+    return math.hypot(*punto_a_metros(a, b))
+
+
+def marcar_posiciones_falsas(mensajes, bueno=None):
+    """Lista de True/False (True = posicion falsa) para mensajes de Wialon en
+    orden de hora. bueno: ultimo mensaje bueno conocido antes de estos."""
+    salida = []
+    pegado = None
+    for m in mensajes:
+        pos = m.get("pos") or {}
+        punto = (pos.get("x"), pos.get("y"))
+        if punto[0] is None or punto[1] is None:
+            salida.append(False)
+            continue
+        odo = odometro_de(m)
+        odo_bueno = odometro_de(bueno) if bueno else None
+        falsa = False
+        if pegado is not None and distancia_m(punto, pegado) < RADIO_POSICION_PEGADA_M \
+                and (odo is None or odo_bueno is None or odo <= odo_bueno):
+            falsa = True
+        elif (pos.get("sc") or 0) == 0:
+            falsa = True
+        elif bueno is not None:
+            pb = (bueno["pos"]["x"], bueno["pos"]["y"])
+            d = distancia_m(punto, pb)
+            dt = max(1, (m.get("t") or 0) - (bueno.get("t") or 0))
+            if d > SALTO_FALSO_M and (d / dt * 3.6 > VELOCIDAD_IMPOSIBLE_KMH
+                                      or (odo is not None and odo_bueno is not None and odo < odo_bueno)):
+                falsa = True
+        if falsa:
+            if pegado is None:
+                pegado = punto
+        else:
+            bueno, pegado = m, None
+        salida.append(falsa)
+    return salida
+
+
+def ultimos_mensajes_unidad(sid, unit_id, hasta_unix):
+    """Los ultimos MENSAJES_REVISION_GPS mensajes de una unidad (solo lectura)."""
+    params = json.dumps({"itemId": unit_id, "lastTime": int(hasta_unix), "lastCount": MENSAJES_REVISION_GPS,
+                         "flags": 0, "flagsMask": 0, "loadCount": MENSAJES_REVISION_GPS})
+    r = requests.get(f"{WIALON_HOST}/wialon/ajax.html",
+                     params={"svc": "messages/load_last", "params": params, "sid": sid}, timeout=60)
+    data = r.json()
+    if not isinstance(data, dict) or data.get("error"):
+        raise RuntimeError(f"Wialon respondio {data} al pedir los ultimos mensajes de {unit_id}")
+    return sorted((m for m in data.get("messages", []) if m.get("pos") and m.get("t")), key=lambda m: m["t"])
+
+
+def revisar_posicion(mensajes, anterior=None):
+    """Si la ultima posicion de la unidad es falsa, devuelve el aviso
+    gps_dudoso (con la ultima posicion buena); si no, None. anterior: el
+    gps_dudoso de la corrida anterior, para seguir reconociendo la posicion
+    pegada aunque el salto ya no este entre los ultimos mensajes."""
+    if not mensajes:
+        return None
+    bueno = None
+    if anterior and anterior.get("lat") is not None:
+        bueno = {"t": anterior.get("t_buena"), "pos": {"x": anterior["lon"], "y": anterior["lat"], "sc": 1},
+                 "p": {"io_16": anterior.get("odometro")} if anterior.get("odometro") is not None else {}}
+        mensajes = [m for m in mensajes if (m.get("t") or 0) > (anterior.get("t_buena") or 0)]
+        if not mensajes:
+            return None
+    falsas = marcar_posiciones_falsas(mensajes, bueno)
+    if not falsas[-1]:
+        return None
+    k = len(falsas) - 1
+    while k > 0 and falsas[k - 1]:
+        k -= 1
+    primera = mensajes[k]
+    ultimo_bueno = next((m for m, f in zip(reversed(mensajes[:k]), reversed(falsas[:k])) if not f), None) or bueno
+    desde = anterior["t_desde"] if anterior and k == 0 and anterior.get("t_desde") else primera["t"]
+    aviso = {"t_desde": desde, "desde": datetime.fromtimestamp(desde, ZONA_HORARIA).strftime("%d-%m-%Y %H:%M"),
+             "lat_falsa": round(mensajes[-1]["pos"]["y"], 7), "lon_falsa": round(mensajes[-1]["pos"]["x"], 7),
+             "lat": None, "lon": None, "t_buena": None, "odometro": None}
+    if ultimo_bueno is not None:
+        aviso.update({"lat": round(ultimo_bueno["pos"]["y"], 7), "lon": round(ultimo_bueno["pos"]["x"], 7),
+                      "t_buena": ultimo_bueno.get("t"), "odometro": odometro_de(ultimo_bueno)})
+    return aviso
 
 
 def horas_en_movimiento(puntos):
@@ -3467,6 +3578,18 @@ def construir_flota(sid, geocercas, patio):
     for unidad in sorted(UNIDADES, key=lambda u: orden_flota(u["nombre"])):
         nombre = unidad["nombre"]
         t_ultimo, lon, lat, horometro = ultimos.get(unidad["id"], (None, None, None, None))
+        # Posicion falsa del GPS (reinicio): se usa la ultima posicion buena.
+        gps_dudoso = None
+        if t_ultimo and ahora - t_ultimo <= DIAS_FLOTA * 86400 and lon is not None:
+            try:
+                gps_dudoso = revisar_posicion(ultimos_mensajes_unidad(sid, unidad["id"], t_ultimo),
+                                              anterior.get(nombre, {}).get("gps_dudoso"))
+            except Exception as e:  # sin revision: queda la posicion de Wialon, como antes
+                print(f"Aviso: no se pudo revisar la posicion GPS de {nombre}: {e}")
+            if gps_dudoso:
+                print(f"GPS con dato dudoso: {nombre} desde el {gps_dudoso['desde']} "
+                      f"(posicion buena: {gps_dudoso['lat']}, {gps_dudoso['lon']})")
+                lat, lon = gps_dudoso["lat"], gps_dudoso["lon"]
         guardados = {d["fecha"]: d for d in anterior.get(nombre, {}).get("dias", []) if d.get("completo")}
         registros = []
         for dia in dias:
@@ -3552,6 +3675,8 @@ def construir_flota(sid, geocercas, patio):
             # Llegada al patio CYH (solo si hoy esta en CYH): t = hora unix; antes_de = llego antes de esa fecha.
             "llegada_cyh": {"t": llegada.get("llegada"), "antes_de": llegada.get("antes_de"),
                             "fuente": llegada.get("fuente")} if llegada else None,
+            # GPS reiniciado que manda una posicion vieja: "ubicacion" y "mapa" ya son la ultima buena.
+            "gps_dudoso": gps_dudoso,
         })
 
     sin_senal = []

@@ -302,7 +302,7 @@
       if (m.grupo !== grupo) { grupo = m.grupo; html += `<tr class="grupo"><td colspan="6">${esc(grupo)}</td></tr>`; }
       const abierta = FL.abiertas.has(m.nombre);
       html += `<tr class="maquina ${esc(m.estado)}${abierta ? ' abierta' : ''}" data-i="${i}"><td data-label=""><button type="button" class="nombre" aria-expanded="${abierta}"><span class="flecha">▸</span>${esc(m.nombre)}</button></td>` +
-        `<td data-label="Labor">${esc(m.labor)}</td><td data-label="Estado"><span class="estado ${esc(m.estado)}">${esc(m.texto)}</span></td><td data-label="Ubicación">${m.mapa ? mapa(m.mapa, esc(m.ubicacion)) : '—'}</td>` +
+        `<td data-label="Labor">${esc(m.labor)}</td><td data-label="Estado"><span class="estado ${esc(m.estado)}">${esc(m.texto)}</span>${m.gps_dudoso ? `<br><small style="color:var(--rojo, #b00020)">⚠ GPS con dato dudoso desde el ${esc(m.gps_dudoso.desde || '')}: se muestra su posición de antes</small>` : ''}</td><td data-label="Ubicación">${m.mapa ? mapa(m.mapa, esc(m.ubicacion)) : '—'}</td>` +
         `<td class="n" data-label="Última conexión">${esc(m.ultima_conexion || '—')}</td>` +
         `<td class="n" data-label="Horómetro">${m.horometro ? m.horometro.toLocaleString('es-CL', { maximumFractionDigits: 1 }) + ' h' : '—'}</td></tr>` +
         (abierta ? `<tr class="detalle"><td colspan="6" data-label=""><div class="detalle">${detalle(m)}</div></td></tr>` : '');
