@@ -465,7 +465,8 @@
         },
         "Picado": {
           "maquinas": [
-            "Tractor 16 Kubota 108"
+            "Tractor 16 Kubota 108",
+            "Tractor 7 Kubota 95"
           ],
           "trabajado_ha": 0.0,
           "porcentaje": 0.0,
