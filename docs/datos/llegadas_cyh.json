@@ -1,5 +1,5 @@
 {
- "actualizado": "23-12-2026 08:16",
+ "actualizado": "23-12-2026 15:25",
  "estadias": {
   "Barredora 20 Weiss s/cab": [
    {
@@ -57,7 +57,7 @@
    "fuente": "wialon_busqueda",
    "llegada": 1793727231,
    "ultimo_afuera": 1793727169,
-   "visto": 1798024454
+   "visto": 1798050254
   },
   "Barredora 10": {
    "antes_de": null,
@@ -112,7 +112,7 @@
    "antes_de": null,
    "fuente": "gps",
    "llegada": 1797252253,
-   "visto": 1798024565
+   "visto": 1798049765
   },
   "Barredora 21 Weiss s/cab": {
    "antes_de": null,
@@ -126,7 +126,7 @@
    "fuente": "wialon_busqueda",
    "llegada": 1793727266,
    "ultimo_afuera": 1793727173,
-   "visto": 1798023692
+   "visto": 1798049792
   },
   "Barredora 24 Weiss c/cab": {
    "antes_de": null,
@@ -161,7 +161,7 @@
    "fuente": "wialon_busqueda",
    "llegada": 1793311836,
    "ultimo_afuera": 1793311804,
-   "visto": 1798024570
+   "visto": 1798049770
   },
   "Barredora 7": {
    "antes_de": null,
@@ -188,7 +188,7 @@
    "antes_de": null,
    "fuente": "gps",
    "llegada": 1796075046,
-   "visto": 1798024309
+   "visto": 1798049509
   },
   "Recogedora 2": {
    "antes_de": null,
@@ -285,7 +285,7 @@
    "fuente": "wialon_busqueda",
    "llegada": 1777415559,
    "ultimo_afuera": 1777415502,
-   "visto": 1798024546
+   "visto": 1798050067
   },
   "Shacker SBS 4": {
    "antes_de": null,
@@ -315,7 +315,7 @@
    "antes_de": null,
    "fuente": "gps",
    "llegada": 1794410918,
-   "visto": 1798022829
+   "visto": 1798049568
   },
   "Shacker SBS 9": {
    "antes_de": null,
@@ -397,7 +397,7 @@
    "antes_de": null,
    "fuente": "gps",
    "llegada": 1797613747,
-   "visto": 1798024580
+   "visto": 1798049870
   },
   "Tractor 11 Deutz Fahr 115": {
    "antes_de": null,
@@ -411,7 +411,7 @@
    "fuente": "wialon_busqueda",
    "llegada": 1792167601,
    "ultimo_afuera": 1792167527,
-   "visto": 1798024406
+   "visto": 1798049606
   },
   "Tractor 15 Deutz Fahr 115": {
    "antes_de": null,
@@ -424,13 +424,13 @@
    "antes_de": null,
    "fuente": "gps",
    "llegada": 1797455043,
-   "visto": 1798023848
+   "visto": 1798049948
   },
   "Tractor 17 Kubota 108": {
    "antes_de": null,
    "fuente": "gps",
    "llegada": 1797455042,
-   "visto": 1798023836
+   "visto": 1798049936
   },
   "Tractor 2 Same Explorer 95": {
    "antes_de": null,
@@ -451,20 +451,20 @@
    "fuente": "wialon_busqueda",
    "llegada": 1792167602,
    "ultimo_afuera": 1792167529,
-   "visto": 1798023725
+   "visto": 1798049825
   },
   "Tractor 8 Kubota 108": {
    "antes_de": null,
    "fuente": "gps",
    "llegada": 1796075045,
-   "visto": 1798022549
+   "visto": 1798047793
   },
   "Tractor 9 Deutz Fahr 115": {
    "antes_de": null,
    "fuente": "wialon_busqueda",
    "llegada": 1793311857,
    "ultimo_afuera": 1793311803,
-   "visto": 1798024328
+   "visto": 1798049528
   }
  }
 }
