@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-22",
+ "fecha": "2026-12-23",
  "patio": "C&H Maquinaria",
  "en_patio": [
   "Barredora 1",
@@ -7,11 +7,8 @@
   "Barredora 23",
   "Barredora 6",
   "Podadora 1",
-  "Shacker SBS 10",
-  "Shacker SBS 12",
   "Shacker SBS 13",
   "Shacker SBS 3",
-  "Shacker SBS 7",
   "Shacker SBS 8",
   "Tractor 10 Deutz Fahr 115",
   "Tractor 14 Deutz Fahr 115",
@@ -21,7 +18,7 @@
   "Tractor 8 Kubota 108",
   "Tractor 9 Deutz Fahr 115"
  ],
- "maquinas_con_datos": 22,
+ "maquinas_con_datos": 18,
  "sin_geocerca": [
   {
    "maquina": "Tractor 10 Deutz Fahr 115",
@@ -34,7 +31,7 @@
    "dias_trabajados": 7,
    "horas": 45.7,
    "ha_aprox": 38.2,
-   "hace_dias": 22
+   "hace_dias": 23
   },
   {
    "maquina": "Barredora 20 Weiss s/cab",
@@ -47,7 +44,7 @@
    "dias_trabajados": 2,
    "horas": 4.7,
    "ha_aprox": 6.9,
-   "hace_dias": 13
+   "hace_dias": 14
   },
   {
    "maquina": "Tractor 10 Deutz Fahr 115",
@@ -60,7 +57,7 @@
    "dias_trabajados": 2,
    "horas": 12.5,
    "ha_aprox": 10.2,
-   "hace_dias": 7
+   "hace_dias": 8
   }
  ],
  "alertas": [
