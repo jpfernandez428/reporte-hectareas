@@ -3300,9 +3300,9 @@ def mensajes_entre(sid, unit_id, desde_unix, hasta_unix):
 # posicion vieja de Codegua, a 80 km de Nancagua donde estaba; despues siguio
 # mandando ese mismo punto (con satelites) y su odometro (io_16) quedo MAS BAJO
 # que antes. Una posicion es falsa si:
-#   - llega sin satelites, o
-#   - salta mas de 2 km desde la ultima buena a una velocidad imposible
-#     (> 150 km/h entre los dos mensajes) o con el odometro bajando;
+#   - salta mas de 2 km desde la ultima buena sin satelites, a una velocidad
+#     imposible (> 150 km/h entre los dos mensajes) o con el odometro bajando
+#     (sin satelites en el mismo lugar, ej. bajo techo, NO es falsa);
 #   - y los mensajes siguientes pegados en ese punto (< 200 m) con el odometro
 #     sin pasar el de la ultima buena tambien son falsos.
 # Un traslado real en camion manda puntos seguidos con velocidad: no se toca.
@@ -3336,24 +3336,27 @@ def marcar_posiciones_falsas(mensajes, bueno=None):
             continue
         odo = odometro_de(m)
         odo_bueno = odometro_de(bueno) if bueno else None
+        sin_satelites = (pos.get("sc") or 0) == 0
         falsa = False
         if pegado is not None and distancia_m(punto, pegado) < RADIO_POSICION_PEGADA_M \
                 and (odo is None or odo_bueno is None or odo <= odo_bueno):
-            falsa = True
-        elif (pos.get("sc") or 0) == 0:
             falsa = True
         elif bueno is not None:
             pb = (bueno["pos"]["x"], bueno["pos"]["y"])
             d = distancia_m(punto, pb)
             dt = max(1, (m.get("t") or 0) - (bueno.get("t") or 0))
-            if d > SALTO_FALSO_M and (d / dt * 3.6 > VELOCIDAD_IMPOSIBLE_KMH
+            if d > SALTO_FALSO_M and (sin_satelites or d / dt * 3.6 > VELOCIDAD_IMPOSIBLE_KMH
                                       or (odo is not None and odo_bueno is not None and odo < odo_bueno)):
                 falsa = True
         if falsa:
             if pegado is None:
                 pegado = punto
         else:
-            bueno, pegado = m, None
+            pegado = None
+            # Sin satelites en el mismo lugar (bajo techo): el mensaje queda, pero no
+            # pasa a ser la ultima posicion buena.
+            if not sin_satelites or bueno is None:
+                bueno = m
         salida.append(falsa)
     return salida
 

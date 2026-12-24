@@ -643,9 +643,9 @@ hectáreas. Reemplaza el panel lateral anterior. Datos en
   las 05:54 marcaba la central de Nancagua (dentro de CYH). Después siguió mandando
   ese mismo punto CON satélites y el odómetro `io_16` quedó más bajo (1.798.710 vs
   1.798.874). La app de Operación sugería "está fuera de CYH según el GPS".
-- Regla (`marcar_posiciones_falsas`): posición falsa si llega sin satélites, o si
-  salta más de 2 km desde la última buena a más de 150 km/h o con el odómetro
-  bajando; los mensajes siguientes pegados a menos de 200 m de ese punto, con el
+- Regla (`marcar_posiciones_falsas`): posición falsa si salta más de 2 km desde la
+  última buena sin satélites, a más de 150 km/h o con el odómetro bajando (sin
+  satélites en el mismo lugar, ej. bajo techo, no es falsa: Tractor 7 el 22-12); los mensajes siguientes pegados a menos de 200 m de ese punto, con el
   odómetro sin pasar el de la última buena, también son falsos. Un traslado real
   en camión (puntos seguidos con velocidad) no se toca.
 - Tablero (`construir_flota`): por cada máquina con señal en los últimos 30 días
