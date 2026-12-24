@@ -1,0 +1,42 @@
+name: Prueba GPS con dato dudoso (rama de prueba, no guarda nada)
+
+on:
+  push:
+    branches: [prueba-gps-dudoso]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prueba-gps-dudoso
+  cancel-in-progress: true
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Prueba de la regla con datos reales (solo lectura)
+        env:
+          WIALON_TOKEN: ${{ secrets.WIALON_TOKEN }}
+        run: python3 pruebas/prueba_gps_dudoso.py
+      - name: Tablero de la flota completo, sin guardar
+        env:
+          WIALON_TOKEN: ${{ secrets.WIALON_TOKEN }}
+          MODO_FLOTA: '1'
+        run: python3 reporte_hectareas.py 2>&1 | grep -E "GPS con dato dudoso|no se pudo revisar|Error|Traceback" || true
+      - name: Resultado en flota.json (sin guardar)
+        run: |
+          python3 - <<'PY'
+          import json
+          f = json.load(open("docs/datos/flota.json"))
+          ms = f["maquinas"]
+          print("Maquinas en el tablero:", len(ms), "| con gps_dudoso:", sum(1 for m in ms if m.get("gps_dudoso")))
+          for m in ms:
+              if m["nombre"].startswith("Tractor 13 ") or m.get("gps_dudoso"):
+                  print(m["nombre"], "|", m["estado"], "|", m["texto"], "|", m["ubicacion"], "|", m["mapa"], "|", m.get("gps_dudoso"))
+          PY
