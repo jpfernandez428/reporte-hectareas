@@ -421,5 +421,38 @@
   "tipo": "Fuera de temporada",
   "ha": 0.79,
   "temporada": "2026-27"
+ },
+ {
+  "fecha": "2026-12-22",
+  "maquina": "Tractor 7 Kubota 95",
+  "cuartel": "BALLERINA_N20_JP",
+  "labor": "Picado",
+  "tipo": "Trabajo sin hectáreas",
+  "ha": 0.0,
+  "horas": 1.6,
+  "motivo": "cuartel ya completo en la temporada 2026-27 (completo el 2026-08-26)",
+  "temporada": "2026-27"
+ },
+ {
+  "fecha": "2026-12-23",
+  "maquina": "Tractor 7 Kubota 95",
+  "cuartel": "BALLERINA_N20_JP",
+  "labor": "Picado",
+  "tipo": "Trabajo sin hectáreas",
+  "ha": 0.0,
+  "horas": 5.9,
+  "motivo": "cuartel ya completo en la temporada 2026-27 (completo el 2026-08-26)",
+  "temporada": "2026-27"
+ },
+ {
+  "fecha": "2026-12-24",
+  "maquina": "Tractor 7 Kubota 95",
+  "cuartel": "BALLERINA_N20_JP",
+  "labor": "Picado",
+  "tipo": "Trabajo sin hectáreas",
+  "ha": 0.0,
+  "horas": 2.6,
+  "motivo": "cuartel ya completo en la temporada 2026-27 (completo el 2026-08-26)",
+  "temporada": "2026-27"
  }
 ]
