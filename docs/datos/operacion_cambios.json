@@ -1396,5 +1396,14 @@
   "despues": "Taller",
   "id": "mxz6kt3828eij1",
   "origen": "App"
+ },
+ {
+  "fecha": "29-12-2026 07:34",
+  "maquina": "Tractor 10 Deutz Fahr 115",
+  "cambio": "Campo",
+  "antes": "Taller",
+  "despues": "agrícola las tinajas",
+  "id": "my8kk1p1an7j8w",
+  "origen": "App"
  }
 ]
