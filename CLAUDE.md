@@ -631,6 +631,12 @@ hectáreas. Reemplaza el panel lateral anterior. Datos en
   hasta 10 min, más giros de cabecera), **mínimo 1 hora por día**
   (`horas_minimas_alerta`). Plazo de **30 días** (el mismo de la
   recuperación de geocercas nuevas).
+  - **Día corto que sigue un trabajo** (29-dic-2026): un día con menos de 1 hora
+    cuenta igual si la misma máquina trabajó 1 hora o más en el mismo lugar (a
+    menos de 600 m) hasta 3 días antes o después (`alertas_visibles`,
+    `dias_continuacion_trabajo`). Caso: Barredora 20 en Titi crespo el 11-12
+    (0,89 h, 1,48 ha), después del 9 y el 10. En los 30 días al 28-12 solo
+    cambia ese día.
 - **Al crear la geocerca** en Wialon la alerta desaparece: cuenta como
   resuelta si la mayoría de sus pasadas caen dentro de geocercas (desde el
   5-oct-2026 también si quedan repartidas en varias vecinas, ej. Aurora 19 y
@@ -1818,6 +1824,10 @@ defecto, envío real solo cuando el usuario diga "lánzalo".
   4. Barrido: las rescatadas se suman a la pasada en curso del día del
      rescate (el repaso), nunca a una pasada ya cerrada.
   - Los días de `trabajo_descartado` nunca rescatan pendientes.
+- **Barredora 20 en Titi crespo (corregido el 29-dic-2026)**: el usuario confirmó que
+  barrió ahí con Jorge Mella. Lugar en `lugares_confirmados` y foto diaria del 9 al
+  13-12 corregida a mano (la Operación se cambió recién el 14). El Tractor 12, sin GPS,
+  queda sin operador esos días. No es la geocerca "Patricio Crespo".
 - **Foto diaria de operadores del 23, 24 y 25-oct-2026** (pedido del usuario
   29-oct-2026): completarla en `operadores.json` como aproximada (≈), con las
   lecturas del 22 y el 26-oct y lo que muestre el GPS esos días.

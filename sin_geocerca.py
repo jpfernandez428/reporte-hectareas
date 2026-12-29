@@ -717,8 +717,8 @@ def main(con_direcciones=True, solo_revisar=False):
             guardado = json.load(f)
             previos, previos_traslados = guardado.get("trabajos", []), guardado.get("traslados", [])
     por_clave = {(t["fecha"], t["maquina"], round(t["lat"], 4), round(t["lon"], 4)): t for t in previos}
-    for a in alertas:
-        if not rh.alerta_visible(a) or rh.alerta_resuelta(a, list(geos.values())):
+    for a in rh.alertas_visibles(alertas):
+        if rh.alerta_resuelta(a, list(geos.values())):
             continue
         clave = (a["fecha"], a["maquina"], round(a["lat"], 4), round(a["lon"], 4))
         ha_h = (rend.get(a["maquina"]) or (None,))[0]

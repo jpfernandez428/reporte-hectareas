@@ -411,6 +411,9 @@ DIAS_ALERTAS = CONFIG.get("dias_alertas", 30)
 HORAS_MINIMAS_ALERTA = CONFIG.get("horas_minimas_alerta", 1.0)
 MINIMO_LINEAS_TRABAJO = CONFIG.get("minimo_lineas_trabajo", 4)
 ANCHO_MINIMO_TRABAJO_M = CONFIG.get("ancho_minimo_trabajo_m", 12)
+# Un dia corto cuenta igual si la maquina trabajo ahi mismo un dia completo a esta
+# cantidad de dias o menos (alertas_visibles).
+DIAS_CONTINUACION = CONFIG.get("dias_continuacion_trabajo", 3)
 # Una misma maquina en el mismo lugar (a menos de esta distancia) en dias
 # distintos es una sola linea del panel.
 DISTANCIA_MISMO_LUGAR_M = CONFIG.get("distancia_mismo_lugar_m", 600)
@@ -2441,6 +2444,27 @@ def alerta_visible(alerta):
             and alerta.get("ancho_m", 999) >= ANCHO_MINIMO_TRABAJO_M)
 
 
+def alertas_visibles(alertas):
+    """Las alertas que pasan los filtros del panel, mas los dias cortos que son la
+    continuacion de un trabajo: menos de HORAS_MINIMAS_ALERTA, con forma de campo, de la
+    misma maquina y en el mismo lugar (DISTANCIA_MISMO_LUGAR_M) que un dia que si pasa, a
+    DIAS_CONTINUACION dias o menos (ej. Barredora 20 en Titi crespo, 11-12-2026: 0,89 h
+    despues de dos dias completos)."""
+    completas = [a for a in alertas if alerta_visible(a)]
+
+    def continua(a):
+        if (a["horas"] >= HORAS_MINIMAS_ALERTA or a.get("lineas", 0) < MINIMO_LINEAS_TRABAJO
+                or a.get("ancho_m", 0) < ANCHO_MINIMO_TRABAJO_M):
+            return False
+        dia = date.fromisoformat(a["fecha"])
+        return any(b["maquina"] == a["maquina"]
+                   and abs((date.fromisoformat(b["fecha"]) - dia).days) <= DIAS_CONTINUACION
+                   and math.hypot(*punto_a_metros((a["lon"], a["lat"]), (b["lon"], b["lat"]))) <= DISTANCIA_MISMO_LUGAR_M
+                   for b in completas)
+
+    return [a for a in alertas if alerta_visible(a) or continua(a)]
+
+
 def agrupar_alertas(alertas, fecha_panel):
     """Una linea por maquina y lugar: 'trabajando hace N dias sin geocerca',
     con N = dias desde la primera vez (dentro del plazo) que trabajo ahi."""
@@ -2488,7 +2512,7 @@ def actualizar_estado_maquinas(extra, fecha_inicio, fecha_fin, geocercas, patio)
         "patio": GEOCERCA_PATIO,
         "en_patio": sorted(extra["en_patio"]),
         "maquinas_con_datos": len(extra["con_datos"]),
-        "sin_geocerca": agrupar_alertas([a for a in alertas if alerta_visible(a)], hasta),
+        "sin_geocerca": agrupar_alertas(alertas_visibles(alertas), hasta),
         "alertas": alertas,
     }
     with open(RUTA_ESTADO_MAQUINAS, "w", encoding="utf-8") as f:
@@ -3455,7 +3479,7 @@ def construir_flota(sid, geocercas, patio):
     if os.path.exists(RUTA_ESTADO_MAQUINAS):
         with open(RUTA_ESTADO_MAQUINAS, "r", encoding="utf-8") as f:
             alertas = json.load(f).get("alertas", [])
-    alertas = [a for a in alertas if a["fecha"] >= dias[0].isoformat() and alerta_visible(a)
+    alertas = [a for a in alertas_visibles(alertas) if a["fecha"] >= dias[0].isoformat()
                and not alerta_resuelta(a, referencia_alertas)]
     sin_por = {}
     for a in alertas:
