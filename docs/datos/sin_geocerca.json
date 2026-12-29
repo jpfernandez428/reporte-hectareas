@@ -85,6 +85,13 @@
 "fecha": "2026-11-27 09:41",
 "resuelto": "ya tiene geocerca: El Quillay 14",
 "fecha_resuelto": "2026-12-01"
+},
+{
+"id": "20261229120000",
+"lat": -34.7455,
+"lon": -71.2089,
+"campo": "Titi crespo",
+"fecha": "2026-12-29 12:00"
 }
 ],
 "ubicaciones_aprendidas": [
@@ -657,11 +664,11 @@
 {
 "maquina": "Barredora 20 Weiss s/cab",
 "desde_lugar": "CYH",
-"hacia": "Agricola Santa Amelia de Auquinco",
+"hacia": "Titi crespo",
 "fecha_gps": "2026-12-09",
-"fecha_operacion": null,
+"fecha_operacion": "2026-12-09",
 "incierta": false,
-"alerta": "el GPS la lleva a Agricola Santa Amelia de Auquinco, pero Operación dice Titi crespo",
+"alerta": null,
 "punto": [
 -71.208756,
 -34.746332
@@ -682,7 +689,7 @@
 },
 {
 "maquina": "Barredora 20 Weiss s/cab",
-"desde_lugar": "Agricola Santa Amelia de Auquinco",
+"desde_lugar": "Titi crespo",
 "hacia": "CYH",
 "fecha_gps": "2026-12-14",
 "fecha_operacion": "2026-12-16",
@@ -853,7 +860,7 @@
 "desde_inicio": true
 },
 {
-"lugar": "Agricola Santa Amelia de Auquinco",
+"lugar": "Titi crespo",
 "tipo": "campo",
 "desde": "2026-12-09",
 "hasta": "2026-12-13",
@@ -27414,10 +27421,8 @@
 "comuna": "Chépica",
 "opciones": [],
 "distancias_km": {},
-"campo": "Agricola Santa Amelia de Auquinco",
-"estado": "asignado",
-"segun_operacion": true,
-"ubicacion_aprendida": true
+"campo": "Titi crespo",
+"estado": "confirmado"
 },
 {
 "fecha": "2026-12-09",
@@ -27792,10 +27797,8 @@
 "comuna": "Chépica",
 "opciones": [],
 "distancias_km": {},
-"campo": "Agricola Santa Amelia de Auquinco",
-"estado": "asignado",
-"segun_operacion": true,
-"ubicacion_aprendida": true
+"campo": "Titi crespo",
+"estado": "confirmado"
 },
 {
 "fecha": "2026-12-15",

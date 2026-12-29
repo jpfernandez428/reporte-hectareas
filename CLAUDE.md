@@ -1818,6 +1818,11 @@ defecto, envío real solo cuando el usuario diga "lánzalo".
   4. Barrido: las rescatadas se suman a la pasada en curso del día del
      rescate (el repaso), nunca a una pasada ya cerrada.
   - Los días de `trabajo_descartado` nunca rescatan pendientes.
+- **Barredora 20 en Titi crespo (corregido el 29-dic-2026)**: el usuario confirmó que
+  barrió ahí con Jorge Mella. Lugar en `lugares_confirmados` y foto diaria del 9 al
+  13-12 corregida a mano (la Operación se cambió recién el 14). El Tractor 12, sin GPS,
+  queda sin operador esos días. No es la geocerca "Patricio Crespo". El 11-12 (0,89 h,
+  bajo el mínimo de 1 h) sigue sin hectáreas por decisión del usuario.
 - **Foto diaria de operadores del 23, 24 y 25-oct-2026** (pedido del usuario
   29-oct-2026): completarla en `operadores.json` como aproximada (≈), con las
   lecturas del 22 y el 26-oct y lo que muestre el GPS esos días.
