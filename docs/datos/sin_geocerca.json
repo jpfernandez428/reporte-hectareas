@@ -780,8 +780,21 @@
 "incierta": false,
 "alerta": null,
 "punto": [
--71.298678,
--34.778573
+-71.291488,
+-34.770735
+]
+},
+{
+"maquina": "Tractor 13 Deutz Fahr 115",
+"desde_lugar": "lugar sin campo conocido",
+"hacia": "CYH",
+"fecha_gps": "2026-12-28",
+"fecha_operacion": null,
+"incierta": true,
+"alerta": null,
+"punto": [
+-71.265675,
+-34.654992
 ]
 }
 ],
@@ -790,8 +803,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
-"hasta": "2026-12-28",
+"desde": "2026-11-30",
+"hasta": "2026-12-29",
 "desde_inicio": true
 }
 ],
@@ -808,7 +821,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
+"desde": "2026-11-30",
 "hasta": "2026-12-01",
 "desde_inicio": true
 }
@@ -817,8 +830,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
-"hasta": "2026-12-28",
+"desde": "2026-11-30",
+"hasta": "2026-12-29",
 "desde_inicio": true
 }
 ],
@@ -850,7 +863,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-14",
-"hasta": "2026-12-28",
+"hasta": "2026-12-29",
 "desde_inicio": false
 }
 ],
@@ -858,8 +871,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
-"hasta": "2026-12-28",
+"desde": "2026-11-30",
+"hasta": "2026-12-29",
 "desde_inicio": true
 }
 ],
@@ -867,7 +880,7 @@
 {
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
-"desde": "2026-11-29",
+"desde": "2026-11-30",
 "hasta": "2026-12-23",
 "desde_inicio": true
 }
@@ -903,7 +916,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
+"desde": "2026-11-30",
 "hasta": "2026-12-03",
 "desde_inicio": true
 }
@@ -912,7 +925,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
+"desde": "2026-11-30",
 "hasta": "2026-12-28",
 "desde_inicio": true
 }
@@ -921,7 +934,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
+"desde": "2026-11-30",
 "hasta": "2026-12-28",
 "desde_inicio": true
 }
@@ -939,7 +952,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
+"desde": "2026-11-30",
 "hasta": "2026-12-22",
 "desde_inicio": true
 }
@@ -948,7 +961,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
+"desde": "2026-11-30",
 "hasta": "2026-12-16",
 "desde_inicio": true
 }
@@ -984,7 +997,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
+"desde": "2026-11-30",
 "hasta": "2026-12-04",
 "desde_inicio": true
 }
@@ -1002,8 +1015,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
-"hasta": "2026-12-28",
+"desde": "2026-11-30",
+"hasta": "2026-12-29",
 "desde_inicio": true
 }
 ],
@@ -1011,7 +1024,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
+"desde": "2026-11-30",
 "hasta": "2026-12-15",
 "desde_inicio": true
 },
@@ -1019,49 +1032,35 @@
 "lugar": "Ballerina",
 "tipo": "campo",
 "desde": "2026-12-16",
-"hasta": "2026-12-28",
+"hasta": "2026-12-29",
 "desde_inicio": false
 }
 ],
 "Tractor 8 Kubota 108": [
 {
-"lugar": "El Quillay",
-"tipo": "campo",
-"desde": "2026-11-29",
-"hasta": "2026-11-29",
-"desde_inicio": true
-},
-{
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-30",
-"hasta": "2026-12-28",
-"desde_inicio": false
+"hasta": "2026-12-29",
+"desde_inicio": true
 }
 ],
 "Tractor 9 Deutz Fahr 115": [
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
-"hasta": "2026-12-28",
+"desde": "2026-11-30",
+"hasta": "2026-12-29",
 "desde_inicio": true
 }
 ],
 "Tractor 10 Deutz Fahr 115": [
 {
-"lugar": "CYH",
-"tipo": "cyh",
-"desde": "2026-11-29",
-"hasta": "2026-11-29",
-"desde_inicio": true
-},
-{
 "lugar": "Agricola Santa Amelia de Auquinco",
 "tipo": "campo",
 "desde": "2026-11-30",
 "hasta": "2026-12-09",
-"desde_inicio": false
+"desde_inicio": true
 },
 {
 "lugar": "CYH",
@@ -1088,7 +1087,7 @@
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
 "desde": "2026-12-28",
-"hasta": "2026-12-28",
+"hasta": "2026-12-29",
 "desde_inicio": false
 }
 ],
@@ -1096,7 +1095,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
+"desde": "2026-11-30",
 "hasta": "2026-12-20",
 "desde_inicio": true
 },
@@ -1106,14 +1105,21 @@
 "desde": "2026-12-21",
 "hasta": "2026-12-21",
 "desde_inicio": false
+},
+{
+"lugar": "CYH",
+"tipo": "cyh",
+"desde": "2026-12-28",
+"hasta": "2026-12-28",
+"desde_inicio": false
 }
 ],
 "Tractor 14 Deutz Fahr 115": [
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
-"hasta": "2026-12-28",
+"desde": "2026-11-30",
+"hasta": "2026-12-29",
 "desde_inicio": true
 }
 ],
@@ -1121,7 +1127,7 @@
 {
 "lugar": "El Quillay",
 "tipo": "campo",
-"desde": "2026-11-29",
+"desde": "2026-11-30",
 "hasta": "2026-12-16",
 "desde_inicio": true
 },
@@ -1129,30 +1135,23 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-16",
-"hasta": "2026-12-28",
+"hasta": "2026-12-29",
 "desde_inicio": false
 }
 ],
 "Tractor 17 Kubota 108": [
 {
-"lugar": "CYH",
-"tipo": "cyh",
-"desde": "2026-11-29",
-"hasta": "2026-11-29",
-"desde_inicio": true
-},
-{
 "lugar": "El Quillay",
 "tipo": "campo",
 "desde": "2026-11-30",
 "hasta": "2026-12-16",
-"desde_inicio": false
+"desde_inicio": true
 },
 {
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-16",
-"hasta": "2026-12-28",
+"hasta": "2026-12-29",
 "desde_inicio": false
 }
 ],
@@ -1169,7 +1168,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
+"desde": "2026-11-30",
 "hasta": "2026-12-16",
 "desde_inicio": true
 }
@@ -1179,7 +1178,7 @@
 "lugar": "Ag. nnnn Cuartel",
 "tipo": "campo",
 "desde": "2026-12-09",
-"hasta": "2026-12-28",
+"hasta": "2026-12-29",
 "desde_inicio": true
 }
 ],
@@ -1187,35 +1186,45 @@
 {
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
-"desde": "2026-11-29",
+"desde": "2026-11-30",
 "hasta": "2026-12-22",
 "desde_inicio": true
 }
 ],
-"Recogedora 5": [],
+"Recogedora 1": [
+{
+"lugar": "CYH",
+"tipo": "cyh",
+"desde": "2026-12-28",
+"hasta": "2026-12-29",
+"desde_inicio": true
+}
+],
+"Recogedora 5": [
+{
+"lugar": "CYH",
+"tipo": "cyh",
+"desde": "2026-12-28",
+"hasta": "2026-12-28",
+"desde_inicio": true
+}
+],
 "Recogedora 6": [
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-11-29",
+"desde": "2026-11-30",
 "hasta": "2026-12-04",
 "desde_inicio": true
 }
 ],
 "Podadora 1": [
 {
-"lugar": "El Quillay",
-"tipo": "campo",
-"desde": "2026-11-29",
-"hasta": "2026-11-29",
-"desde_inicio": true
-},
-{
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-11-30",
-"hasta": "2026-12-28",
-"desde_inicio": false
+"hasta": "2026-12-29",
+"desde_inicio": true
 }
 ]
 },
@@ -28238,6 +28247,199 @@
 "campo": "los renuevos",
 "estado": "asignado",
 "segun_operacion": true
+},
+{
+"fecha": "2026-12-28",
+"maquina": "Tractor 10 Deutz Fahr 115",
+"labor": "Poda",
+"lat": -34.770735,
+"lon": -71.291488,
+"horas": 6.02,
+"mapa": "https://www.google.com/maps?q=-34.770735,-71.291488",
+"ha": 6.09,
+"muestras": [
+[
+-71.291425,
+-34.77151
+],
+[
+-71.29155,
+-34.771522
+],
+[
+-71.291355,
+-34.771417
+],
+[
+-71.29158,
+-34.771453
+],
+[
+-71.29138,
+-34.771337
+],
+[
+-71.29139,
+-34.77133
+],
+[
+-71.291138,
+-34.771273
+],
+[
+-71.291287,
+-34.771252
+],
+[
+-71.293138,
+-34.771242
+],
+[
+-71.29127,
+-34.771185
+],
+[
+-71.291607,
+-34.771188
+],
+[
+-71.291133,
+-34.7711
+],
+[
+-71.291553,
+-34.771105
+],
+[
+-71.29151,
+-34.771035
+],
+[
+-71.291627,
+-34.771033
+],
+[
+-71.291122,
+-34.770962
+],
+[
+-71.291432,
+-34.770947
+],
+[
+-71.293073,
+-34.771012
+],
+[
+-71.291253,
+-34.770857
+],
+[
+-71.291605,
+-34.770877
+],
+[
+-71.291552,
+-34.770812
+],
+[
+-71.29169,
+-34.770812
+],
+[
+-71.291375,
+-34.770727
+],
+[
+-71.291508,
+-34.770723
+],
+[
+-71.291305,
+-34.770623
+],
+[
+-71.291713,
+-34.770658
+],
+[
+-71.291525,
+-34.77056
+],
+[
+-71.291658,
+-34.770582
+],
+[
+-71.291283,
+-34.770492
+],
+[
+-71.291553,
+-34.770487
+],
+[
+-71.291312,
+-34.7704
+],
+[
+-71.291655,
+-34.770408
+],
+[
+-71.291685,
+-34.77034
+],
+[
+-71.291342,
+-34.77033
+],
+[
+-71.291025,
+-34.77025
+],
+[
+-71.29143,
+-34.770267
+],
+[
+-71.291398,
+-34.770158
+],
+[
+-71.291685,
+-34.770153
+],
+[
+-71.291658,
+-34.770083
+],
+[
+-71.29159,
+-34.770072
+],
+[
+-71.29183,
+-34.770002
+],
+[
+-71.291828,
+-34.76997
+],
+[
+-71.291422,
+-34.769905
+],
+[
+-71.291543,
+-34.769897
+]
+],
+"comuna": "Chépica",
+"opciones": [],
+"distancias_km": {},
+"campo": null,
+"estado": "sin campo"
 }
 ]
 }
