@@ -636,26 +636,6 @@ hectáreas. Reemplaza el panel lateral anterior. Datos en
   5-oct-2026 también si quedan repartidas en varias vecinas, ej. Aurora 19 y
   22).
 
-### Horas de motor por día (rama `arreglo-dias-operadores`, 30-dic-2026; falta el OK del usuario para unir a main)
-
-- **Por qué:** el tablero cuenta solo el tiempo a 1 km/h o más y guarda 30 días.
-  Picando, los tractores avanzan cerca de 0,6 km/h: el día quedaba con menos de
-  1 hora y no se le contaba al operador (Alto Calibre, oct-nov 2026).
-- **`horas_dia.py` → `docs/datos/horas_dia.json`** (se guarda para siempre): por
-  máquina y día, horas de motor en el campo (llave Y voltaje de carga, igual que
-  `wialon_drive.py`), pasadas paralelas, inicio y término, horas en movimiento por
-  geocerca, y aparte el motor en la central (CYH + 300 m), en talleres externos
-  (`config.json` → `talleres_externos`) y en traslado (más de 14 km/h). Paso propio
-  de la corrida de la noche; rehace los últimos 3 días y completa los que falten.
-  Rango a mano: `diario.yml` con diagnostico=1, prueba_casos=horas_dia y las fechas.
-- **Día trabajado** (`operadores.py`): lo de antes (ha, o ≥ 1 h en movimiento) o ≥ 1 h
-  de motor en el campo con al menos 2 pasadas paralelas; no depende de geocercas.
-  Con ≥ 1 h de motor y sin pasadas: "por confirmar", no se cuenta.
-- **Todo día trabajado lleva operador** (regla del usuario, 30-dic-2026): desde el
-  22-oct-2026 los que no tienen salen en "Falta operador"; nunca se supone uno. Lo que
-  el usuario confirma a mano va en `operadores_corregidos.json` (manda sobre la foto).
-- Las hectáreas no cambian. Ha/hora sigue con las horas en movimiento.
-
 ## Geocercas nuevas (activa en la corrida diaria)
 
 - Se guarda la lista de geocercas conocidas por id de Wialon
@@ -1121,6 +1101,28 @@ defecto, envío real solo cuando el usuario diga "lánzalo".
 - Agenda: término a mano (sin rendimiento); sus labores salen en la lista de labores.
 - El Worker no cambió: la planilla rechaza editar una máquina sin fila en D1, así que
   la primera vez se guarda desde la app (la planilla avisa).
+
+## Horas de motor por día (rama `arreglo-dias-operadores`, 30-dic-2026; falta el OK del usuario para unir a main)
+
+- **Por qué:** el tablero cuenta solo el tiempo a 1 km/h o más y guarda 30 días.
+  Picando, los tractores avanzan cerca de 0,6 km/h: el día quedaba con menos de
+  1 hora y no se le contaba al operador (Alto Calibre, oct-nov 2026).
+- **`horas_dia.py` → `docs/datos/horas_dia.json`** (se guarda para siempre): por
+  máquina y día, horas de motor en el campo (llave Y voltaje de carga, igual que
+  `wialon_drive.py`), pasadas paralelas, inicio y término, horas en movimiento por
+  geocerca, y aparte el motor en la central (CYH + 300 m), en talleres externos
+  (`config.json` → `talleres_externos`) y en traslado (más de 14 km/h). Paso propio
+  de la corrida de la noche; rehace los últimos 7 días
+  (hay GPS que manda tarde: Tractor 16, 3-12-2026) y completa los que falten.
+  Rango a mano: `diario.yml` con diagnostico=1, prueba_casos=horas_dia y las fechas.
+- **Día trabajado** (`operadores.py`): lo de antes (ha, o ≥ 1 h en movimiento) o ≥ 1 h
+  de motor en el campo con al menos 0,5 h en pasadas paralelas (2 o más líneas); no
+  depende de geocercas. Con ≥ 1 h de motor y sin eso (motor detenido, vueltas por los
+  caminos: Tractor 16, 24-10-2026): "por confirmar", no se cuenta.
+- **Todo día trabajado lleva operador** (regla del usuario, 30-dic-2026): desde el
+  22-oct-2026 los que no tienen salen en "Falta operador"; nunca se supone uno. Lo que
+  el usuario confirma a mano va en `operadores_corregidos.json` (manda sobre la foto).
+- Las hectáreas no cambian. Ha/hora sigue con las horas en movimiento.
 
 ## Pendientes
 
