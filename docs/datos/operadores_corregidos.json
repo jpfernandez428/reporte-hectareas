@@ -1,0 +1,59 @@
+{
+ "nota": "Operadores que Don Jose confirmo a mano para dias ya pasados. Mandan sobre la foto diaria (operadores.json), que no se toca. Operador vacio = pendiente: sale en Falta operador.",
+ "dias": {
+  "2026-10-29": {
+   "Shacker SBS 9": {
+    "operador": "",
+    "campo": "",
+    "pendiente": "Gaston H figura el mismo dia en el Shacker SBS 4"
+   }
+  },
+  "2026-10-30": {
+   "Shacker SBS 9": {
+    "operador": "",
+    "campo": "",
+    "pendiente": "Gaston H figura el mismo dia en el Shacker SBS 4"
+   }
+  },
+  "2026-10-31": {
+   "Shacker SBS 9": {
+    "operador": "",
+    "campo": "",
+    "pendiente": "Gaston H figura el mismo dia en el Shacker SBS 4"
+   }
+  },
+  "2026-11-02": {
+   "Shacker SBS 9": {
+    "operador": "",
+    "campo": "",
+    "pendiente": "Gaston H figura el mismo dia en el Shacker SBS 4"
+   }
+  },
+  "2026-11-04": {
+   "Podadora 1": {
+    "operador": "Alberto",
+    "campo": "El Quillay",
+    "confirmado": "2026-12-30"
+   },
+   "Shacker SBS 9": {
+    "operador": "",
+    "campo": "",
+    "pendiente": "Gaston H figura el mismo dia en el Shacker SBS 4"
+   }
+  },
+  "2026-11-05": {
+   "Shacker SBS 9": {
+    "operador": "",
+    "campo": "",
+    "pendiente": "Gaston H figura el mismo dia en el Shacker SBS 4"
+   }
+  },
+  "2026-12-16": {
+   "Tractor 7 Kubota 95": {
+    "operador": "jorge mella",
+    "campo": "Ballerina",
+    "confirmado": "2026-12-30"
+   }
+  }
+ }
+}

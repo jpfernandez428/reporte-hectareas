@@ -112,6 +112,14 @@ jobs:
           WIALON_TOKEN: ${{ secrets.WIALON_TOKEN }}
         run: python3 sin_geocerca.py
 
+      - name: Horas de motor por maquina y dia (docs/datos/horas_dia.json, se guardan para siempre)
+        # Si falla no detiene la corrida: los dias que falten se completan la noche siguiente.
+        if: ${{ inputs.diagnostico == '' && github.ref_name == 'main' }}
+        continue-on-error: true
+        env:
+          WIALON_TOKEN: ${{ secrets.WIALON_TOKEN }}
+        run: python3 horas_dia.py
+
       - name: Guardar los datos de las pruebas (solo diagnostico)
         if: ${{ inputs.diagnostico != '' }}
         uses: actions/upload-artifact@v4

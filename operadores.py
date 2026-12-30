@@ -218,6 +218,16 @@ def horas_guardadas():
         return {}
 
 
+def corregidos():
+    """{fecha: {maquina: {"operador", "campo"}}} que el usuario confirmo a mano para dias
+    ya pasados (operadores_corregidos.json). Nunca falla: sin archivo, {}."""
+    try:
+        with open(os.path.join(rh.CARPETA_DATOS, "operadores_corregidos.json"), "r", encoding="utf-8") as f:
+            return json.load(f)["dias"]
+    except Exception:
+        return {}
+
+
 def construir(ctx, oper):
     """Datos de la pestana Operadores (reporte_v2.json -> v2.operadores)."""
     import reporte_v2 as rv
@@ -230,6 +240,13 @@ def construir(ctx, oper):
     for fecha, maquinas in historial.items():
         for m, x in maquinas.items():
             asignado[(m, fecha)] = (canonico(x["operador"], mapa), True)
+    a_mano = corregidos()
+    for fecha, maquinas in a_mano.items():   # lo que confirmo el usuario manda sobre la foto
+        for m, x in maquinas.items():
+            if x["operador"]:
+                asignado[(m, fecha)] = (canonico(x["operador"], mapa), True)
+            else:   # pendiente: el usuario no sabe todavia quien fue
+                asignado[(m, fecha)] = None
     # Dias sin lectura entre dos lecturas con el mismo operador en la maquina
     # (ej. 23 al 25-oct-2026, antes del Worker nuevo): ese operador, aproximado.
     fechas = sorted(historial)

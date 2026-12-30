@@ -188,7 +188,7 @@ def resumir_dia(mensajes, p_llave, patio, indice=None, geocercas=()):
     if indice is not None and con_pos:
         puntos = [{"punto": wd.posicion(m), "t": m["t"]} for m in con_pos]
         horas_geo = rh.resumen_dia_flota(puntos, indice, geocercas, patio)["horas_geocercas"]
-    if not any(seg.values()) and not horas_geo:
+    if max(seg.values()) < 180 and not horas_geo:   # menos de 3 min de motor: nada que guardar
         return None
     lineas = 0
     if en_campo:
