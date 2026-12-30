@@ -43,7 +43,9 @@ LINEAS_MINIMAS = 2             # hileras paralelas (regla del usuario)
 HORAS_MINIMAS_EN_PASADAS = 0.5
 DIAS_REPASO = 7                # se rehacen los ultimos dias: hay GPS que manda sus datos tarde
 DESCARGAS_A_LA_VEZ = 4
-PUNTOS = []
+# Prueba (diagnostico): solo las maquinas cuyo nombre empieza asi (separadas por coma),
+# con sus puntos en el registro y sin guardar nada.
+PRUEBA_MAQUINAS = [x.strip() for x in os.environ.get("PRUEBA_PASADAS_UNIDAD", "").split(",") if x.strip()]
 HUECO_MAXIMO_S = 900           # entre dos mensajes; mas que esto no cuenta (igual que wialon_drive.py)
 # Para reconocer pasadas con la maquina a cualquier velocidad de trabajo.
 PASO_MINIMO_M = 8              # un punto cada 8 m o mas (quita el temblor del GPS detenido)
@@ -52,6 +54,9 @@ LARGO_MINIMO_PASADA_M = 25
 GIRO_MAXIMO_GRADOS = 25
 MISMO_RUMBO_GRADOS = 12
 SEPARACION_MINIMA_M = 3        # menos que esto es la misma huella
+# Trabajo lento (picado ~0,6 km/h; poda y shaker 3 a 7). El trabajo mas rapido ya se cuenta
+# por sus horas en movimiento; por los caminos del campo se anda a 8 km/h o mas.
+VELOCIDAD_MAXIMA_PASADA_KMH = 8
 SEPARACION_MAXIMA_M = 80       # las pasadas van una al lado de la otra
 
 
@@ -118,31 +123,34 @@ def trabajo_en_pasadas(puntos):
     """(lineas, horas): cuantas pasadas paralelas distintas hizo la maquina, una al
     lado de la otra, y cuanto tiempo estuvo en ellas (con los giros). Ir y volver por
     el mismo camino, dar vueltas al campo o cruzarlo no suma. puntos: [(t, x, y)]."""
-    ps = []
-    for (x0, y0), (x1, y1), rumbo, t0, t1 in pasadas(puntos):
-        ps.append({"p": ((x0, y0), (x1, y1)), "rumbo": rumbo, "t0": t0, "t1": t1, "serie": False})
+    ps = [{"p": (p0, p1), "rumbo": rumbo, "t0": t0, "t1": t1, "serie": False}
+          for p0, p1, rumbo, t0, t1 in pasadas(puntos)
+          if math.dist(p0, p1) / max(1, t1 - t0) * 3.6 <= VELOCIDAD_MAXIMA_PASADA_KMH]
     lineas = 0
-    for i, q in enumerate(ps):
+    for q in ps:
         r = math.radians(q["rumbo"])
         ux, uy = math.cos(r), math.sin(r)
-
-        def medir(o):
-            (x0, y0), (x1, y1) = o["p"]
-            a, b = sorted((x0 * ux + y0 * uy, x1 * ux + y1 * uy))
-            return (y0 * ux - x0 * uy + y1 * ux - x1 * uy) / 2, a, b
-
-        lado, a, b = medir(q)
-        vecinas = []
-        for j, o in enumerate(ps):
-            if j == i or diferencia_rumbo(q["rumbo"], o["rumbo"], 180) > MISMO_RUMBO_GRADOS:
+        ox, oy = q["p"][0]
+        largo = math.dist(*q["p"])
+        separaciones = [0.0]
+        for o in ps:
+            if o is q or diferencia_rumbo(q["rumbo"], o["rumbo"], 180) > MISMO_RUMBO_GRADOS:
                 continue
-            l2, a2, b2 = medir(o)
-            if abs(l2 - lado) <= SEPARACION_MAXIMA_M and min(b, b2) - max(a, a2) >= 0.5 * min(b - a, b2 - a2):
-                vecinas.append(l2)
-        q["serie"] = any(abs(v - lado) >= SEPARACION_MINIMA_M for v in vecinas)
-        if q["serie"]:   # lineas distintas alrededor de esta (a 3 m o mas entre si)
+            # La otra pasada vista desde esta: (avance a lo largo, distancia al costado).
+            (a0, l0), (a1, l1) = sorted(((x - ox) * ux + (y - oy) * uy, (y - oy) * ux - (x - ox) * uy) for x, y in o["p"])
+            desde, hasta = max(a0, 0.0), min(a1, largo)
+            if hasta - desde < 0.5 * min(largo, a1 - a0):
+                continue
+            costado = [l0 + (l1 - l0) * (k - a0) / (a1 - a0) for k in (desde, hasta)]
+            # Al costado de punta a punta: si se cruza o se pega es la misma huella.
+            if costado[0] * costado[1] <= 0 or min(map(abs, costado)) < SEPARACION_MINIMA_M:
+                continue
+            if min(map(abs, costado)) <= SEPARACION_MAXIMA_M:
+                separaciones.append(sum(costado) / 2)
+        if len(separaciones) > 1:
+            q["serie"] = True
             n, ultima = 0, None
-            for v in sorted(vecinas + [lado]):
+            for v in sorted(separaciones):   # lineas distintas: a 3 m o mas entre si
                 if ultima is None or v - ultima >= SEPARACION_MINIMA_M:
                     n, ultima = n + 1, v
             lineas = max(lineas, n)
@@ -224,8 +232,8 @@ def resumir_dia(mensajes, p_llave, patio, indice=None, geocercas=()):
         d.update(inicio=hora(inicio), termino=hora(termino), lon=round(medio[1], 5), lat=round(medio[2], 5))
     if p_volt is None:
         d["sin_voltaje"] = True
-    if rh.MODO_DIAGNOSTICO:
-        d["_puntos"] = [[t, round(lon, 6), round(lat, 6)] for t, lon, lat in en_campo]
+    if PRUEBA_MAQUINAS:
+        d["_puntos"] = " ".join(f"{t},{lon:.6f},{lat:.6f}" for t, lon, lat in en_campo)
     return d
 
 
@@ -262,13 +270,16 @@ def completar(sid, desde, hasta, datos=None):
         return salida, malos
 
     fallas = 0
+    unidades = [u for u in rh.UNIDADES if not PRUEBA_MAQUINAS or any(u["nombre"].startswith(p) for p in PRUEBA_MAQUINAS)]
     with ThreadPoolExecutor(max_workers=DESCARGAS_A_LA_VEZ) as grupo:
-        for unidad, (dias, malos) in zip(rh.UNIDADES, grupo.map(una_maquina, rh.UNIDADES)):
+        for unidad, (dias, malos) in zip(unidades, grupo.map(una_maquina, unidades)):
             fallas += malos
             for fecha, d in dias:
                 del_dia = datos["dias"].setdefault(fecha, {})
                 if d:
-                    PUNTOS.append([fecha, unidad["nombre"], d.pop("_puntos", None)])
+                    puntos = d.pop("_puntos", None)
+                    if puntos:
+                        print(f"PUNTOS | {fecha} | {unidad['nombre']} | {puntos}")
                     del_dia[unidad["nombre"]] = d
                     print(f"HORAS | {fecha} | {unidad['nombre']} | {json.dumps(d, ensure_ascii=False)}")
                 else:
@@ -289,10 +300,8 @@ def main():
         # Si la corrida no salio unos dias, se completan solos.
         desde = min(repaso, date.fromisoformat(ultimo) + timedelta(days=1)) if ultimo else repaso
     datos, fallas = completar(rh.wialon_login(rh.TOKEN), desde, hasta, datos)
-    guardar(datos)
-    if rh.MODO_DIAGNOSTICO:
-        with open("casos_diagnostico.json", "w", encoding="utf-8") as f:
-            json.dump(PUNTOS, f)
+    if not PRUEBA_MAQUINAS:
+        guardar(datos)
     print(f"Horas de motor guardadas del {desde} al {hasta}: {len(datos['dias'])} dias en total, {fallas} fallas.")
 
 
