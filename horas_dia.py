@@ -38,8 +38,12 @@ import wialon_drive as wd
 RUTA = os.path.join(rh.CARPETA_DATOS, "horas_dia.json")
 HORAS_DIA_TRABAJADO = 1.0
 LINEAS_MINIMAS = 2             # hileras paralelas (regla del usuario)
-DIAS_REPASO = 3                # se rehacen los ultimos dias: hay GPS que manda sus datos tarde
+# De esa hora de motor, al menos media trabajando en las pasadas: dar vueltas por los
+# caminos del campo o el motor andando detenido no alcanza.
+HORAS_MINIMAS_EN_PASADAS = 0.5
+DIAS_REPASO = 7                # se rehacen los ultimos dias: hay GPS que manda sus datos tarde
 DESCARGAS_A_LA_VEZ = 4
+PUNTOS = []
 HUECO_MAXIMO_S = 900           # entre dos mensajes; mas que esto no cuenta (igual que wialon_drive.py)
 # Para reconocer pasadas con la maquina a cualquier velocidad de trabajo.
 PASO_MINIMO_M = 8              # un punto cada 8 m o mas (quita el temblor del GPS detenido)
@@ -75,7 +79,7 @@ def diferencia_rumbo(a, b, vuelta=360):
 
 
 def pasadas(puntos):
-    """Tramos rectos de la maquina: [((x, y) inicio, (x, y) fin, rumbo)] en metros.
+    """Tramos rectos de la maquina: [((x, y) inicio, (x, y) fin, rumbo, hora inicio, hora fin)].
     puntos: [(t, x, y)] en orden de hora."""
     finos = []
     for p in puntos:
@@ -85,9 +89,9 @@ def pasadas(puntos):
 
     def cerrar():
         if len(actual) >= 2:
-            (_, x0, y0), (_, x1, y1) = actual[0], actual[-1]
+            (t0, x0, y0), (t1, x1, y1) = actual[0], actual[-1]
             if math.hypot(x1 - x0, y1 - y0) >= LARGO_MINIMO_PASADA_M:
-                salida.append(((x0, y0), (x1, y1), math.degrees(math.atan2(y1 - y0, x1 - x0)) % 360))
+                salida.append(((x0, y0), (x1, y1), math.degrees(math.atan2(y1 - y0, x1 - x0)) % 360, t0, t1))
 
     for p in finos:
         if actual:
@@ -110,37 +114,46 @@ def pasadas(puntos):
     return salida
 
 
-def lineas_paralelas(puntos):
-    """Cuantas pasadas distintas, paralelas y una al lado de la otra, hizo la
-    maquina (0 o 1 = ninguna serie). Ir y volver por el mismo camino es 1."""
-    ps = pasadas(puntos)
-    mejor = 1 if ps else 0
-    for _, _, rumbo in ps:
-        r = math.radians(rumbo)
+def trabajo_en_pasadas(puntos):
+    """(lineas, horas): cuantas pasadas paralelas distintas hizo la maquina, una al
+    lado de la otra, y cuanto tiempo estuvo en ellas (con los giros). Ir y volver por
+    el mismo camino, dar vueltas al campo o cruzarlo no suma. puntos: [(t, x, y)]."""
+    ps = []
+    for (x0, y0), (x1, y1), rumbo, t0, t1 in pasadas(puntos):
+        ps.append({"p": ((x0, y0), (x1, y1)), "rumbo": rumbo, "t0": t0, "t1": t1, "serie": False})
+    lineas = 0
+    for i, q in enumerate(ps):
+        r = math.radians(q["rumbo"])
         ux, uy = math.cos(r), math.sin(r)
-        lineas = []
-        for (x0, y0), (x1, y1), otro in ps:
-            if diferencia_rumbo(rumbo, otro, 180) > MISMO_RUMBO_GRADOS:
-                continue
+
+        def medir(o):
+            (x0, y0), (x1, y1) = o["p"]
             a, b = sorted((x0 * ux + y0 * uy, x1 * ux + y1 * uy))
-            lado = ((-x0 * uy + y0 * ux) + (-x1 * uy + y1 * ux)) / 2
-            lineas.append((lado, a, b))
-        lineas.sort()
-        # Serie de lineas vecinas: separadas entre 3 y 80 m y que se acompanan a lo largo.
-        cadena, serie = 1, [lineas[0]]
-        for linea in lineas[1:]:
-            lado, a, b = linea
-            if lado - serie[-1][0] < SEPARACION_MINIMA_M:
+            return (y0 * ux - x0 * uy + y1 * ux - x1 * uy) / 2, a, b
+
+        lado, a, b = medir(q)
+        vecinas = []
+        for j, o in enumerate(ps):
+            if j == i or diferencia_rumbo(q["rumbo"], o["rumbo"], 180) > MISMO_RUMBO_GRADOS:
                 continue
-            juntas = any(lado - s[0] <= SEPARACION_MAXIMA_M
-                         and min(b, s[2]) - max(a, s[1]) >= 0.5 * min(b - a, s[2] - s[1]) for s in serie[-3:])
-            if juntas:
-                cadena += 1
-                serie.append(linea)
-                mejor = max(mejor, cadena)
-            else:
-                cadena, serie = 1, [linea]
-    return mejor
+            l2, a2, b2 = medir(o)
+            if abs(l2 - lado) <= SEPARACION_MAXIMA_M and min(b, b2) - max(a, a2) >= 0.5 * min(b - a, b2 - a2):
+                vecinas.append(l2)
+        q["serie"] = any(abs(v - lado) >= SEPARACION_MINIMA_M for v in vecinas)
+        if q["serie"]:   # lineas distintas alrededor de esta (a 3 m o mas entre si)
+            n, ultima = 0, None
+            for v in sorted(vecinas + [lado]):
+                if ultima is None or v - ultima >= SEPARACION_MINIMA_M:
+                    n, ultima = n + 1, v
+            lineas = max(lineas, n)
+    segundos, fin = 0.0, None
+    for q in ps:
+        if q["serie"]:
+            segundos += q["t1"] - q["t0"]
+            if fin is not None and 0 < q["t0"] - fin <= rh.PAUSA_GIRO_CABECERA_S:
+                segundos += q["t0"] - fin
+            fin = q["t1"]
+    return lineas, segundos / 3600
 
 
 def en_taller_externo(lon, lat):
@@ -190,14 +203,15 @@ def resumir_dia(mensajes, p_llave, patio, indice=None, geocercas=()):
         horas_geo = rh.resumen_dia_flota(puntos, indice, geocercas, patio)["horas_geocercas"]
     if max(seg.values()) < 180 and not horas_geo:   # menos de 3 min de motor: nada que guardar
         return None
-    lineas = 0
+    lineas, en_pasadas = 0, 0.0
     if en_campo:
         ref = en_campo[0][1:]
-        lineas = lineas_paralelas([(t, *rh.punto_a_metros((lon, lat), ref)) for t, lon, lat in en_campo])
+        lineas, en_pasadas = trabajo_en_pasadas([(t, *rh.punto_a_metros((lon, lat), ref)) for t, lon, lat in en_campo])
     horas = seg["campo"] / 3600
     alcanza = horas >= HORAS_DIA_TRABAJADO
     d = {"motor": round(horas, 2), "lineas": lineas,
-         "trabajo": alcanza and lineas >= LINEAS_MINIMAS,
+         "en_pasadas": round(en_pasadas, 2),
+         "trabajo": alcanza and lineas >= LINEAS_MINIMAS and en_pasadas >= HORAS_MINIMAS_EN_PASADAS,
          "horas_geocercas": horas_geo}
     if alcanza and not d["trabajo"]:
         d["dudoso"] = True
@@ -210,6 +224,8 @@ def resumir_dia(mensajes, p_llave, patio, indice=None, geocercas=()):
         d.update(inicio=hora(inicio), termino=hora(termino), lon=round(medio[1], 5), lat=round(medio[2], 5))
     if p_volt is None:
         d["sin_voltaje"] = True
+    if rh.MODO_DIAGNOSTICO:
+        d["_puntos"] = [[t, round(lon, 6), round(lat, 6)] for t, lon, lat in en_campo]
     return d
 
 
@@ -252,6 +268,7 @@ def completar(sid, desde, hasta, datos=None):
             for fecha, d in dias:
                 del_dia = datos["dias"].setdefault(fecha, {})
                 if d:
+                    PUNTOS.append([fecha, unidad["nombre"], d.pop("_puntos", None)])
                     del_dia[unidad["nombre"]] = d
                     print(f"HORAS | {fecha} | {unidad['nombre']} | {json.dumps(d, ensure_ascii=False)}")
                 else:
@@ -273,6 +290,9 @@ def main():
         desde = min(repaso, date.fromisoformat(ultimo) + timedelta(days=1)) if ultimo else repaso
     datos, fallas = completar(rh.wialon_login(rh.TOKEN), desde, hasta, datos)
     guardar(datos)
+    if rh.MODO_DIAGNOSTICO:
+        with open("casos_diagnostico.json", "w", encoding="utf-8") as f:
+            json.dump(PUNTOS, f)
     print(f"Horas de motor guardadas del {desde} al {hasta}: {len(datos['dias'])} dias en total, {fallas} fallas.")
 
 
