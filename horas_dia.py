@@ -29,6 +29,7 @@ Uso:
 import json
 import math
 import os
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 
 import reporte_hectareas as rh
@@ -38,6 +39,7 @@ RUTA = os.path.join(rh.CARPETA_DATOS, "horas_dia.json")
 HORAS_DIA_TRABAJADO = 1.0
 LINEAS_MINIMAS = 2             # hileras paralelas (regla del usuario)
 DIAS_REPASO = 3                # se rehacen los ultimos dias: hay GPS que manda sus datos tarde
+DESCARGAS_A_LA_VEZ = 4
 HUECO_MAXIMO_S = 900           # entre dos mensajes; mas que esto no cuenta (igual que wialon_drive.py)
 # Para reconocer pasadas con la maquina a cualquier velocidad de trabajo.
 PASO_MINIMO_M = 8              # un punto cada 8 m o mas (quita el temblor del GPS detenido)
@@ -222,31 +224,38 @@ def completar(sid, desde, hasta, datos=None):
         raise RuntimeError("No esta la geocerca de la central: no se guardan horas para no contar el taller.")
     indice = rh.indice_geocercas(geocercas)
     ultimos = rh.ultimos_mensajes(sid)
-    fallas = 0
-    for unidad in rh.UNIDADES:
+
+    def una_maquina(unidad):
+        """[(fecha, resumen o None)] de los dias leidos bien, y cuantos fallaron."""
         t_ultimo = (ultimos.get(unidad["id"]) or (None,))[0]
-        p_llave = None
-        dia = desde
+        p_llave, dia, salida, malos = None, desde, [], 0
         while dia <= hasta:
             inicio = datetime(dia.year, dia.month, dia.day, tzinfo=rh.ZONA_HORARIA).timestamp()
-            fecha, hecho = dia.isoformat(), dia
+            hecho = dia
             dia += timedelta(days=1)
             if not t_ultimo or t_ultimo < inicio:
                 continue
             try:
                 if p_llave is None:
                     p_llave = wd.parametro_llave(wd.ficha_unidad(sid, unidad["id"]))
-                d = resumir_dia(wd.mensajes_dia(sid, unidad["id"], hecho), p_llave, patio, indice, geocercas)
+                salida.append((hecho.isoformat(), resumir_dia(wd.mensajes_dia(sid, unidad["id"], hecho),
+                                                              p_llave, patio, indice, geocercas)))
             except Exception as e:
-                fallas += 1
-                print(f"HORAS | {fecha} | {unidad['nombre']}: ERROR {type(e).__name__}")
-                continue
-            del_dia = datos["dias"].setdefault(fecha, {})
-            if d:
-                del_dia[unidad["nombre"]] = d
-                print(f"HORAS | {fecha} | {unidad['nombre']} | {json.dumps(d, ensure_ascii=False)}")
-            else:
-                del_dia.pop(unidad["nombre"], None)
+                malos += 1
+                print(f"HORAS | {hecho} | {unidad['nombre']}: ERROR {type(e).__name__}")
+        return salida, malos
+
+    fallas = 0
+    with ThreadPoolExecutor(max_workers=DESCARGAS_A_LA_VEZ) as grupo:
+        for unidad, (dias, malos) in zip(rh.UNIDADES, grupo.map(una_maquina, rh.UNIDADES)):
+            fallas += malos
+            for fecha, d in dias:
+                del_dia = datos["dias"].setdefault(fecha, {})
+                if d:
+                    del_dia[unidad["nombre"]] = d
+                    print(f"HORAS | {fecha} | {unidad['nombre']} | {json.dumps(d, ensure_ascii=False)}")
+                else:
+                    del_dia.pop(unidad["nombre"], None)
     return datos, fallas
 
 

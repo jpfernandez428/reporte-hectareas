@@ -35,6 +35,9 @@ DIAS_ULTIMOS = 15        # "sus ultimos dias" en la pagina
 # Dia trabajado (regla del usuario 26-oct-2026): con ha o al menos 1 h de trabajo
 # (en geocercas + sin geocerca). Detenida, en traslado o en CYH no cuenta.
 HORAS_DIA_TRABAJADO = 1.0
+# Desde este dia hay foto diaria de operadores: todo dia trabajado lleva operador
+# (regla del usuario 30-dic-2026); si falta, se muestra "falta operador".
+DESDE_OPERADORES = "2026-10-22"
 PARECIDO_MINIMO = 0.78   # nombres parecidos (difflib): aviso para confirmar
 
 
@@ -205,6 +208,16 @@ def parecidos(nombres, distintos):
     return salida
 
 
+def horas_guardadas():
+    """horas_dia.json (horas de motor por dia, guardadas para siempre): {fecha:
+    {maquina: {...}}}. Nunca falla: sin archivo, {} (queda el conteo de antes)."""
+    try:
+        with open(os.path.join(rh.CARPETA_DATOS, "horas_dia.json"), "r", encoding="utf-8") as f:
+            return json.load(f)["dias"]
+    except Exception:
+        return {}
+
+
 def construir(ctx, oper):
     """Datos de la pestana Operadores (reporte_v2.json -> v2.operadores)."""
     import reporte_v2 as rv
@@ -268,28 +281,59 @@ def construir(ctx, oper):
             j["horas_sin"] = h_sin
             for g in d.get("horas_geocercas") or {}:
                 j["cuarteles"].setdefault(g, 0.0)
+    # Horas de motor (horas_dia.json): cuentan el dia aunque la maquina avance lento
+    # (picado, ~0,6 km/h) y no se pierden a los 30 dias del tablero.
+    dudosos = []
+    for fecha, maquinas in horas_guardadas().items():
+        if fecha > ayer:
+            continue
+        for m, x in maquinas.items():
+            if m in rv.NO_CYH or m not in ctx.unidades:
+                continue
+            horas_geo = x.get("horas_geocercas") or {}
+            if (m, fecha) not in jornadas and not x.get("trabajo") and sum(horas_geo.values()) < 0.1:
+                if x.get("dudoso"):
+                    dudosos.append((m, fecha, x))
+                continue
+            j = jornadas.setdefault((m, fecha), {"ha": 0.0, "cuarteles": {}, "labor": None, "horas": 0.0})
+            j["motor"], j["motor_trabajo"] = x["motor"], bool(x.get("trabajo"))
+            if not j["horas"] and "horas_sin" not in j:   # el tablero ya boto ese dia (30 dias)
+                j["horas"] = sum(horas_geo.values())
+            for g in horas_geo:
+                j["cuarteles"].setdefault(g, 0.0)
+            if x.get("dudoso"):
+                dudosos.append((m, fecha, x))
     # Hectareas estimadas sin geocerca del dia (horas x rendimiento real, sin_geocerca.json).
     for t in ctx.sin_geo:
         if t["fecha"] > ayer or t["maquina"] in rv.NO_CYH or t.get("estado") == "ninguno":
             continue
         j = jornadas.setdefault((t["maquina"], t["fecha"]), {"ha": 0.0, "cuarteles": {}, "labor": None, "horas": 0.0})
         j["ha_sin"] = j.get("ha_sin", 0.0) + (t.get("ha") or 0.0)
+        j["lugares_sin"] = sorted(set(j.get("lugares_sin", [])) | ({t["campo"]} if t.get("campo") else set()))
     unidades = ctx.unidades
 
     filas_op = []   # jornadas con operador
     sin_operador = []
+    falta_operador = []   # dias trabajados que no tienen operador anotado
+    contados = set()
     for (m, fecha), j in sorted(jornadas.items(), key=lambda x: x[0][1]):
-        if j["ha"] <= 0 and j.get("ha_sin", 0) <= 0 and j["horas"] + j.get("horas_sin", 0) < HORAS_DIA_TRABAJADO:
+        if j["ha"] <= 0 and j.get("ha_sin", 0) <= 0 and j["horas"] + j.get("horas_sin", 0) < HORAS_DIA_TRABAJADO \
+                and not j.get("motor_trabajo"):
             continue  # no es dia trabajado: no cuenta en los promedios
+        contados.add((m, fecha))
         labor = j["labor"] or (rh.labor_efectiva(unidades[m], fecha) if m in unidades else "")
         temporada = etiqueta_temporada(labor, date.fromisoformat(fecha))
-        campos = sorted({rv.CAMPO(c) for c in j["cuarteles"]})
+        anotado = ((historial.get(fecha) or {}).get(m) or {}).get("campo", "")
+        campos = sorted({rv.CAMPO(c) for c in j["cuarteles"]}) or j.get("lugares_sin") \
+            or ([anotado] if anotado and not pl.es_taller(anotado) else [])
         fila = {"fecha": fecha, "maquina": m, "labor": labor, "temporada": temporada, "campos": campos,
                 "cuarteles": [{"cuartel": c, "ha": round(h, 2)} for c, h in sorted(j["cuarteles"].items())],
-                "horas": round(j["horas"], 1), "ha": round(j["ha"], 2), "ha_sin": round(j.get("ha_sin", 0.0), 1)}
+                "horas": round(j["horas"], 1), "motor": round(j["motor"], 1) if j.get("motor") else None, "ha": round(j["ha"], 2), "ha_sin": round(j.get("ha_sin", 0.0), 1)}
         op = asignado.get((m, fecha))
         if op:
             filas_op.append({**fila, "operador": op[0], "exacto": op[1]})
+        elif fecha >= DESDE_OPERADORES:
+            falta_operador.append({k: fila[k] for k in ("fecha", "maquina", "labor", "campos", "motor", "horas", "ha", "ha_sin")})
 
     # Promedios de todos los operadores por labor y temporada.
     todos = {}
@@ -340,15 +384,20 @@ def construir(ctx, oper):
         grupos = {}
         for f in mias:
             g = grupos.setdefault((f["labor"], f["temporada"]), {"maquinas": set(), "campos": set(), "dias": 0, "horas": 0.0,
-                                                                  "ha": 0.0, "ha_sin": 0.0, "ha_con_horas": 0.0, "aproximado": False})
+                                                                  "ha": 0.0, "ha_sin": 0.0, "ha_con_horas": 0.0, "aproximado": False,
+                                                                  "motor": 0.0, "dias_motor": 0})
             g["maquinas"].add(f["maquina"]); g["campos"].update(f["campos"]); g["dias"] += 1
             g["ha"] += f["ha"]; g["ha_sin"] += f["ha_sin"]; g["aproximado"] |= not f["exacto"]
+            if f["motor"]:
+                g["motor"] += f["motor"]; g["dias_motor"] += 1
             if f["horas"]:
                 g["horas"] += f["horas"]; g["ha_con_horas"] += f["ha"]
         labores = []
         for (labor, temporada), g in sorted(grupos.items(), key=lambda x: (x[0][1], x[0][0]), reverse=True):
             labores.append({"labor": labor, "temporada": temporada, "maquinas": sorted(g["maquinas"], key=rh.orden_flota),
-                            "campos": sorted(g["campos"]), "dias": g["dias"], "horas": round(g["horas"], 1), "ha": round(g["ha"], 2),
+                            "campos": sorted(g["campos"]), "dias": g["dias"], "horas": round(g["horas"], 1),
+                            # Horas de motor en el campo y cuantos de esos dias las tienen.
+                            "motor": round(g["motor"], 1), "dias_motor": g["dias_motor"], "ha": round(g["ha"], 2),
                             "ha_sin": round(g["ha_sin"], 1),
                             # ha/dia por DIAS TRABAJADOS (con ~ha sin geocerca); ha/hora solo en geocercas.
                             "ha_dia": round((g["ha"] + g["ha_sin"]) / g["dias"], 2) if g["dias"] else None,
@@ -356,8 +405,12 @@ def construir(ctx, oper):
                             "aproximado": g["aproximado"], "promedio_todos": promedio.get((labor, temporada))})
         otros = sorted({o for k, v in rh.CONFIG.get("equivalencias_operadores", {}).items() if k == op for o in v})
         lista.append({"operador": op, "otros_nombres": otros, "hoy": hoy.get(op, []), "labores": labores,
-                      "ultimos": [{k: f[k] for k in ("fecha", "maquina", "labor", "campos", "cuarteles", "horas", "ha", "ha_sin", "exacto")}
+                      "ultimos": [{k: f[k] for k in ("fecha", "maquina", "labor", "campos", "cuarteles", "horas", "motor", "ha", "ha_sin", "exacto")}
                                   for f in sorted(mias, key=lambda f: f["fecha"], reverse=True)[:DIAS_ULTIMOS]]})
-    return {"lista": lista, "sin_operador": sin_operador, "parecidos": parecidos(nombres, distintos),
+    por_confirmar = [{"fecha": fecha, "maquina": m, "motor": x["motor"], "operador": (asignado.get((m, fecha)) or ("",))[0]}
+                     for m, fecha, x in sorted(dudosos, key=lambda y: (y[1], y[0]), reverse=True)
+                     if fecha >= DESDE_OPERADORES and (m, fecha) not in contados]
+    return {"lista": lista, "sin_operador": sin_operador, "falta_operador": falta_operador[::-1],
+            "por_confirmar": por_confirmar, "parecidos": parecidos(nombres, distintos),
             "desde_exacto": min(historial) if historial else None,
             "equivalencias": rh.CONFIG.get("equivalencias_operadores", {})}

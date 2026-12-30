@@ -542,23 +542,26 @@ function flecha(propio, todos) {
 // planilla = "operador: <otro nombre>", campo = <nombre que queda>.
 const btnOp = (texto, accion, nombre, otro, distinto) => btn(texto, { accion, planilla: (distinto ? 'operador-distinto: ' : 'operador: ') + nombre, campo: otro || '' });
 
+// Horas de motor en el campo (dato principal) y, al lado, las horas en movimiento (arreglo dic-2026).
+const horasOp = x => x.motor ? `${n(x.motor)}${x.horas ? `<br><small>${n(x.horas)} en mov.</small>` : ''}` : (x.horas ? `<small>${n(x.horas)} en mov.</small>` : '–');
+
 function detalleOperador(o) {
   const labores = o.labores.map(l => {
     const t = l.promedio_todos || {};
     return `<tr><td><b>${esc(l.labor)}</b> ${esc(l.temporada)}${l.aproximado ? '<br><span class="aprox">≈ aproximado</span>' : ''}</td>` +
       `<td>${esc(l.maquinas.join(', '))}<br><small>${esc(l.campos.map(nombreCampo).join(', ') || '–')}</small></td>` +
-      `<td class="n">${l.dias}</td><td class="n">${l.horas ? n(l.horas) : '–'}</td><td class="n">${n(l.ha, 2)}${l.ha_sin ? ` <span class="estim">(+~${n(l.ha_sin)})</span>` : ''}</td>` +
+      `<td class="n">${l.dias}</td><td class="n">${horasOp(l)}</td><td class="n">${n(l.ha, 2)}${l.ha_sin ? ` <span class="estim">(+~${n(l.ha_sin)})</span>` : ''}</td>` +
       `<td class="n">${l.ha_dia != null ? (l.ha_sin ? '~' : '') + n(l.ha_dia, 2) : '–'}${flecha(l.ha_dia, t.ha_dia)}</td>` +
       `<td class="n">${l.ha_hora != null ? n(l.ha_hora, 2) : '–'}${flecha(l.ha_hora, t.ha_hora)}</td></tr>`;
   }).join('');
   const dias = o.ultimos.map(d => `<tr><td>${fc(d.fecha)}${d.exacto ? '' : ' <span class="aprox">≈</span>'}</td><td>${esc(d.maquina)}<br><small>${esc(d.labor)}</small></td>` +
     `<td>${d.cuarteles.length ? d.cuarteles.map(c => `${esc(c.cuartel)}${c.ha ? ' ' + n(c.ha, 2) + ' ha' : ''}`).join('<br>') : esc(d.campos.map(nombreCampo).join(', ') || '–')}</td>` +
-    `<td class="n">${d.horas ? n(d.horas) : '–'}</td><td class="n">${d.ha ? n(d.ha, 2) : (d.ha_sin ? '' : '–')}${d.ha_sin ? ` <span class="estim">~${n(d.ha_sin)}</span>` : ''}</td></tr>`).join('');
+    `<td class="n">${horasOp(d)}</td><td class="n">${d.ha ? n(d.ha, 2) : (d.ha_sin ? '' : '–')}${d.ha_sin ? ` <span class="estim">~${n(d.ha_sin)}</span>` : ''}</td></tr>`).join('');
   return `<div class="dentro">
     ${o.otros_nombres.length ? `<p class="nota">También anotado como: ${esc(o.otros_nombres.join(', '))}</p>` : ''}
-    ${labores ? `<div class="tabla"><table><thead><tr><th>Labor y temporada</th><th>Máquina y campo</th><th class="n">Días trabajados</th><th class="n">Horas</th><th class="n">Ha</th><th class="n">Ha/día</th><th class="n">Ha/hora</th></tr></thead><tbody>${labores}</tbody></table></div>`
+    ${labores ? `<div class="tabla"><table><thead><tr><th>Labor y temporada</th><th>Máquina y campo</th><th class="n">Días trabajados</th><th class="n">Horas de motor</th><th class="n">Ha</th><th class="n">Ha/día</th><th class="n">Ha/hora</th></tr></thead><tbody>${labores}</tbody></table></div>`
                : '<p class="vacio">Todavía sin trabajo registrado con este operador.</p>'}
-    ${dias ? `<h3 class="grupo">Últimos días</h3><div class="tabla"><table><thead><tr><th>Fecha</th><th>Máquina</th><th>Campo / cuarteles</th><th class="n">Horas</th><th class="n">Ha</th></tr></thead><tbody>${dias}</tbody></table></div>` : ''}
+    ${dias ? `<h3 class="grupo">Últimos días</h3><div class="tabla"><table><thead><tr><th>Fecha</th><th>Máquina</th><th>Campo / cuarteles</th><th class="n">Horas de motor</th><th class="n">Ha</th></tr></thead><tbody>${dias}</tbody></table></div>` : ''}
   </div>`;
 }
 
@@ -584,13 +587,22 @@ function seccionOperadores() {
   const parecidos = (v.parecidos || []).map(p => `<div class="alerta">¿<b>${esc(p.nombre)}</b> es el mismo operador que <b>${esc(p.parecido_a)}</b>?
       <div class="acciones">${btnOp(`Sí, es ${p.parecido_a}`, 'equivalencia', p.nombre, p.parecido_a)}${btnOp('No, son distintos', 'equivalencia', p.nombre, p.parecido_a, true)}</div></div>`).join('');
   const sinOp = (v.sin_operador || []).map(x => `<div class="alerta"><b>Sin operador en la planilla:</b> ${esc(x.maquina)} trabajó ayer fuera de CYH (${esc(x.campo_planilla || '–')}). Ese trabajo queda en la máquina, sin operador.</div>`).join('');
-  return `<section id="operadores"><h2>Operadores</h2>${sinOp}${parecidos}
+  // Todo dia trabajado lleva operador (regla del usuario 30-dic-2026).
+  const falta = v.falta_operador || [], dudas = v.por_confirmar || [];
+  const lugarOp = d => esc((d.campos || []).map(nombreCampo).join(', ') || '–');
+  const tablaFalta = falta.length ? `<details class="alerta" id="faltaOperador" open><summary><b>Falta operador:</b> ${falta.length} ${falta.length === 1 ? 'día trabajado' : 'días trabajados'} sin operador anotado</summary>
+    <div class="tabla"><table><thead><tr><th>Fecha</th><th>Máquina</th><th>Campo</th><th class="n">Horas de motor</th><th class="n">Ha</th></tr></thead><tbody>${falta.map(d =>
+      `<tr><td>${fc(d.fecha)}</td><td>${esc(d.maquina)}</td><td>${lugarOp(d)}</td><td class="n">${horasOp(d)}</td><td class="n">${d.ha ? n(d.ha, 2) : (d.ha_sin ? `<span class="estim">~${n(d.ha_sin)}</span>` : '–')}</td></tr>`).join('')}</tbody></table></div></details>` : '';
+  const tablaDudas = dudas.length ? `<details class="alerta"><summary><b>Por confirmar:</b> ${dudas.length} ${dudas.length === 1 ? 'día' : 'días'} con motor encendido en terreno, pero sin pasadas de trabajo. No se cuentan.</summary>
+    <div class="tabla"><table><thead><tr><th>Fecha</th><th>Máquina</th><th>Operador</th><th class="n">Horas de motor</th></tr></thead><tbody>${dudas.map(d =>
+      `<tr><td>${fc(d.fecha)}</td><td>${esc(d.maquina)}</td><td>${esc(d.operador || 'falta operador')}</td><td class="n">${n(d.motor)}</td></tr>`).join('')}</tbody></table></div></details>` : '';
+  return `<section id="operadores"><h2>Operadores</h2>${sinOp}${tablaFalta}${tablaDudas}${parecidos}
     <input class="buscador" id="opBuscar" type="search" placeholder="Buscar operador, máquina o campo" value="${esc(OPS.q)}" oninput="OPS.q = this.value; dibujarOperadores()">
     <div id="opLista">${listaOperadores()}</div>
     <p class="nota">Promedios por labor y temporada, comparados con el promedio de todos los operadores en la misma labor y temporada (▲ más de 5 % sobre el promedio, ▼ más de 5 % bajo, ≈ parecido).
     Exacto desde el ${esc(v.desde_exacto ? fc(v.desde_exacto) : 'primer registro')} (lectura de la planilla); antes, <span class="aprox">≈ aproximado</span>: el operador actual durante la estadía actual de la máquina en el campo.
-    Promedios por <b>días trabajados</b> (con ha o al menos 1 h de trabajo; detenida, en traslado o en CYH no cuenta). Ha/día incluye las ha estimadas sin geocerca (~); ha/hora = ha en geocercas ÷ horas en geocercas.
-    Horas: las del tablero de la flota (últimos 30 días); sin horas, ha/hora queda en –.</p>
+    Promedios por <b>días trabajados</b> (con ha, o al menos 1 h de motor trabajando en el campo; detenida, en traslado, en CYH o en un taller no cuenta). Ha/día incluye las ha estimadas sin geocerca (~); ha/hora = ha en geocercas ÷ horas en geocercas.
+    Horas de motor: motor encendido dentro del campo según el GPS, guardadas desde octubre; «en mov.» son las horas a 1 km/h o más, que se usan para ha/hora.</p>
     ${seccionEquivOperadores()}</section>`;
 }
 
