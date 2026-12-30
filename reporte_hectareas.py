@@ -3704,6 +3704,11 @@ def main():
     print("Conectado.")
 
     if MODO_DIAGNOSTICO:
+        if os.environ.get("PRUEBA_CASOS", "").strip().lower() == "horas_dia":
+            # Completa docs/datos/horas_dia.json entre fecha_inicio y fecha_fin (horas_dia.py).
+            import horas_dia
+            horas_dia.main()
+            return
         if os.environ.get("PRUEBA_INFO_UNIDAD", "").strip():
             info_unidad(sid, os.environ["PRUEBA_INFO_UNIDAD"].strip())
         if os.environ.get("PRUEBA_CASOS", "").strip():
