@@ -59867,5 +59867,15 @@
     "area_total_ha": 46.84,
     "area_trabajada_ha": 11.78,
     "temporada": "2026-27"
+  },
+  {
+    "fecha": "2026-12-29",
+    "maquina": "Tractor 7 Kubota 95",
+    "cuartel": "BALLERINA_N10_JP",
+    "labor": "Picado",
+    "n_hileras": 75,
+    "area_total_ha": 46.84,
+    "area_trabajada_ha": 10.0,
+    "temporada": "2026-27"
   }
 ]
