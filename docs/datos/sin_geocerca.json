@@ -110,6 +110,13 @@
 "de": 8
 },
 {
+"campo": "agrícola las tinajas",
+"lon": -71.295596,
+"lat": -34.771558,
+"trabajos": 2,
+"de": 2
+},
+{
 "campo": "kunako",
 "lon": -71.285904,
 "lat": -34.677955,
@@ -781,9 +788,9 @@
 {
 "maquina": "Tractor 10 Deutz Fahr 115",
 "desde_lugar": "CYH",
-"hacia": "lugar sin campo conocido",
+"hacia": "agrícola las tinajas",
 "fecha_gps": "2026-12-28",
-"fecha_operacion": null,
+"fecha_operacion": "2026-12-29",
 "incierta": false,
 "alerta": null,
 "punto": [
@@ -803,6 +810,19 @@
 -71.265675,
 -34.654992
 ]
+},
+{
+"maquina": "Tractor 10 Deutz Fahr 115",
+"desde_lugar": "agrícola las tinajas",
+"hacia": "CYH",
+"fecha_gps": "2026-12-30",
+"fecha_operacion": "2026-12-28",
+"incierta": false,
+"alerta": null,
+"punto": [
+-71.265787,
+-34.654388
+]
 }
 ],
 "estadias": {
@@ -810,8 +830,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
-"hasta": "2026-12-30",
+"desde": "2026-12-02",
+"hasta": "2026-12-31",
 "desde_inicio": true
 }
 ],
@@ -824,21 +844,12 @@
 "desde_inicio": true
 }
 ],
-"Barredora 5": [
-{
-"lugar": "CYH",
-"tipo": "cyh",
-"desde": "2026-12-01",
-"hasta": "2026-12-01",
-"desde_inicio": true
-}
-],
 "Barredora 6": [
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
-"hasta": "2026-12-30",
+"desde": "2026-12-02",
+"hasta": "2026-12-31",
 "desde_inicio": true
 }
 ],
@@ -870,7 +881,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-14",
-"hasta": "2026-12-30",
+"hasta": "2026-12-31",
 "desde_inicio": false
 }
 ],
@@ -878,8 +889,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
-"hasta": "2026-12-30",
+"desde": "2026-12-02",
+"hasta": "2026-12-31",
 "desde_inicio": true
 }
 ],
@@ -887,7 +898,7 @@
 {
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-23",
 "desde_inicio": true
 }
@@ -905,7 +916,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-16",
 "desde_inicio": true
 }
@@ -914,7 +925,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-09",
 "desde_inicio": true
 }
@@ -923,7 +934,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-03",
 "desde_inicio": true
 }
@@ -932,7 +943,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
+"desde": "2026-12-04",
 "hasta": "2026-12-28",
 "desde_inicio": true
 }
@@ -941,7 +952,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-30",
 "desde_inicio": true
 }
@@ -959,7 +970,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-22",
 "desde_inicio": true
 }
@@ -968,7 +979,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-16",
 "desde_inicio": true
 }
@@ -986,7 +997,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-23",
 "desde_inicio": true
 }
@@ -1004,7 +1015,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-04",
 "desde_inicio": true
 }
@@ -1022,8 +1033,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
-"hasta": "2026-12-30",
+"desde": "2026-12-02",
+"hasta": "2026-12-31",
 "desde_inicio": true
 }
 ],
@@ -1031,7 +1042,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-15",
 "desde_inicio": true
 },
@@ -1039,7 +1050,7 @@
 "lugar": "Ballerina",
 "tipo": "campo",
 "desde": "2026-12-16",
-"hasta": "2026-12-30",
+"hasta": "2026-12-31",
 "desde_inicio": false
 }
 ],
@@ -1047,8 +1058,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
-"hasta": "2026-12-30",
+"desde": "2026-12-02",
+"hasta": "2026-12-31",
 "desde_inicio": true
 }
 ],
@@ -1056,8 +1067,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
-"hasta": "2026-12-30",
+"desde": "2026-12-02",
+"hasta": "2026-12-31",
 "desde_inicio": true
 }
 ],
@@ -1065,7 +1076,7 @@
 {
 "lugar": "Agricola Santa Amelia de Auquinco",
 "tipo": "campo",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-09",
 "desde_inicio": true
 },
@@ -1091,10 +1102,17 @@
 "desde_inicio": false
 },
 {
-"lugar": "lugar sin campo conocido",
-"tipo": "punto",
+"lugar": "agrícola las tinajas",
+"tipo": "campo",
 "desde": "2026-12-28",
 "hasta": "2026-12-30",
+"desde_inicio": false
+},
+{
+"lugar": "CYH",
+"tipo": "cyh",
+"desde": "2026-12-30",
+"hasta": "2026-12-31",
 "desde_inicio": false
 }
 ],
@@ -1102,7 +1120,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-20",
 "desde_inicio": true
 },
@@ -1125,8 +1143,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
-"hasta": "2026-12-30",
+"desde": "2026-12-02",
+"hasta": "2026-12-31",
 "desde_inicio": true
 }
 ],
@@ -1134,7 +1152,7 @@
 {
 "lugar": "El Quillay",
 "tipo": "campo",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-16",
 "desde_inicio": true
 },
@@ -1142,7 +1160,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-16",
-"hasta": "2026-12-30",
+"hasta": "2026-12-31",
 "desde_inicio": false
 }
 ],
@@ -1150,7 +1168,7 @@
 {
 "lugar": "El Quillay",
 "tipo": "campo",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-16",
 "desde_inicio": true
 },
@@ -1158,7 +1176,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-16",
-"hasta": "2026-12-30",
+"hasta": "2026-12-31",
 "desde_inicio": false
 }
 ],
@@ -1185,7 +1203,7 @@
 "lugar": "Ag. nnnn Cuartel",
 "tipo": "campo",
 "desde": "2026-12-09",
-"hasta": "2026-12-30",
+"hasta": "2026-12-31",
 "desde_inicio": true
 }
 ],
@@ -1193,7 +1211,7 @@
 {
 "lugar": "lugar sin campo conocido",
 "tipo": "punto",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-22",
 "desde_inicio": true
 }
@@ -1203,7 +1221,7 @@
 "lugar": "CYH",
 "tipo": "cyh",
 "desde": "2026-12-28",
-"hasta": "2026-12-30",
+"hasta": "2026-12-31",
 "desde_inicio": true
 }
 ],
@@ -1220,7 +1238,7 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
+"desde": "2026-12-02",
 "hasta": "2026-12-04",
 "desde_inicio": true
 }
@@ -1229,8 +1247,8 @@
 {
 "lugar": "CYH",
 "tipo": "cyh",
-"desde": "2026-12-01",
-"hasta": "2026-12-30",
+"desde": "2026-12-02",
+"hasta": "2026-12-31",
 "desde_inicio": true
 }
 ]
@@ -28441,8 +28459,10 @@
 "comuna": "Chépica",
 "opciones": [],
 "distancias_km": {},
-"campo": null,
-"estado": "sin campo"
+"campo": "agrícola las tinajas",
+"estado": "asignado",
+"segun_operacion": true,
+"ubicacion_aprendida": true
 },
 {
 "fecha": "2026-12-29",
@@ -28700,7 +28720,116 @@
 "distancias_km": {},
 "campo": "agrícola las tinajas",
 "estado": "asignado",
-"segun_operacion": true
+"segun_operacion": true,
+"ubicacion_aprendida": true
+},
+{
+"fecha": "2026-12-30",
+"maquina": "Tractor 10 Deutz Fahr 115",
+"labor": "Poda",
+"lat": -34.770673,
+"lon": -71.300156,
+"horas": 2.11,
+"mapa": "https://www.google.com/maps?q=-34.770673,-71.300156",
+"ha": 1.81,
+"muestras": [
+[
+-71.292573,
+-34.771657
+],
+[
+-71.300525,
+-34.770908
+],
+[
+-71.300263,
+-34.770828
+],
+[
+-71.300447,
+-34.770927
+],
+[
+-71.300277,
+-34.770805
+],
+[
+-71.300317,
+-34.770795
+],
+[
+-71.300375,
+-34.77075
+],
+[
+-71.3002,
+-34.770658
+],
+[
+-71.3002,
+-34.77067
+],
+[
+-71.300372,
+-34.770627
+],
+[
+-71.300268,
+-34.770613
+],
+[
+-71.300378,
+-34.770542
+],
+[
+-71.301217,
+-34.770788
+],
+[
+-71.300148,
+-34.77051
+],
+[
+-71.300507,
+-34.770515
+],
+[
+-71.300377,
+-34.770513
+],
+[
+-71.300497,
+-34.770448
+],
+[
+-71.300263,
+-34.770408
+],
+[
+-71.3006,
+-34.770405
+],
+[
+-71.30024,
+-34.770337
+],
+[
+-71.299405,
+-34.770067
+],
+[
+-71.297613,
+-34.77136
+]
+],
+"comuna": "Chépica",
+"opciones": [],
+"distancias_km": {},
+"campo": "agrícola las tinajas",
+"estado": "asignado",
+"traslado": true,
+"segun_operacion": true,
+"ubicacion_aprendida": true
 }
 ]
 }
